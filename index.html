@@ -484,6 +484,45 @@
   .cv-chip i{ width:6px; height:6px; border-radius:50%; background:#8a8a8a; animation:cvDot 1.2s infinite ease-in-out; }
   .cv-state > span:last-child{ color:var(--muted); font-size:0.95rem; }
   @media (prefers-reduced-motion: reduce){ .cv-typing i, .cv-typing.vanish, .cv-chip i{ animation:none; } }
+  .cv-shift{ width:100%; border-collapse:collapse; margin:1.6rem 0 1.4rem; font-size:0.98rem; }
+  .cv-shift th{ text-align:left; font-weight:400; color:var(--muted); font-size:0.8rem; padding:0 0 0.6rem; border-bottom:1px solid var(--ink); }
+  .cv-shift td{ padding:0.75rem 0; border-bottom:1px solid var(--line); vertical-align:top; width:50%; }
+  .cv-shift td:first-child{ color:var(--muted); padding-right:1.2rem; }
+  .cv-shift td:last-child{ font-family:'Fraunces'; font-style:italic; font-size:1.08rem; }
+  .cv-process{ grid-column:1 / -1; margin-top:3rem; }
+  .cv-process-head{ font-family:'Fraunces'; font-style:italic; font-size:1.5rem; margin-bottom:1.4rem; }
+  .cv-process-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.4rem; }
+  .cv-process-grid .cv-fig img{ aspect-ratio:16 / 10; object-fit:cover; object-position:top; max-height:none; background:#fff; }
+  .cv-process-grid h4{ font-weight:500; font-size:0.98rem; margin:0.8rem 0 0.25rem; }
+  .cv-process-grid p{ color:var(--muted); font-size:0.9rem; }
+  .cv-manifestos{ grid-column:1 / -1; margin-top:4rem; }
+  .cv-manifestos-head{ display:flex; gap:0.9rem; align-items:baseline; margin-bottom:1.6rem; }
+  .cv-manifestos-head h4{ font-weight:500; font-size:0.98rem; }
+  .cv-manifestos-head p{ color:var(--muted); font-size:0.9rem; }
+  .cv-poster-row{ display:grid; grid-template-columns:1.55fr 1fr; gap:2rem; align-items:center; }
+  .cv-poster{
+    margin:0; padding:clamp(1.4rem, 4vw, 3.4rem);
+    background:#f1efec; border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; gap:1rem;
+  }
+  .cv-poster a{ display:block; width:100%; }
+  .cv-poster img{
+    display:block; width:100%; height:auto;
+    border:clamp(6px, 0.9vw, 12px) solid #fff;
+    box-shadow:0 1px 2px rgba(0,0,0,.08), 0 18px 40px -12px rgba(0,0,0,.28);
+  }
+  .cv-poster figcaption{ color:var(--muted); font-size:0.8rem; }
+  .cv-signature{ padding:6rem 0 3rem; border-top:1px solid var(--line); margin-top:3rem; }
+  .cv-signature blockquote{
+    margin:0; font-family:'Fraunces'; font-style:italic; font-weight:400;
+    font-size:clamp(2rem, 5.2vw, 4.6rem); line-height:1.08; letter-spacing:-0.015em;
+    max-width:18ch;
+  }
+  .cv-signature p{ margin-top:2.4rem; font-family:'Fraunces'; font-size:clamp(1.1rem, 1.8vw, 1.5rem); }
+  .cv-signature p span{ color:var(--muted); }
+  @media (max-width:720px){
+    .cv-process-grid, .cv-poster-row{ grid-template-columns:1fr; }
+  }
   .cv-wide-video{
     grid-column:1 / -1;
     width:100%; max-width:52rem;
@@ -1643,6 +1682,10 @@
       title: `<span class="no-lc">Design Systems Field Notes</span>`,
       built: "figma · figjam · pencil &amp; paper",
       numOffset: -1,
+      closing: `<div class="cv-signature">
+        <blockquote>i will design with the curiosity to ask why, the empathy to ask for whom, and the responsibility to ask what happens next.</blockquote>
+        <p>saisha handoo<span>, 2026</span></p>
+      </div>`,
       steps: [
         ["overview", paras(
           `what does a crowded café have in common with three animated dots on a screen?`,
@@ -1711,6 +1754,38 @@
           false,
           `<div class="cv-media cv-column">
             ${figCap('assets/fieldnotes/three-dots-sketch.jpg', 'notebook sketch of typing bubbles: three dots in punctuation are an unfinished thought, a pause', 'first notes: three dots as an unfinished thought, a pause.')}
+          </div>`],
+        ["— eventually, everything connects.",
+          `<p class="cv-q">what these explorations taught me about becoming a designer.</p>` +
+          paras(`throughout the semester, i found myself asking increasingly different questions.`) +
+          `<table class="cv-shift">
+            <thead><tr><th>where i started</th><th>where i ended up</th></tr></thead>
+            <tbody>
+              <tr><td>how does this work?</td><td>what makes this work possible?</td></tr>
+              <tr><td>how can i improve it?</td><td>what else will change if i do?</td></tr>
+              <tr><td>who is using it?</td><td>who else is affected by it?</td></tr>
+              <tr><td>does it solve the problem?</td><td>and then what happens?</td></tr>
+            </tbody>
+          </table>` +
+          paras(`these questions eventually became the foundation of my personal design manifesto.`),
+          false,
+          `<div class="cv-media cv-column">
+            ${figCap('assets/fieldnotes/manifesto-map.jpg', 'venn diagram of what i value, how i work and what i am drawn to, overlapping at experience systems designer', 'where my values, process and interests overlap.')}
+          </div>
+          <div class="cv-process">
+            <p class="cv-process-head">from thoughts to principles</p>
+            <div class="cv-process-grid">
+              <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>personal reflections</h4><p>what i value as a designer.</p></div>
+              <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>mapping my thoughts</h4><p>finding relationships between my values, interests and process.</p></div>
+              <div>${fig('assets/fieldnotes/manifesto-explorations.jpg', 'early colorful manifesto draft with phrases, icons and the central quote')}<h4>visual explorations</h4><p>experimenting with composition, hierarchy and meaning.</p></div>
+            </div>
+          </div>
+          <div class="cv-manifestos">
+            <div class="cv-manifestos-head"><h4>my design manifesto</h4><p>two variations.</p></div>
+            <div class="cv-poster-row">
+              <figure class="cv-poster"><a href="assets/design-field-notes.jpg" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation a"><img src="assets/design-field-notes.jpg" alt="design manifesto poster in black, white and purple with the central quote" loading="lazy"></a><figcaption>variation a</figcaption></figure>
+              <figure class="cv-poster"><a href="assets/fieldnotes/manifesto-b.jpg" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation b"><img src="assets/fieldnotes/manifesto-b.jpg" alt="pink design manifesto poster with human at the centre, driven by empathy, chosen by users" loading="lazy"></a><figcaption>variation b</figcaption></figure>
+            </div>
           </div>`]
       ]
     }
@@ -1764,6 +1839,7 @@
         `<a href="${url}" target="_blank" rel="noopener" data-cursor="link">${label} ↗</a>`).join('')}</div>`;
     }
     html += `<div class="cv-built"><b>built with</b>: ${data.built}</div>`;
+    if(data.closing) html += data.closing;
     viewer.innerHTML = html;
     viewer.classList.add('open');
     document.getElementById('cvBack').addEventListener('click', closeCase);
