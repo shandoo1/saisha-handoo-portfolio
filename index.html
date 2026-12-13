@@ -443,6 +443,9 @@
     font-family:'Fraunces'; font-style:italic; font-weight:400;
     font-size:1.55rem; line-height:1.4;
   }
+  .cv-side-by-side{ display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin-top:2rem; }
+  .cv-side-by-side .cv-explore, .cv-side-by-side .cv-pullquote{ margin:0; }
+  @media (max-width:720px){ .cv-side-by-side{ grid-template-columns:1fr; } }
   .cv-column{ display:flex; flex-direction:column; gap:1rem; }
   .cv-column .cv-fig img{ max-height:none; background:#fff; }
   .cv-column figcaption{ color:var(--muted); font-size:0.76rem; margin-top:0.4rem; }
@@ -1708,15 +1711,17 @@
             <li>online pickup requires customers to navigate deeper into the café.</li>
           </ul>
           <div class="cv-inline-fig">${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', 'the layout: seating in red, worker zones in green, people where they stood.')}</div>
-          <div class="cv-explore">
-            <p class="cv-explore-label">what i would explore next</p>
-            <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
-          </div>
-          <blockquote class="cv-pullquote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>`,
+          <div class="cv-side-by-side">
+            <div class="cv-explore">
+              <p class="cv-explore-label">what i would explore next</p>
+              <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
+            </div>
+            <blockquote class="cv-pullquote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
+          </div>`,
           false,
           `<div class="cv-media cv-column">
             ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', 'initial observations, by hand. click any image to zoom.')}
-            ${figCap('assets/fieldnotes/tatte-systems-map.jpg', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', 'the tatte systems map.')}
+            ${figCap('assets/fieldnotes/tatte-systems-map.jpg?v=2', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', 'the tatte systems map.')}
           </div>`],
         [": three dots and a thousand assumptions",
           `<p class="cv-q">how much meaning can three little dots carry?</p>
@@ -1770,21 +1775,21 @@
               <tr><td>does it solve the problem?</td><td>and then what happens?</td></tr>
             </tbody>
           </table>` +
-          paras(`these questions eventually became the foundation of my personal design manifesto.`),
+          paras(`these questions eventually became the foundation of my personal design manifesto.`) +
+          `<div class="cv-inline-fig cv-process-grid"><div>${fig('assets/fieldnotes/manifesto-explorations.jpg', 'early colorful manifesto draft with phrases, icons and the central quote')}<h4>visual explorations</h4><p>experimenting with composition, hierarchy and meaning.</p></div></div>`,
           false,
           `<div class="cv-media cv-column cv-process">
             <p class="cv-process-head">from thoughts to principles</p>
             <div class="cv-process-grid">
               <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>personal reflections</h4><p>what i value as a designer.</p></div>
               <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>mapping my thoughts</h4><p>finding relationships between my values, interests and process.</p></div>
-              <div>${fig('assets/fieldnotes/manifesto-explorations.jpg', 'early colorful manifesto draft with phrases, icons and the central quote')}<h4>visual explorations</h4><p>experimenting with composition, hierarchy and meaning.</p></div>
             </div>
           </div>
           <div class="cv-manifestos">
             <div class="cv-manifestos-head"><h4>my design manifesto</h4><p>two variations.</p></div>
             <div class="cv-poster-row">
               <figure class="cv-poster"><a href="assets/design-field-notes.jpg" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation a"><img src="assets/design-field-notes.jpg" alt="design manifesto poster in black, white and purple with the central quote" loading="lazy"></a><figcaption>variation a</figcaption></figure>
-              <figure class="cv-poster"><a href="assets/fieldnotes/manifesto-b.jpg" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation b"><img src="assets/fieldnotes/manifesto-b.jpg" alt="pink design manifesto poster with human at the centre, driven by empathy, chosen by users" loading="lazy"></a><figcaption>variation b</figcaption></figure>
+              <figure class="cv-poster"><a href="assets/fieldnotes/manifesto-b.jpg?v=2" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation b"><img src="assets/fieldnotes/manifesto-b.jpg?v=2" alt="pink design manifesto poster with human at the centre, driven by empathy, chosen by users" loading="lazy"></a><figcaption>variation b</figcaption></figure>
             </div>
           </div>`]
       ]
