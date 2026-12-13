@@ -323,12 +323,15 @@
     }
   }
   .case-card.wide.has-thumb .case-media,
-  .case-card[data-case="elucia"].has-thumb .case-media{
+  .case-card[data-case="elucia"].has-thumb .case-media,
+  .case-card[data-case="roomtobegin"].has-thumb .case-media{
     height:220px;
     background:#fff;
   }
   .case-card.wide.has-thumb .case-media img,
-  .case-card[data-case="elucia"].has-thumb .case-media img{ object-fit:contain; }
+  .case-card[data-case="elucia"].has-thumb .case-media img,
+  .case-card[data-case="roomtobegin"].has-thumb .case-media img{ object-fit:contain; }
+  .case-card[data-case="roomtobegin"].has-thumb .case-media img{ padding:22px; box-sizing:border-box; }
   @media (hover:hover) and (pointer:fine){
     .case-card.has-thumb:hover .case-media img,
     .case-card.has-thumb:focus-visible .case-media img{
@@ -949,7 +952,6 @@
   <a href="#about" class="brand" id="brand-home" data-cursor="link">saisha handoo</a>
   <div class="thought">saisha, currently thinking about: <span id="thought-word">venture debt</span></div>
   <div class="links">
-    <a href="#about" data-nav="about" data-cursor="link">about</a>
     <a href="#work" data-nav="work" data-cursor="link">works</a>
     <a href="#" id="nav-rabbit" data-cursor="rabbit">rabbit holes</a>
     <a href="#contact" data-nav="contact" data-cursor="link">contact</a>
@@ -1019,7 +1021,7 @@
       </article>
       <article class="case-card has-thumb" data-case="roomtobegin" data-cursor="case" tabindex="0" role="button">
         <div class="case-media">
-          <img src="assets/room-to-begin.jpg" alt="gym floor with mural, machines, and open training space for Room to Begin">
+          <img src="assets/room-to-begin-logo.jpg" alt="Room to Begin logo: two figures high-fiving beneath a barbell">
         </div>
         <div class="case-copy">
           <span class="tag">designing for belonging</span>
@@ -1843,7 +1845,12 @@
     { topic:"confirmation bias", q:"why do i keep finding the answer i already wanted?", learned:"placeholder reflection: we notice the evidence that agrees with us and quietly skip the rest. most design arguments fail here long before they fail on taste." },
     { topic:"occam's razor", q:"when is the simplest explanation actually the right one?", learned:"placeholder reflection: do not add a mechanism you do not need. in products, extra features are usually extra explanations." },
     { topic:"neurogenesis", q:"can a finished brain still grow?", learned:"placeholder reflection: adult brains can still grow new neurons. a reminder that systems we call finished are often still changing." },
-    { topic:"the lost library of alexandria", q:"what did we lose when the library burned?", learned:"placeholder reflection: a collection that stood for everything a culture thought was worth keeping, and then it was gone. what we archive is a design decision too." }
+    { topic:"the lost library of alexandria", q:"what did we lose when the library burned?", learned:"placeholder reflection: a collection that stood for everything a culture thought was worth keeping, and then it was gone. what we archive is a design decision too." },
+    { topic:"phantom limb syndrome", q:"how can you feel a hand that is not there?", learned:"placeholder reflection: the brain keeps a map of the body, and that map does not update just because the body changed. a reminder that experience is built from the model, not only from the input." },
+    { topic:"speculative markets", q:"what is a price when it is mostly a guess about other guesses?", learned:"placeholder reflection: in speculative markets, people trade less on what something is worth and more on what they think others will believe it is worth. expectations become the product." },
+    { topic:"thermohaline circulation", q:"how do salt and temperature move an entire ocean?", learned:"placeholder reflection: differences in heat and saltiness drive a slow global current that shapes climates far from where it starts. small changes in one place can quietly reshape a whole system." },
+    { topic:"automation displacement", q:"what happens to the work when the task disappears?", learned:"placeholder reflection: automation rarely removes whole jobs at once. it removes tasks, and the question becomes who absorbs the change and what the remaining work turns into." },
+    { topic:"solomon's paradox", q:"why is it easier to give good advice than to take it?", learned:"placeholder reflection: people reason more wisely about other people's problems than their own. stepping back, even just imagining it is someone else's problem, makes the thinking clearer." }
   ];
   const rhField = document.getElementById('rh-field');
   const coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
