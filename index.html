@@ -430,6 +430,22 @@
     margin-bottom:0.7rem;
   }
   .cv-explore p{ color:var(--muted); font-size:0.98rem; }
+  .cv-q{ font-family:'Fraunces'; font-style:italic; font-size:1.35rem; line-height:1.35; margin-bottom:0.6rem; }
+  .cv-methods{ color:var(--muted); font-size:0.85rem; letter-spacing:0.02em; margin-bottom:1.4rem; }
+  .cv-sub{ font-family:'Fraunces'; font-style:italic; font-size:1.2rem; margin:2rem 0 0.7rem; }
+  .cv-list{ list-style:none; padding:0; margin:0; }
+  .cv-list li{ position:relative; padding-left:1.2rem; }
+  .cv-list li + li{ margin-top:0.55rem; }
+  .cv-list li::before{ content:"—"; position:absolute; left:0; color:var(--muted); }
+  .cv-pullquote{
+    margin:2.4rem 0 0.4rem; padding:0.2rem 0 0.2rem 1.4rem;
+    border-left:2px solid var(--ink);
+    font-family:'Fraunces'; font-style:italic; font-weight:400;
+    font-size:1.55rem; line-height:1.4;
+  }
+  .cv-column{ display:flex; flex-direction:column; gap:1rem; }
+  .cv-column .cv-fig img{ max-height:none; background:#fff; }
+  .cv-column figcaption{ color:var(--muted); font-size:0.76rem; margin-top:0.4rem; }
   .cv-wide-video{
     grid-column:1 / -1;
     width:100%; max-width:52rem;
@@ -1399,6 +1415,7 @@
   const fig = (src, alt) => `<figure class="cv-fig"><a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a></figure>`;
   const videoFig = (src, label='case study video') => `<figure class="cv-fig cv-video"><video class="loop-video" autoplay muted loop playsinline preload="auto" src="${src}" aria-label="${label}"></video></figure>`;
   const media = (...items) => `<div class="cv-media${items.length > 2 ? ' cv-feature' : ''}">${items.join('')}</div>`;
+  const figCap = (src, alt, cap) => `<figure class="cv-fig"><a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`;
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
     sweetvida: {
@@ -1587,12 +1604,37 @@
     fieldnotes: {
       title: `<span class="no-lc">Design Systems Field Notes</span>`,
       built: "figma · figjam · pencil &amp; paper",
+      numOffset: -1,
       steps: [
         ["overview", paras(
           `what does a crowded café have in common with three animated dots on a screen?`,
           `throughout my semester studying design systems, i became increasingly curious about the relationships between people, objects, environments and behaviors. i explored how one seemingly insignificant design decision could influence something much further down the line.`,
           `these are a few of my favorite explorations and the questions they left me with.`
-        ), false]
+        ), false],
+        ["— a café is a living system",
+          `<p class="cv-q">what does it take to make your morning coffee happen?</p>
+          <p class="cv-methods">site observation · systems mapping · spatial behavior</p>` +
+          paras(
+            `i started by observing something i do almost instinctively. walking into a café, looking at the pastries, ordering a drink and finding somewhere to sit. but what exactly makes this experience possible?`,
+            `using miller's living systems theory, i explored how people, materials, energy and information move through tatte bakery &amp; café.`
+          ) +
+          `<p class="cv-sub">what i noticed</p>
+          <ul class="cv-list">
+            <li>the proximity of the bakery display and cashier makes ordering convenient.</li>
+            <li>the central barista station creates a natural gathering point and potential congestion.</li>
+            <li>online pickup requires customers to navigate deeper into the café.</li>
+          </ul>
+          <div class="cv-explore">
+            <p class="cv-explore-label">what i would explore next</p>
+            <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
+          </div>
+          <blockquote class="cv-pullquote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>`,
+          false,
+          `<div class="cv-media cv-column">
+            ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', 'initial observations, by hand. click any image to zoom.')}
+            ${figCap('assets/fieldnotes/tatte-systems-map.jpg', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', 'the tatte systems map.')}
+            ${figCap('assets/fieldnotes/tatte-floor-plan.png', 'simplified floor plan of tatte with customer seating in red and worker zones in green', 'the layout, simplified: seating in red, worker zones in green.')}
+          </div>`]
       ]
     }
   };
@@ -1634,7 +1676,7 @@
       const [label, body, isSolution, extra] = s;
       html += `<div class="cv-step${isSolution ? ' solution' : ''}">
         <div class="cv-text">
-          <div class="step-label"><span class="n">${String(i+1).padStart(2,'0')}</span>${label}</div>
+          <div class="step-label">${(i + 1 + (data.numOffset || 0)) > 0 ? `<span class="n">${String(i + 1 + (data.numOffset || 0)).padStart(2,'0')}</span>` : ''}${label}</div>
           <div class="step-body">${body}</div>
         </div>
         ${extra || ''}
