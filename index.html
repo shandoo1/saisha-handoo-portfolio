@@ -443,12 +443,29 @@
     font-family:'Fraunces'; font-style:italic; font-weight:400;
     font-size:1.55rem; line-height:1.4;
   }
-  .cv-side-by-side{ display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin-top:2rem; }
-  .cv-side-by-side .cv-explore, .cv-side-by-side .cv-pullquote{ margin:0; }
-  .cv-fig-text{ align-items:end; }
-  .cv-fig-text .cv-inline-fig{ margin:0; max-width:none; }
-  .cv-stack .cv-pullquote{ margin-top:1.6rem; font-size:1.3rem; }
-  @media (max-width:720px){ .cv-side-by-side{ grid-template-columns:1fr; } }
+  /* ---------- tatte section (field notes, section 01) ---------- */
+  .cv-step .step-body:has(> .tatte){ max-width:none; width:100%; }
+  .tatte{ max-width:1280px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); row-gap:56px; }
+  .tatte-intro{ max-width:68ch; }
+  .tatte-intro p + p{ margin-top:1rem; }
+  .tatte-gallery{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; align-items:start; }
+  .tatte-gallery .cv-fig{ grid-column:auto; }
+  .tatte-gallery .cv-fig img{ width:100%; height:auto; aspect-ratio:3 / 2; max-height:none; object-fit:contain; background:#fafafa; border:none; padding:8px; box-sizing:border-box; }
+  .tatte-gallery figcaption{ color:var(--muted); font-size:0.82rem; line-height:1.45; margin-top:0.7rem; }
+  .tatte-n{ font-family:'Fraunces'; font-style:italic; color:var(--ink); margin-right:0.5rem; }
+  .tatte-hint{ color:var(--muted); font-size:0.78rem; margin-top:-44px; }
+  .tatte-findings{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); column-gap:64px; align-items:start; }
+  .tatte-h{ font-family:'Fraunces'; font-style:italic; font-size:1.2rem; margin:0 0 0.9rem; color:var(--ink); }
+  .tatte-findings p:not(.tatte-h), .tatte-findings li{ color:var(--ink); }
+  .tatte-quote{ max-width:850px; margin:8px auto 0; padding:0; border:none; text-align:center; font-family:'Fraunces'; font-style:italic; font-weight:400; font-size:clamp(1.6rem, 3vw, 2.4rem); line-height:1.35; }
+  @media (max-width:900px){
+    .tatte-gallery{ grid-template-columns:minmax(0,1fr); }
+    .tatte{ row-gap:48px; }
+    .tatte-hint{ margin-top:-36px; }
+  }
+  @media (max-width:720px){
+    .tatte-findings{ grid-template-columns:minmax(0,1fr); row-gap:48px; }
+  }
   .cv-column{ display:flex; flex-direction:column; gap:1rem; }
   .cv-column .cv-fig img{ max-height:none; background:#fff; }
   .cv-column figcaption{ color:var(--muted); font-size:0.76rem; margin-top:0.4rem; }
@@ -1702,32 +1719,37 @@
           `these are a few of my favorite explorations and the questions they left me with.`
         ), false],
         [": a café is a living system",
-          `<p class="cv-q">what does it take to make your morning coffee happen?</p>` +
-          paras(
-            `i started by observing something i do almost instinctively. walking into a café, looking at the pastries, ordering a drink and finding somewhere to sit. but what exactly makes this experience possible?`,
-            `using miller's living systems theory, i explored how people, materials, energy and information move through tatte bakery &amp; café.`
-          ) +
-          `<p class="cv-sub">what i noticed</p>
-          <ul class="cv-list">
-            <li>the proximity of the bakery display and cashier makes ordering convenient.</li>
-            <li>the central barista station creates a natural gathering point and potential congestion.</li>
-            <li>online pickup requires customers to navigate deeper into the café.</li>
-          </ul>
-          <div class="cv-side-by-side cv-fig-text">
-          <div class="cv-inline-fig">${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', 'the layout: seating in red, worker zones in green, people where they stood.')}</div>
-          <div class="cv-stack">
-            <div class="cv-explore">
-              <p class="cv-explore-label">what i would explore next</p>
-              <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
+          `<div class="tatte">
+            <div class="tatte-intro">
+              <p class="cv-q">what does it take to make your morning coffee happen?</p>
+              ${paras(
+                `i started by observing something i do almost instinctively. walking into a café, looking at the pastries, ordering a drink and finding somewhere to sit. but what exactly makes this experience possible?`,
+                `using miller's living systems theory, i explored how people, materials, energy and information move through tatte bakery &amp; café.`
+              )}
             </div>
-            <blockquote class="cv-pullquote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
-          </div>
+            <div class="tatte-gallery">
+              ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', '<span class="tatte-n">01</span>initial observations, by hand.')}
+              ${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', '<span class="tatte-n">02</span>the layout: seating in red, worker zones in green, people where they stood.')}
+              ${figCap('assets/fieldnotes/tatte-systems-map.jpg?v=2', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', '<span class="tatte-n">03</span>the tatte systems map.')}
+            </div>
+            <p class="tatte-hint">click any image to zoom.</p>
+            <div class="tatte-findings">
+              <div>
+                <p class="tatte-h">what i noticed</p>
+                <ul class="cv-list">
+                  <li>the proximity of the bakery display and cashier makes ordering convenient.</li>
+                  <li>the central barista station creates a natural gathering point and potential congestion.</li>
+                  <li>online pickup requires customers to navigate deeper into the café.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="tatte-h">what i would explore next</p>
+                <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
+              </div>
+            </div>
+            <blockquote class="tatte-quote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
           </div>`,
-          false,
-          `<div class="cv-media cv-column">
-            ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', 'initial observations, by hand. click any image to zoom.')}
-            ${figCap('assets/fieldnotes/tatte-systems-map.jpg?v=2', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', 'the tatte systems map.')}
-          </div>`],
+          false],
         [": three dots and a thousand assumptions",
           `<p class="cv-q">how much meaning can three little dots carry?</p>
           <div class="cv-beats">
