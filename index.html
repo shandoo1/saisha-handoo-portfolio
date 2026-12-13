@@ -445,6 +445,9 @@
   }
   .cv-side-by-side{ display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin-top:2rem; }
   .cv-side-by-side .cv-explore, .cv-side-by-side .cv-pullquote{ margin:0; }
+  .cv-fig-text{ align-items:end; }
+  .cv-fig-text .cv-inline-fig{ margin:0; max-width:none; }
+  .cv-stack .cv-pullquote{ margin-top:1.6rem; font-size:1.3rem; }
   @media (max-width:720px){ .cv-side-by-side{ grid-template-columns:1fr; } }
   .cv-column{ display:flex; flex-direction:column; gap:1rem; }
   .cv-column .cv-fig img{ max-height:none; background:#fff; }
@@ -1710,13 +1713,15 @@
             <li>the central barista station creates a natural gathering point and potential congestion.</li>
             <li>online pickup requires customers to navigate deeper into the café.</li>
           </ul>
+          <div class="cv-side-by-side cv-fig-text">
           <div class="cv-inline-fig">${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', 'the layout: seating in red, worker zones in green, people where they stood.')}</div>
-          <div class="cv-side-by-side">
+          <div class="cv-stack">
             <div class="cv-explore">
               <p class="cv-explore-label">what i would explore next</p>
               <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
             </div>
             <blockquote class="cv-pullquote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
+          </div>
           </div>`,
           false,
           `<div class="cv-media cv-column">
