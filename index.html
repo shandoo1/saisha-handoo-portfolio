@@ -538,6 +538,74 @@
     box-shadow:0 1px 2px rgba(0,0,0,.08), 0 18px 40px -12px rgba(0,0,0,.28);
   }
   .cv-poster figcaption{ color:var(--muted); font-size:0.8rem; }
+  /* ---------- field notes, sections 02–04 ---------- */
+  .cv-step .step-body:has(> .fn){ max-width:none; width:100%; }
+  .fn{ max-width:1100px; margin:0; display:grid; grid-template-columns:minmax(0,1fr); row-gap:80px; }
+  .fn p + p{ margin-top:1rem; }
+  .fn .cv-beats p + p{ margin-top:0.35rem; }
+  .fn-gap{ margin-top:1.4rem !important; }
+  .fn-row{ display:grid; column-gap:64px; align-items:center; }
+  .fn-intro{ grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:start; }
+  .fn-photo{ justify-self:center; width:100%; max-width:230px; }
+  .fn-photo .cv-fig img{ max-height:none; height:auto; border:none; background:none; }
+  .fn-photo figcaption, .fn-manifesto figcaption, .fn-variations figcaption{ color:var(--muted); font-size:0.8rem; line-height:1.45; margin-top:0.7rem; }
+  .fn-phones{ max-width:none; margin:0; display:flex; flex-wrap:wrap; justify-content:center; column-gap:56px; row-gap:40px; }
+  .fn-phones .cv-phone-wrap{ width:210px; }
+  .fn-phones .cv-phone{ padding:2.4rem 0.85rem 1rem; }
+  .fn-phones .cv-bub{ font-size:0.8rem; }
+  .fn-phones .cv-read{ font-size:0.66rem; }
+  .fn-phones .cv-phone-cap{ text-align:center; font-size:0.92rem; }
+  .cv-typing.ghost{ background:none; outline:1px dashed #c9c9c9; outline-offset:-1px; }
+  .cv-typing.ghost i{ animation:none; opacity:.18; }
+  .cv-elapsed{ margin-top:auto; align-self:center; font-size:0.64rem; color:var(--muted); letter-spacing:0.02em; }
+  .fn-split{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .fn-h{ font-family:'Fraunces'; font-style:italic; font-size:1.25rem; color:var(--ink); margin:0 0 0.9rem; }
+  .fn p.fn-h-next{ margin-top:2rem; }
+  .fn-split .cv-states{ margin-top:0; }
+  .fn .cv-state{ display:grid; grid-template-columns:10.5rem minmax(0,1fr); gap:1rem; }
+  .fn .cv-chip{ min-width:0; }
+  .fn-tradeoff p:not(.fn-h){ font-size:1.15rem; line-height:1.6; color:var(--ink); }
+  .fn-tradeoff .fn-h{ font-size:1.5rem; }
+  .fn-quote{ max-width:900px; margin:0 auto; padding:0; border:none; text-align:center; font-family:'Fraunces'; font-style:italic; font-weight:400; font-size:clamp(1.5rem, 2.6vw, 2.2rem); line-height:1.35; }
+  .fn-text{ max-width:68ch; }
+  .fn-table{ width:100%; max-width:850px; margin:0 auto; }
+  .fn-table td{ padding:1.05rem 0; }
+  .fn-group{ display:grid; grid-template-columns:minmax(0,1fr); row-gap:28px; }
+  .fn p.fn-bridge{ max-width:68ch; margin:0 0 28px; }
+  .fn-group > .fn-h{ margin:0; }
+  .fn-pair{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:32px; }
+  .fn-pair .cv-fig img{ aspect-ratio:16 / 9; height:auto; max-height:none; object-fit:contain; background:#fafafa; border:none; padding:8px; box-sizing:border-box; }
+  .fn-pair h4{ font-weight:500; font-size:0.98rem; margin:0.8rem 0 0.25rem; }
+  .fn-pair p{ color:var(--muted); font-size:0.9rem; margin:0; }
+  .fn-manifesto{ width:100%; max-width:920px; margin:0 auto; }
+  .fn-manifesto .cv-fig img{ height:auto; max-height:none; object-fit:contain; background:#fff; }
+  .fn-variations{ width:100%; max-width:920px; margin:24px auto 0; }
+  .fn-variations-head{ color:var(--muted); font-size:0.9rem; margin-bottom:1rem; }
+  .fn-variations-row{ display:grid; grid-template-columns:minmax(0,16fr) minmax(0,9fr); gap:24px; align-items:start; }
+  .fn-variations .cv-fig{ grid-column:auto; }
+  .fn-variations .cv-fig img{ height:auto; max-height:none; object-fit:contain; }
+  .fn-statement{ max-width:900px; margin:0 auto; text-align:center; font-family:'Fraunces'; font-style:italic; font-size:clamp(1.5rem, 2.6vw, 2.2rem); line-height:1.4; }
+  .fn-desc{ max-width:60ch; color:var(--ink); }
+  .fn-pages{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:48px; max-width:900px; width:100%; margin:24px auto; padding:12px 0; }
+  .fn-pages a{ display:block; transition:transform .4s ease; }
+  .fn-pages a:nth-child(1){ transform:rotate(-2deg); }
+  .fn-pages a:nth-child(2){ transform:rotate(1deg); }
+  .fn-pages a:nth-child(3){ transform:rotate(-1deg); }
+  .fn-pages a:hover, .fn-pages a:focus-visible{ transform:rotate(0) translateY(-4px); }
+  .fn-pages img{ display:block; width:100%; height:auto; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.06), 0 10px 24px -14px rgba(0,0,0,.22); }
+  .fn-link{ justify-self:start; color:var(--ink); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+  @media (max-width:900px){
+    .fn{ row-gap:64px; }
+    .fn-row{ column-gap:40px; }
+  }
+  @media (max-width:720px){
+    .fn-intro, .fn-split, .fn-pair{ grid-template-columns:minmax(0,1fr); row-gap:32px; }
+    .fn-photo{ justify-self:start; }
+    .fn-variations-row{ grid-template-columns:minmax(0,1fr); }
+    .fn-pages{ gap:20px; }
+    .fn-phones{ row-gap:32px; }
+    .fn-phones .cv-phone-wrap{ width:180px; }
+  }
   .cv-signature{ padding:6rem 0 3rem; border-top:1px solid var(--line); margin-top:3rem; }
   .cv-signature blockquote{
     margin:0; font-family:'Fraunces'; font-style:italic; font-weight:400;
@@ -1514,6 +1582,15 @@
   setTab('recruiter');
 
   /* ========== CASE STUDIES ========== */
+  /* sketchbook (field notes, section 04): swap these paths if the files move */
+  const SKETCHBOOK = {
+    pdf: 'https://drive.google.com/file/d/1q_P3yB7t52M8KnoQPy6lEeooR46D9iOz/view?usp=drive_link',
+    pages: [
+      ['assets/fieldnotes/sketchbook-p01.jpg', 'sketchbook cover: design systems sketchbook, fall 2026'],
+      ['assets/fieldnotes/sketchbook-p07.jpg', 'sketchbook page: three dots made me wait, sketches of typing states'],
+      ['assets/fieldnotes/sketchbook-p09.jpg', 'sketchbook page: why does everyone bunch up at tatte?']
+    ]
+  };
   const paras = (...ps) => ps.map(p => `<p>${p}</p>`).join('');
   const fig = (src, alt) => `<figure class="cv-fig"><a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a></figure>`;
   const videoFig = (src, label='case study video') => `<figure class="cv-fig cv-video"><video class="loop-video" autoplay muted loop playsinline preload="auto" src="${src}" aria-label="${label}"></video></figure>`;
@@ -1751,74 +1828,101 @@
           </div>`,
           false],
         [": three dots and a thousand assumptions",
-          `<p class="cv-q">how much meaning can three little dots carry?</p>
-          <div class="cv-beats">
-            <p>someone is typing.</p>
-            <p>you wait.</p>
-            <p>the dots disappear.</p>
-            <p class="last">suddenly, you are wondering what they were going to say.</p>
-          </div>
-          <p style="margin-top:1.2rem">i found myself fascinated by how a tiny interface element could create anticipation, uncertainty and even social pressure.</p>
-          <div class="cv-phones" aria-label="three messaging states">
-            <div class="cv-phone-wrap">
-              <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
-              <div class="cv-phone-cap">typing…<span>anticipation</span></div>
+          `<div class="fn">
+            <div class="fn-row fn-intro">
+              <div>
+                <p class="cv-q">how much meaning can three little dots carry?</p>
+                <div class="cv-beats">
+                  <p>someone is typing.</p>
+                  <p>you wait.</p>
+                  <p>the dots disappear.</p>
+                  <p class="last">suddenly, you are wondering what they were going to say.</p>
+                </div>
+                <p class="fn-gap">i found myself fascinated by how a tiny interface element could create anticipation, uncertainty and even social pressure.</p>
+              </div>
+              <div class="fn-photo">${figCap('assets/fieldnotes/three-dots-sketch.jpg', 'notebook sketch of typing bubbles: three dots in punctuation are an unfinished thought, a pause', 'first notes: three dots as an unfinished thought, a pause.')}</div>
             </div>
-            <div class="cv-phone-wrap">
-              <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div><div class="cv-typing vanish" aria-hidden="true"><i></i><i></i><i></i></div></div>
-              <div class="cv-phone-cap">disappears<span>uncertainty</span></div>
+            <div class="cv-phones fn-phones" aria-label="three messaging states">
+              <div class="cv-phone-wrap">
+                <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div><div class="cv-typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
+                <div class="cv-phone-cap">typing…<span>anticipation</span></div>
+              </div>
+              <div class="cv-phone-wrap">
+                <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div><div class="cv-typing ghost" aria-hidden="true"><i></i><i></i><i></i></div></div>
+                <div class="cv-phone-cap">disappears<span>uncertainty</span></div>
+              </div>
+              <div class="cv-phone-wrap">
+                <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div><div class="cv-elapsed">2 hours later</div></div>
+                <div class="cv-phone-cap">no response<span>interpretation</span></div>
+              </div>
             </div>
-            <div class="cv-phone-wrap">
-              <div class="cv-phone"><div class="cv-bub out">so… what did you think?</div><div class="cv-read">read 9:41</div></div>
-              <div class="cv-phone-cap">no response<span>interpretation</span></div>
+            <div class="fn-row fn-split">
+              <div>
+                <p class="fn-h">what the system communicates</p>
+                <p>the interface communicates typing activity. our minds fill in the intention behind it.</p>
+                <p class="fn-h fn-h-next">what if we designed for intention?</p>
+                <div class="cv-states">
+                  <div class="cv-state"><span class="cv-chip"><i></i>thinking…</span><span>considering a response.</span></div>
+                  <div class="cv-state"><span class="cv-chip"><i></i>writing…</span><span>actively composing.</span></div>
+                  <div class="cv-state"><span class="cv-chip">will respond later</span><span>acknowledging a message without immediately replying.</span></div>
+                </div>
+              </div>
+              <div class="fn-tradeoff">
+                <p class="fn-h">the trade-off</p>
+                <p>would communicating more information reduce uncertainty? or would it create another social expectation that people feel obligated to manage?</p>
+              </div>
             </div>
-          </div>
-          <p class="cv-sub">what the system communicates</p>
-          <p>the interface communicates typing activity. our minds fill in the intention behind it.</p>
-          <p class="cv-sub">what if we designed for intention?</p>
-          <div class="cv-states">
-            <div class="cv-state"><span class="cv-chip"><i></i>thinking…</span><span>considering a response.</span></div>
-            <div class="cv-state"><span class="cv-chip"><i></i>writing…</span><span>actively composing.</span></div>
-            <div class="cv-state"><span class="cv-chip">will respond later</span><span>acknowledging a message without immediately replying.</span></div>
-          </div>
-          <div class="cv-explore">
-            <p class="cv-explore-label">the trade-off</p>
-            <p>would communicating more information reduce uncertainty? or would it create another social expectation that people feel obligated to manage?</p>
-          </div>
-          <blockquote class="cv-pullquote">“when we design interfaces, we also shape the unwritten rules of human interaction.”</blockquote>`,
-          false,
-          `<div class="cv-media cv-column">
-            ${figCap('assets/fieldnotes/three-dots-sketch.jpg', 'notebook sketch of typing bubbles: three dots in punctuation are an unfinished thought, a pause', 'first notes: three dots as an unfinished thought, a pause.')}
-          </div>`],
+            <blockquote class="fn-quote">“when we design interfaces, we also shape the unwritten rules of human interaction.”</blockquote>
+          </div>`,
+          false],
         [": eventually, everything connects.",
-          `<p class="cv-q">what these explorations taught me about becoming a designer.</p>` +
-          paras(`throughout the semester, i found myself asking increasingly different questions.`) +
-          `<table class="cv-shift">
-            <thead><tr><th>where i started</th><th>where i ended up</th></tr></thead>
-            <tbody>
-              <tr><td>how does this work?</td><td>what makes this work possible?</td></tr>
-              <tr><td>how can i improve it?</td><td>what else will change if i do?</td></tr>
-              <tr><td>who is using it?</td><td>who else is affected by it?</td></tr>
-              <tr><td>does it solve the problem?</td><td>and then what happens?</td></tr>
-            </tbody>
-          </table>` +
-          paras(`these questions eventually became the foundation of my personal design manifesto.`) +
-          `<div class="cv-inline-fig cv-process-grid"><div>${fig('assets/fieldnotes/manifesto-explorations.jpg', 'early colorful manifesto draft with phrases, icons and the central quote')}<h4>visual explorations</h4><p>experimenting with composition, hierarchy and meaning.</p></div></div>`,
-          false,
-          `<div class="cv-media cv-column cv-process">
-            <p class="cv-process-head">from thoughts to principles</p>
-            <div class="cv-process-grid">
-              <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>personal reflections</h4><p>what i value as a designer.</p></div>
-              <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>mapping my thoughts</h4><p>finding relationships between my values, interests and process.</p></div>
+          `<div class="fn">
+            <div class="fn-text">
+              <p class="cv-q">what these explorations taught me about becoming a designer.</p>
+              <p>throughout the semester, i found myself asking increasingly different questions.</p>
             </div>
-          </div>
-          <div class="cv-manifestos">
-            <div class="cv-manifestos-head"><h4>my design manifesto</h4><p>two variations.</p></div>
-            <div class="cv-poster-row">
-              <figure class="cv-poster"><a href="assets/design-field-notes.jpg" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation a"><img src="assets/design-field-notes.jpg" alt="design manifesto poster in black, white and purple with the central quote" loading="lazy"></a><figcaption>variation a</figcaption></figure>
-              <figure class="cv-poster"><a href="assets/fieldnotes/manifesto-b.jpg?v=2" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: design manifesto, variation b"><img src="assets/fieldnotes/manifesto-b.jpg?v=2" alt="pink design manifesto poster with human at the centre, driven by empathy, chosen by users" loading="lazy"></a><figcaption>variation b</figcaption></figure>
+            <table class="cv-shift fn-table">
+              <thead><tr><th>where i started</th><th>where i ended up</th></tr></thead>
+              <tbody>
+                <tr><td>how does this work?</td><td>what makes this work possible?</td></tr>
+                <tr><td>how can i improve it?</td><td>what else will change if i do?</td></tr>
+                <tr><td>who is using it?</td><td>who else is affected by it?</td></tr>
+                <tr><td>does it solve the problem?</td><td>and then what happens?</td></tr>
+              </tbody>
+            </table>
+            <div class="fn-group">
+              <p class="fn-bridge">these questions eventually became the foundation of my personal design manifesto.</p>
+              <p class="fn-h">from thoughts to principles</p>
+              <div class="fn-pair">
+                <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>personal reflections</h4><p>what i value as a designer.</p></div>
+                <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>mapping my thoughts</h4><p>finding relationships between my values, interests and process.</p></div>
+              </div>
             </div>
-          </div>`]
+            <div class="fn-group">
+              <p class="fn-h">my personal design manifesto.</p>
+              <div class="fn-manifesto">${figCap('assets/fieldnotes/manifesto-explorations.jpg', 'my personal design manifesto: phrases, icons and the central quote about curiosity, empathy and responsibility', 'everything i want to carry into my work, gathered around one promise: to ask why, for whom and what happens next.')}</div>
+              <div class="fn-variations">
+                <p class="fn-variations-head">two variations.</p>
+                <div class="fn-variations-row">
+                  ${figCap('assets/design-field-notes.jpg', 'design manifesto poster in black, white and purple with the central quote', 'variation a')}
+                  ${figCap('assets/fieldnotes/manifesto-b.jpg?v=2', 'pink design manifesto poster with human at the centre, driven by empathy, chosen by users', 'variation b')}
+                </div>
+              </div>
+            </div>
+            <p class="fn-statement">i came into this class wanting to understand how things work. i left wanting to understand everything they are connected to.</p>
+          </div>`,
+          false],
+        [": behind the thinking.",
+          `<div class="fn">
+            <div class="fn-group">
+              <p class="fn-desc">a collection of handwritten observations, unfinished ideas, diagrams and questions that shaped my understanding of systems.</p>
+              <div class="fn-pages">
+                ${SKETCHBOOK.pages.map(([src, alt]) => `<a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a>`).join('')}
+              </div>
+              <a class="fn-link" href="${SKETCHBOOK.pdf}" target="_blank" rel="noopener" data-cursor="link">explore my sketchbook ↗</a>
+            </div>
+          </div>`,
+          false]
       ]
     }
   };
