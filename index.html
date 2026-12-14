@@ -1137,6 +1137,9 @@
   @media (max-width:520px){ .cv-below.cv-screens{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
   .rtb-laptop video, .rtb-app video{ height:auto; max-height:none; object-fit:contain; background:none; border:none; }
   .rtb-app-video .cv-explore-label{ margin-bottom:1rem; }
+  .rtb-app-video{ max-width:none; }
+  .rtb-app video{ width:100%; max-width:320px; margin:0 auto; display:block; border-radius:46px; }
+  .rtb-app-video .cv-explore-label{ text-align:center; }
   .rtb-decisions, .rtb-palette{ grid-column:1 / -1; margin-top:3rem; }
   .rtb-dec-grid{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.6rem 1.6rem; margin-top:1rem; }
   @media (max-width:1000px){ .rtb-dec-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
@@ -1619,12 +1622,12 @@
   const media = (...items) => `<div class="cv-media${items.length > 2 ? ' cv-feature' : ''}">${items.join('')}</div>`;
   const figCap = (src, alt, cap) => `<figure class="cv-fig"><a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`;
   /* room to begin videos: drop the files in assets/room-to-begin/prototype/ and set the paths here.
-     until a path is set, the solution shows the static laptop image and the app video is hidden. */
+     set a path to null to fall back to the static laptop image / hide the app video. */
   const RTB_VIDEO = {
-    landing: null, /* e.g. 'assets/room-to-begin/prototype/landing-laptop.mp4' */
-    app: null      /* e.g. 'assets/room-to-begin/prototype/app-prototype.mp4' */
+    landing: 'assets/room-to-begin/prototype/landing-laptop.mp4',
+    app: 'assets/room-to-begin/prototype/app-prototype.mp4'
   };
-  const rtbLoop = (src, label, cls) => `<figure class="cv-fig cv-video ${cls}"><video class="loop-video" autoplay muted loop playsinline preload="metadata" src="${src}" aria-label="${label}"></video></figure>`;
+  const rtbLoop = (src, label, cls) => `<figure class="cv-fig cv-video ${cls}"><video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="${src.replace('.mp4', '-poster.jpg')}" src="${src}" aria-label="${label}"></video></figure>`;
   const RTB_DECISIONS = [
     ['a landing page before onboarding', 'beginners were unsure what to expect.', 'explain the service, gym buddies and meet-ups before anyone signs up.', 'a low-pressure, informed choice to join. a design hypothesis, not a measured result.'],
     ['support before goals', 'some beginners wanted company, others privacy or guidance.', 'ask “how would you like to be supported?” before “what are your goals?”', 'comfort and ambition are different questions. i also replaced a redundant “go with someone” option with more specific support.'],
