@@ -1131,29 +1131,112 @@
     .hero-line-1, .hero-line-2, .envelope, .city{ opacity:1; transform:none; }
     .cv-voice{ opacity:1; transform:none; }
   }
-  .cv-below.cv-screens{ grid-template-columns:repeat(6, minmax(0,1fr)); }
-  .cv-below.cv-screens img{ background:none; border-radius:14px; border:1px solid var(--line); }
-  @media (max-width:900px){ .cv-below.cv-screens{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
-  @media (max-width:520px){ .cv-below.cv-screens{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
-  .rtb-laptop video, .rtb-app video{ height:auto; max-height:none; object-fit:contain; background:none; border:none; }
-  .rtb-app-video .cv-explore-label{ margin-bottom:1rem; }
-  .rtb-app-video{ max-width:none; }
-  .rtb-app video{ width:100%; max-width:320px; margin:0 auto; display:block; border-radius:46px; }
-  .rtb-app-video .cv-explore-label{ text-align:center; }
-  .rtb-decisions, .rtb-palette{ grid-column:1 / -1; margin-top:3rem; }
-  .rtb-dec-grid{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.6rem 1.6rem; margin-top:1rem; }
-  @media (max-width:1000px){ .rtb-dec-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
-  @media (max-width:600px){ .rtb-dec-grid{ grid-template-columns:minmax(0,1fr); } }
-  .rtb-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
-  .rtb-dec-n{ font-family:'Fraunces'; font-style:italic; color:#7D86D9; font-size:0.95rem; }
-  .rtb-dec h4{ font-family:'Fraunces'; font-weight:400; font-size:1.15rem; line-height:1.25; margin:0.2rem 0 0.7rem; }
-  .rtb-dec p{ font-size:0.88rem; line-height:1.5; margin:0 0 0.5rem; }
-  .rtb-dec p b{ display:block; font-weight:500; font-size:0.72rem; letter-spacing:0.05em; color:var(--muted); }
-  .rtb-swatches{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.6rem; margin:1rem 0 1.2rem; }
-  .rtb-swatches div{ aspect-ratio:1 / 0.8; border-radius:4px; border:1px solid rgba(30,45,75,0.12); display:flex; flex-direction:column; justify-content:flex-end; padding:0.6rem; box-sizing:border-box; font-size:0.74rem; line-height:1.3; }
-  .rtb-swatches code{ font-size:0.68rem; opacity:0.8; }
-  .rtb-palette > p{ max-width:68ch; color:#4a4a4a; font-size:0.95rem; line-height:1.6; }
-  @media (max-width:600px){ .rtb-swatches{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  /* ---------- room to begin: layout (scoped) ---------- */
+  #case-viewer[data-case="roomtobegin"] .cv-fig img{ max-height:none; }
+  #case-viewer[data-case="roomtobegin"] .cv-fig figcaption{ color:var(--muted); font-size:0.78rem; line-height:1.4; margin-top:0.55rem; }
+  #case-viewer[data-case="roomtobegin"] .cv-step:not(:has(> .cv-media)) .step-body{ max-width:72ch; }
+  .rtb-laptop video, .rtb-app video{ height:auto; max-height:none; object-fit:contain; background:none; border:none; pointer-events:none; }
+
+  /* 02 solution: the landing-page video gets the larger column */
+  #case-viewer[data-case="roomtobegin"] .cv-step.solution{ grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr); align-items:center; }
+  .rtb-hero{ display:block; }
+  .rtb-hero .cv-fig img{ background:none; border:none; }
+
+  /* 03 discover: stats stacked beside the text */
+  #case-viewer[data-case="roomtobegin"] .cv-step:has(> .rtb-side-stats){ grid-template-columns:minmax(0,1fr) min(34%, 21rem); align-items:center; }
+  .rtb-side-stats{ display:block; }
+  .rtb-side-stats .cv-stats{ grid-template-columns:1fr; margin-top:0; padding:0.3rem 1.4rem; }
+  .rtb-side-stats .cv-stat{ display:flex; align-items:baseline; gap:1rem; text-align:left; padding:0.9rem 0; }
+  .rtb-side-stats .cv-stat + .cv-stat{ border-left:0; border-top:1px solid var(--line); }
+  .rtb-side-stats .cv-stat-n{ min-width:2.6rem; }
+  .rtb-side-stats .cv-stat-l{ margin-top:0; font-size:0.88rem; }
+
+  /* 04 empathize: four quotes in one row, then the research artifacts large */
+  .rtb-voices{ grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:2rem; }
+  .rtb-voices .cv-voice.lead{ grid-column:auto; padding:1.25rem 1.35rem; }
+  .rtb-research{ grid-column:1 / -1; display:grid; gap:1rem; margin-top:2.2rem; }
+  .rtb-research-top{ display:grid; grid-template-columns:1.603fr 0.802fr; gap:1rem; align-items:start; }
+  .rtb-research .cv-fig img{ background:#fff; }
+  .rtb-research-top .cv-fig{ grid-column:auto; }
+
+  /* 05 ideate: sketch → final, sized so both pairs share one height */
+  .rtb-evolve{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.98fr) minmax(0,1.4fr); gap:2.4rem; margin-top:2rem; align-items:start; }
+  .rtb-pair{ display:grid; gap:0.7rem; align-items:center; }
+  .rtb-pair-poster{ grid-template-columns:minmax(0,1.333fr) auto minmax(0,0.649fr); }
+  .rtb-pair-app{ grid-template-columns:minmax(0,0.935fr) auto minmax(0,0.461fr); }
+  .rtb-pair .cv-fig{ grid-column:auto; }
+  .rtb-pair .cv-fig img{ background:#fff; }
+  .rtb-arrow{ font-family:'Fraunces'; color:var(--muted); font-size:1.2rem; margin-bottom:1.4rem; }
+
+  /* 06 prototype: one panel for the app (video + flow), then decisions and palette */
+  .rtb-app-panel{
+    grid-column:1 / -1; margin-top:2rem;
+    display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,3fr); gap:2.2rem;
+    background:#F1EEFC; border-radius:14px; padding:2.2rem;
+    align-items:start;
+  }
+  .rtb-app-video{ position:sticky; top:5.5rem; }
+  .rtb-app-video .cv-fig{ margin:0; }
+  .rtb-app video{ width:100%; max-width:330px; margin:0 auto; display:block; border-radius:12% / 6%; border:none; }
+  .rtb-app-cap{ text-align:center; color:var(--muted); font-size:0.78rem; margin-top:0.8rem; }
+  .rtb-screens{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.6rem 1.2rem; }
+  .rtb-screens .cv-fig{ grid-column:auto; }
+  .rtb-screens .cv-fig img{ background:none; border-radius:12px; border:1px solid rgba(30,45,75,0.12); }
+  .rtb-screens figcaption{ text-align:center; }
+
+  .rtb-decisions, .rtb-palette{ grid-column:1 / -1; margin-top:2.8rem; }
+  .rtb-dec-head, .rtb-dec{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap:1.6rem; }
+  .rtb-dec-head{ margin-top:0.9rem; padding-bottom:0.5rem; color:var(--muted); font-size:0.74rem; letter-spacing:0.05em; }
+  .rtb-dec{ border-top:1px solid var(--line); padding:1rem 0; align-items:baseline; }
+  .rtb-dec:last-child{ border-bottom:1px solid var(--line); }
+  .rtb-dec h4{ font-family:'Fraunces'; font-weight:400; font-size:1.08rem; line-height:1.3; margin:0; display:flex; gap:0.6rem; }
+  .rtb-dec-n{ font-style:italic; color:#7D86D9; font-size:0.9rem; }
+  .rtb-dec p{ font-size:0.9rem; line-height:1.5; margin:0; }
+  .rtb-dec p b{ display:none; }
+
+  .rtb-pal-row{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:2.4rem; align-items:center; margin-top:1rem; }
+  .rtb-swatches{ display:grid; grid-template-columns:repeat(6, 4.6rem); gap:0.9rem; }
+  .rtb-swatches div{ display:flex; flex-direction:column; font-size:0.74rem; line-height:1.3; }
+  .rtb-swatches span{ display:block; aspect-ratio:1; border-radius:50%; border:1px solid rgba(30,45,75,0.14); margin-bottom:0.45rem; }
+  .rtb-swatches code{ font-size:0.66rem; color:var(--muted); }
+  .rtb-palette p{ max-width:60ch; color:#4a4a4a; font-size:0.92rem; line-height:1.6; margin:0; }
+
+  /* 07 reflection: the two poster photos side by side */
+  .rtb-photos{ align-self:start; }
+  .rtb-photos .cv-fig{ grid-column:auto; }
+  .rtb-photos .cv-fig img{ aspect-ratio:3 / 4; object-fit:cover; }
+
+  @media (max-width:1100px){
+    .rtb-voices{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .rtb-pal-row{ grid-template-columns:1fr; gap:1.2rem; }
+  }
+  @media (max-width:900px){
+    .rtb-evolve{ grid-template-columns:1fr; gap:1.8rem; }
+    .rtb-app-panel{ grid-template-columns:1fr; padding:1.6rem; }
+    .rtb-app-video{ position:static; }
+    .rtb-app video{ max-width:280px; }
+    .rtb-dec-head{ display:none; }
+    .rtb-dec{ grid-template-columns:1fr 1fr; gap:0.6rem 1.4rem; }
+    .rtb-dec h4{ grid-column:1 / -1; }
+    .rtb-dec p b{ display:block; font-weight:500; font-size:0.7rem; letter-spacing:0.05em; color:var(--muted); }
+  }
+  @media (max-width:720px){
+    #case-viewer[data-case="roomtobegin"] .cv-step.solution,
+    #case-viewer[data-case="roomtobegin"] .cv-step:has(> .rtb-side-stats){ grid-template-columns:1fr; }
+    .rtb-side-stats{ margin-top:1.6rem; }
+    .rtb-side-stats .cv-stats{ padding:0.3rem 1.2rem; }
+    .rtb-side-stats .cv-stat{ padding:0.8rem 0; }
+    .rtb-research-top{ grid-template-columns:1fr; }
+    .rtb-screens{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .rtb-dec{ grid-template-columns:1fr; }
+    .rtb-swatches{ grid-template-columns:repeat(3, 4.2rem); }
+    .rtb-photos{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width:520px){
+    .rtb-voices{ grid-template-columns:1fr; }
+    .rtb-app-panel{ padding:1.2rem; }
+    .rtb-pair{ gap:0.45rem; }
+  }
 </style>
 </head>
 <body>
@@ -1832,23 +1915,23 @@
           `a campus poster leads to a landing page that explains how it works. the app then asks how each student wants to be supported, matches them with a buddy, and helps them plan a first visit together.`,
           `the poster, website and app are designed and prototyped. the in-person buddy visit is a proposed service.`
         ), true,
-          mediaFit(RTB_VIDEO.landing
+          `<div class="cv-media rtb-hero">${RTB_VIDEO.landing
             ? rtbLoop(RTB_VIDEO.landing, 'room to begin landing page on a laptop, looping', 'rtb-laptop')
-            : fig('assets/room-to-begin/website/landing-laptop.jpg', 'room to begin landing page: you belong at marino, even while you are figuring it out'))],
+            : fig('assets/room-to-begin/website/landing-laptop.jpg', 'room to begin landing page: you belong at marino, even while you are figuring it out')}</div>`],
         ["discover", paras(
           `i interviewed 10 students, joined jingyi on her first visit to marino, and read research on gym anxiety and belonging.`,
           `watching jingyi made it click. she picked the most private cardio area, avoided machines she did not know and worried about getting hurt. knowing a space is available is different from knowing how to navigate it.`
         ), false,
-          `<div class="cv-stats" role="group" aria-label="research snapshot">
+          `<div class="cv-media rtb-side-stats"><div class="cv-stats" role="group" aria-label="research snapshot">
             <div class="cv-stat"><span class="cv-stat-n no-lc">10</span><span class="cv-stat-l">user interviews</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">01</span><span class="cv-stat-l">first-visit observation</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">04</span><span class="cv-stat-l">themes from synthesis</span></div>
-          </div>`],
+          </div></div>`],
         ["empathize", paras(
           `affinity mapping surfaced four themes: fear of judgment, unfamiliar equipment, crowded spaces and very personal ideas of support. some wanted company, others wanted to be left alone.`,
           `<b>beginners don't lack motivation. they lack an environment where they feel comfortable learning.</b> i followed laila, a 21-year-old student persona, through the journey: her hardest moments started before she even reached the gym.`
         ), false,
-          `<div class="cv-voices">
+          `<div class="cv-voices rtb-voices">
             <div class="cv-voices-head">
               <div class="cv-explore-label">what stayed with me.</div>
               <p>the barriers weren't always physical.</p>
@@ -1858,46 +1941,61 @@
             <figure class="cv-voice s3"><blockquote>“i wouldn't go alone at all.”</blockquote><figcaption>participant 02 · interview</figcaption></figure>
             <figure class="cv-voice staff st1"><blockquote>“i want to do it alone.”</blockquote><figcaption>participant 06 · interview</figcaption></figure>
           </div>
-          <div class="cv-below">
-            ${fig('assets/room-to-begin/affinity-mapping/affinity-map.jpg', 'affinity map of interview and observation notes clustered into themes')}
-            ${fig('assets/room-to-begin/personas/laila.jpg', 'persona card for laila, 21, a prospective beginner')}
-            ${fig('assets/room-to-begin/journey-maps/current-state.jpg', 'current-state journey map from deciding to go through leaving the gym')}
+          <div class="rtb-research">
+            <div class="rtb-research-top">
+              ${figCap('assets/room-to-begin/affinity-mapping/affinity-map.jpg', 'affinity map of interview and observation notes clustered into themes', 'affinity map')}
+              ${figCap('assets/room-to-begin/personas/laila.jpg', 'persona card for laila, 21, a prospective beginner', 'persona · laila')}
+            </div>
+            ${figCap('assets/room-to-begin/journey-maps/current-state.jpg', 'current-state journey map from deciding to go through leaving the gym', 'current-state journey map')}
           </div>`],
         ["ideate", paras(
           `one principle guided everything: give beginners a familiar face before asking them to face an unfamiliar space.`,
           `my first wireframes pushed people straight into onboarding. i added a landing page so students understand the service before committing. i also changed “book a session” to “find a time together”, because a buddy is a peer, not a trainer.`
         ), false,
-          mediaFit(
-            fig('assets/room-to-begin/ideation/poster-sketches.jpg', 'pencil wireframes of the room to begin campus poster'),
-            fig('assets/room-to-begin/ideation/onboarding-wireframes.jpg', 'pencil wireframes of the landing screen and onboarding')
-          )],
+          `<div class="rtb-evolve">
+            <div class="rtb-pair rtb-pair-poster">
+              ${figCap('assets/room-to-begin/ideation/poster-sketches.jpg', 'pencil wireframes of the room to begin campus poster', 'poster · sketches')}
+              <span class="rtb-arrow" aria-hidden="true">→</span>
+              ${figCap('assets/room-to-begin/poster/poster.jpg', 'the final room to begin campus poster', 'final poster')}
+            </div>
+            <div class="rtb-pair rtb-pair-app">
+              ${figCap('assets/room-to-begin/ideation/onboarding-wireframes.jpg', 'pencil wireframes of the landing screen and onboarding', 'onboarding · wireframes')}
+              <span class="rtb-arrow" aria-hidden="true">→</span>
+              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'final onboarding')}
+            </div>
+          </div>`],
         ["prototype", paras(
           `i designed the poster, a landing page and a mobile app, focusing on clarity and reassurance. every screen answers something i heard in research.`
         ), false,
-          `<div class="cv-below cv-screens">
-            ${fig('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?')}
-            ${fig('assets/room-to-begin/app/onboarding-goals.jpg', 'onboarding: what are your goals for starting here?')}
-            ${fig('assets/room-to-begin/app/buddy-profile-alyssa.jpg', 'alyssa’s buddy profile with her where i began story')}
-            ${fig('assets/room-to-begin/app/schedule-matching-times.jpg', 'find a time together: matching times with alyssa')}
-            ${fig('assets/room-to-begin/app/schedule-request-sent.jpg', 'meet-up request sent, pending alyssa’s answer')}
-            ${fig('assets/room-to-begin/app/schedule-accepted.jpg', 'it’s a plan: alyssa accepted the request')}
+          `<div class="rtb-app-panel">
+            ${RTB_VIDEO.app ? `<div class="rtb-app-video">${rtbLoop(RTB_VIDEO.app, 'room to begin app prototype walkthrough, looping', 'rtb-app')}<p class="rtb-app-cap">app prototype · walkthrough</p></div>` : ''}
+            <div class="rtb-screens">
+              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'support first')}
+              ${figCap('assets/room-to-begin/app/onboarding-goals.jpg', 'onboarding: what are your goals for starting here?', 'then goals')}
+              ${figCap('assets/room-to-begin/app/buddy-profile-alyssa.jpg', 'alyssa’s buddy profile with her where i began story', 'buddy profile')}
+              ${figCap('assets/room-to-begin/app/schedule-matching-times.jpg', 'find a time together: matching times with alyssa', 'find a time together')}
+              ${figCap('assets/room-to-begin/app/schedule-request-sent.jpg', 'meet-up request sent, pending alyssa’s answer', 'request sent')}
+              ${figCap('assets/room-to-begin/app/schedule-accepted.jpg', 'it’s a plan: alyssa accepted the request', 'it’s a plan')}
+            </div>
           </div>
           <div class="rtb-decisions">
             <div class="cv-explore-label">design decisions.</div>
-            <div class="rtb-dec-grid">${RTB_DECISIONS.map(([t, r, d, w], i) => `<div class="rtb-dec"><span class="rtb-dec-n">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p><b>research</b>${r}</p><p><b>decision</b>${d}</p><p><b>why</b>${w}</p></div>`).join('')}</div>
+            <div class="rtb-dec-head" aria-hidden="true"><span></span><span>research</span><span>decision</span><span>why</span></div>
+            ${RTB_DECISIONS.map(([t, r, d, w], i) => `<div class="rtb-dec"><h4><span class="rtb-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span>${t}</h4><p><b>research</b>${r}</p><p><b>decision</b>${d}</p><p><b>why</b>${w}</p></div>`).join('')}
           </div>
           <div class="rtb-palette">
             <div class="cv-explore-label">color &amp; visual language.</div>
-            <div class="rtb-swatches">${RTB_SWATCHES.map(([n, h, c]) => `<div style="background:${h};color:${c}">${n}<code class="no-lc">${h}</code></div>`).join('')}</div>
+            <div class="rtb-pal-row">
+              <div class="rtb-swatches">${RTB_SWATCHES.map(([n, h]) => `<div><span style="background:${h}"></span>${n}<code class="no-lc">${h}</code></div>`).join('')}</div>
             <p>warm cream instead of stark white, lavender and lime for friendly energy without aggressive fitness branding, navy for readable text, plus rounded shapes and illustrated avatars. these reflect my intent for a welcoming feel; they haven't been tested with users yet.</p>
+            </div>
           </div>`],
         ["reflection", paras(
           `belonging is not the same as confidence. people shouldn't need experience before they feel welcome.`,
           `a service exists beyond the interface. the app only matters if the in-person visit genuinely supports the person who shows up.`,
           `room to begin is an academic concept, not a deployed service. next, i'd test it with beginner students and work through buddy recruitment, safety and training.`
         ), false,
-          `<div class="cv-media cv-fill cv-fill-photo">${fig('assets/room-to-begin/poster/poster-on-campus-1.jpg', 'a student pointing at the printed room to begin poster on a wall')}${fig('assets/room-to-begin/poster/poster-on-campus-2.jpg', 'the printed room to begin poster mounted on a wall')}</div>`
-          + (RTB_VIDEO.app ? `<div class="cv-wide-video rtb-app-video"><div class="cv-explore-label">app prototype.</div>${rtbLoop(RTB_VIDEO.app, 'room to begin app prototype walkthrough, looping', 'rtb-app')}</div>` : '')]
+          `<div class="cv-media rtb-photos">${fig('assets/room-to-begin/poster/poster-on-campus-1.jpg', 'a student pointing at the printed room to begin poster on a wall')}${fig('assets/room-to-begin/poster/poster-on-campus-2.jpg', 'the printed room to begin poster mounted on a wall')}</div>`]
       ]
     },
     fieldnotes: {
@@ -2096,6 +2194,7 @@
     html += `<div class="cv-built"><b>built with</b>: ${data.built}</div>`;
     if(data.closing) html += data.closing;
     viewer.innerHTML = html;
+    viewer.dataset.case = key;
     viewer.classList.add('open');
     document.getElementById('cvBack').addEventListener('click', closeCase);
     attachStepObserver();
