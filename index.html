@@ -1131,6 +1131,371 @@
     .hero-line-1, .hero-line-2, .envelope, .city{ opacity:1; transform:none; }
     .cv-voice{ opacity:1; transform:none; }
   }
+  /* =========================================================
+     ROOM TO BEGIN case study (scoped to .rtb)
+     ========================================================= */
+  .rtb{
+    --peri:#7D86D9; --lime:#E9F58C; --navy:#1E2D4B;
+    --cream:#FAF9F5; --lav:#F1EEFC; --sage:#F0F4E4;
+    --bleed:4.5vw; --gap:clamp(1rem, 2.6vw, 2.6rem);
+    color:var(--ink);
+  }
+  .rtb figure{ margin:0; }
+  .rtb img{ display:block; max-width:100%; height:auto; }
+  .rtb p + p{ margin-top:1rem; }
+  .rtb-band{ margin-inline:calc(-1 * var(--bleed)); padding-inline:var(--bleed); }
+  .rtb-grid{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gap); row-gap:2.6rem; }
+  .rtb-sec{ padding-block:clamp(4.5rem, 9vw, 7.5rem); border-top:1px solid var(--line); scroll-margin-top:calc(var(--rtb-top, 4.4rem) + 3.4rem); }
+  .rtb-sec.rtb-band{ border-top:none; }
+  .rtb-label{ display:flex; align-items:baseline; gap:0.55rem; font-size:0.82rem; color:var(--muted); letter-spacing:0.02em; }
+  .rtb-label b{ font-family:'Fraunces'; font-style:italic; font-weight:500; color:var(--ink); font-size:0.95rem; }
+  .rtb-h{ font-family:'Fraunces'; font-weight:400; font-size:clamp(2.1rem, 4.6vw, 3.7rem); line-height:1.06; letter-spacing:-0.025em; margin:1.1rem 0 0; max-width:17ch; }
+  .rtb-lede{ font-size:clamp(1.05rem, 1.35vw, 1.2rem); line-height:1.65; max-width:58ch; }
+  .rtb-body{ max-width:60ch; line-height:1.7; }
+  .rtb-sub{ font-family:'Fraunces'; font-style:italic; font-weight:400; font-size:clamp(1.35rem, 2vw, 1.7rem); line-height:1.25; margin:0 0 1rem; }
+  .rtb-mini{ font-size:0.76rem; letter-spacing:0.05em; color:var(--muted); margin:0 0 0.6rem; }
+  .rtb-fig figcaption{ color:var(--muted); font-size:0.8rem; line-height:1.5; margin-top:0.7rem; max-width:60ch; }
+  .rtb-zoom{ display:block; position:relative; cursor:zoom-in; }
+  .rtb-zoom img{ transition:transform .5s cubic-bezier(.22,1,.36,1), filter .3s ease; }
+  .rtb-zoom:hover img{ filter:brightness(0.97); }
+  .rtb-zoom::after{
+    content:"enlarge ↗"; position:absolute; right:0.7rem; bottom:0.7rem;
+    font-size:0.72rem; padding:0.3rem 0.6rem; border-radius:99px;
+    background:rgba(255,255,255,0.92); color:var(--navy);
+    opacity:0; transform:translateY(4px); transition:opacity .25s ease, transform .25s ease;
+  }
+  .rtb-zoom:hover::after, .rtb-zoom:focus-visible::after{ opacity:1; transform:none; }
+  .rtb-zoom:focus-visible{ outline:2px solid var(--navy); outline-offset:4px; }
+  .rtb-artifact img{ border:1px solid var(--line); background:#fff; }
+  .rtb-screen img{ border-radius:clamp(14px, 2vw, 24px); border:1px solid rgba(30,45,75,0.14); background:var(--cream); }
+  .rtb-photo img{ border-radius:2px; }
+
+  /* placeholders */
+  .rtb-ph-box{
+    aspect-ratio:var(--ar, 4 / 3); width:100%;
+    display:flex; flex-direction:column; justify-content:flex-end; gap:0.35rem;
+    padding:clamp(1rem, 2vw, 1.5rem); box-sizing:border-box;
+    border:1px dashed #b9bdd8; border-radius:4px;
+    background:repeating-linear-gradient(135deg, rgba(125,134,217,0.06) 0 12px, transparent 12px 24px), #fff;
+    color:var(--navy);
+  }
+  .rtb-ph-tag{ color:var(--navy); align-self:flex-start; font-size:0.7rem; letter-spacing:0.05em; padding:0.2rem 0.55rem; border-radius:99px; background:var(--lime); }
+  .rtb-ph-name{ font-family:'Fraunces'; font-style:italic; font-size:1.05rem; line-height:1.3; }
+  .rtb-ph-box code{ font-size:0.7rem; color:#5b6283; word-break:break-all; }
+
+  /* buttons and tags */
+  .rtb-btn{
+    display:inline-flex; align-items:center; gap:0.5rem; min-height:44px; box-sizing:border-box;
+    padding:0.7rem 1.25rem; border-radius:99px; background:var(--navy); color:var(--cream);
+    font-size:0.92rem; transition:background .25s ease, color .25s ease, transform .25s ease;
+  }
+  .rtb-btn:hover{ background:var(--lime); color:var(--navy); }
+  .rtb-btn:focus-visible{ outline:2px solid var(--navy); outline-offset:3px; }
+  .rtb-tag{ display:inline-flex; align-items:center; gap:0.4rem; font-size:0.72rem; letter-spacing:0.04em; padding:0.25rem 0.65rem; border-radius:99px; border:1px solid currentColor; }
+  .rtb-tag.is-built{ background:var(--navy); color:var(--cream); border-color:var(--navy); }
+  .rtb-tag.is-proposed{ border-style:dashed; color:var(--navy); }
+  .rtb-tag.is-hypothesis{ background:var(--lime); color:var(--navy); border-color:var(--lime); }
+
+  /* chapter nav + progress */
+  .rtb-chapters{
+    position:sticky; top:var(--rtb-top, 4.4rem); z-index:20;
+    margin:0 calc(-1 * var(--bleed)); padding:0 var(--bleed);
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .rtb-chapters ol{ list-style:none; margin:0; padding:0; display:flex; gap:clamp(0.4rem, 2vw, 1.8rem); overflow-x:auto; scrollbar-width:none; }
+  .rtb-chapters ol::-webkit-scrollbar{ display:none; }
+  .rtb-chapters a{ display:flex; align-items:center; min-height:44px; white-space:nowrap; font-size:0.8rem; color:var(--muted); transition:color .2s ease; }
+  .rtb-chapters a b{ font-family:'Fraunces'; font-style:italic; font-weight:500; margin-right:0.3rem; }
+  .rtb-chapters a:hover, .rtb-chapters a.is-active{ color:var(--ink); }
+  .rtb-chapters a.is-active b{ background:linear-gradient(transparent 55%, var(--lime) 55%); }
+  .rtb-chapters a:focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
+  .rtb-progress{ position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; }
+  .rtb-progress span{ display:block; height:100%; width:100%; background:var(--peri); transform-origin:left; transform:scaleX(0); }
+
+  /* hero */
+  .rtb-hero{ background:var(--cream); padding-top:clamp(2.5rem, 6vw, 5rem); padding-bottom:clamp(2.5rem, 5vw, 4rem); }
+  .rtb-hero-top{ align-items:center; }
+  .rtb-hero-text{ grid-column:1 / 6; }
+  .rtb-kicker{ font-size:0.8rem; color:var(--muted); letter-spacing:0.03em; }
+  .rtb-title{ font-family:'Fraunces'; font-weight:400; font-size:clamp(3.6rem, 9.6vw, 8.6rem); line-height:0.9; letter-spacing:-0.045em; margin:1.2rem 0 1.4rem; color:var(--navy); }
+  .rtb-tagline{ font-family:'Fraunces'; font-style:italic; font-size:clamp(1.3rem, 2.2vw, 1.8rem); line-height:1.25; }
+  .rtb-tagline span{ background:linear-gradient(transparent 58%, var(--lime) 58%); padding:0 0.1em; }
+  .rtb-intro{ margin-top:1.4rem; max-width:42ch; line-height:1.65; }
+  .rtb-hero-text .rtb-btn{ margin-top:1.8rem; }
+  .rtb-hero-art{
+    grid-column:6 / 13; position:relative;
+    display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); grid-template-rows:repeat(12, minmax(0,1fr));
+    aspect-ratio:1 / 1.02;
+  }
+  .rtb-hero-art > *{ min-width:0; }
+  .rtb-hero-art .art-landing{ grid-column:3 / 13; grid-row:1 / 7; align-self:start; z-index:1; }
+  .rtb-hero-art .art-landing img{ border-radius:6px; box-shadow:0 20px 40px -28px rgba(30,45,75,0.45); }
+  .rtb-hero-art .art-poster{ grid-column:1 / 6; grid-row:4 / 13; align-self:end; z-index:2; }
+  .rtb-hero-art .art-poster img{ box-shadow:0 24px 44px -26px rgba(30,45,75,0.5); }
+  .rtb-hero-art .art-phone-a{ grid-column:6 / 9; grid-row:5 / 13; align-self:end; z-index:3; transform:translateY(-6%); }
+  .rtb-hero-art .art-phone-b{ grid-column:9 / 12; grid-row:6 / 13; align-self:end; z-index:3; }
+  .rtb-hero-art .art-phone-a img, .rtb-hero-art .art-phone-b img{ box-shadow:0 22px 38px -24px rgba(30,45,75,0.5); }
+  .rtb-meta{ margin:clamp(2.5rem, 5vw, 4rem) 0 0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--gap); }
+  .rtb-meta div{ border-top:1px solid var(--navy); padding-top:0.8rem; }
+  .rtb-meta dt{ font-size:0.74rem; letter-spacing:0.05em; color:var(--muted); margin-bottom:0.35rem; }
+  .rtb-meta dd{ margin:0; font-size:0.92rem; line-height:1.5; }
+
+  /* 01 overview */
+  .rtb-ov-text{ grid-column:1 / 7; }
+  .rtb-ov-photo{ grid-column:8 / 13; align-self:start; }
+  .rtb-brief{ margin:2.4rem 0 1.8rem; }
+  .rtb-brief span{ display:block; font-size:0.78rem; letter-spacing:0.05em; color:var(--muted); margin-bottom:0.4rem; }
+  .rtb-brief strong{ display:block; font-family:'Fraunces'; font-style:italic; font-weight:400; font-size:clamp(2.4rem, 5vw, 4.2rem); line-height:1; letter-spacing:-0.03em; color:var(--peri); }
+  .rtb-hmw{ margin:clamp(3.5rem, 7vw, 6rem) 0 0; padding:0; border:none; }
+  .rtb-hmw .rtb-mini{ margin-bottom:1rem; }
+  .rtb-hmw p{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.8rem, 4.2vw, 3.5rem); line-height:1.14; letter-spacing:-0.02em; max-width:24ch; }
+  .rtb-hmw mark{ background:linear-gradient(transparent 60%, var(--lime) 60%); color:inherit; padding:0 0.06em; }
+  .rtb-after-hmw{ margin-top:1.8rem; max-width:52ch; color:var(--muted); }
+
+  /* 02 solution */
+  .rtb-solution{ background:var(--lav); }
+  .rtb-sol-head .rtb-head-l{ grid-column:1 / 7; }
+  .rtb-sol-head .rtb-head-r{ grid-column:7 / 13; align-self:end; }
+  .rtb-sol-head .rtb-btn{ margin-top:1.6rem; }
+  .rtb-legend{ display:flex; flex-wrap:wrap; gap:0.7rem; margin:clamp(3rem, 6vw, 4.5rem) 0 0; align-items:center; font-size:0.85rem; }
+  .rtb-tp{ margin-top:clamp(3.5rem, 7vw, 5.5rem); }
+  .rtb-tp-n{ font-family:'Fraunces'; font-style:italic; font-size:clamp(2.6rem, 5vw, 4.2rem); line-height:1; color:var(--peri); }
+  .rtb-tp-name{ font-family:'Fraunces'; font-size:clamp(1.5rem, 2.4vw, 2rem); margin:0.3rem 0 0.8rem; }
+  .rtb-tp p{ max-width:44ch; line-height:1.65; }
+  .rtb-tp .rtb-tag{ margin-bottom:1rem; }
+  .rtb-tp1 .tp-poster{ grid-column:1 / 6; }
+  .rtb-tp1 .tp-text{ grid-column:7 / 13; align-self:center; }
+  .rtb-tp2 .tp-text{ grid-column:1 / 4; }
+  .rtb-tp2 .tp-img{ grid-column:4 / 13; }
+  .rtb-tp-trio{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--gap); align-items:start; }
+  .rtb-tp-trio > div:nth-child(2){ margin-top:clamp(2rem, 6vw, 5rem); }
+  .rtb-tp-trio > div:nth-child(3){ margin-top:clamp(1rem, 3vw, 2.5rem); }
+  .rtb-tp-trio .rtb-screen{ max-width:300px; margin-bottom:1.4rem; }
+  .rtb-tp6{ margin-top:clamp(3.5rem, 7vw, 5.5rem); background:var(--navy); color:var(--cream); border-radius:4px; padding:clamp(2rem, 5vw, 4rem); }
+  .rtb-tp6 .rtb-tp-n{ color:var(--lime); }
+  .rtb-tp6 .rtb-tag{ color:var(--lime); }
+  .rtb-tp6 .rtb-big{ font-family:'Fraunces'; font-style:italic; font-size:clamp(1.7rem, 3.4vw, 2.8rem); line-height:1.15; margin-top:1.2rem; max-width:22ch; color:var(--lime); }
+  .rtb-tp6-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--gap); align-items:end; }
+
+  /* 03 discover */
+  .rtb-disc-head{ grid-column:1 / 8; }
+  .rtb-methods{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--gap); margin-top:clamp(3rem, 6vw, 4.5rem); }
+  .rtb-method{ border-top:1px solid var(--ink); padding-top:1rem; }
+  .rtb-method .num{ font-family:'Fraunces'; font-size:clamp(3.2rem, 6.5vw, 5.4rem); line-height:1; letter-spacing:-0.03em; color:var(--navy); }
+  .rtb-method h5{ font-size:1rem; font-weight:500; margin:0.6rem 0 0.4rem; }
+  .rtb-method p{ color:var(--muted); font-size:0.92rem; line-height:1.55; }
+  .rtb-questions{ margin-top:clamp(3rem, 6vw, 4.5rem); }
+  .rtb-questions-l{ grid-column:1 / 5; }
+  .rtb-questions ol{ grid-column:5 / 13; list-style:none; padding:0; margin:0; counter-reset:q; }
+  .rtb-questions li{ counter-increment:q; display:flex; gap:1.2rem; align-items:baseline; padding:1rem 0; border-bottom:1px solid var(--line); font-family:'Fraunces'; font-style:italic; font-size:clamp(1.3rem, 2.2vw, 1.8rem); }
+  .rtb-questions li::before{ content:counter(q, decimal-leading-zero); font-family:'Inter'; font-style:normal; font-size:0.78rem; color:var(--muted); }
+  .rtb-notebook{ margin-top:clamp(3.5rem, 7vw, 5.5rem); background:var(--sage); padding-top:clamp(3rem, 6vw, 5rem); padding-bottom:clamp(3rem, 6vw, 5rem); }
+  .rtb-nb-photo{ grid-column:1 / 6; }
+  .rtb-nb-text{ grid-column:7 / 13; align-self:center; }
+  .rtb-nb-obs{ list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:0.9rem; }
+  .rtb-nb-obs li{ display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:1rem; align-items:baseline; border-top:1px solid rgba(30,45,75,0.18); padding-top:0.8rem; }
+  .rtb-nb-obs li span{ font-size:0.76rem; letter-spacing:0.05em; color:var(--navy); }
+  .rtb-nb-obs li q{ font-family:'Fraunces'; font-style:italic; font-size:1.1rem; }
+  .rtb-statement{ font-family:'Fraunces'; font-size:clamp(1.4rem, 2.4vw, 1.95rem); line-height:1.3; margin-top:1.8rem; max-width:26ch; }
+  .rtb-nb-more{ grid-column:1 / 13; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--gap); }
+  .rtb-pullquote{ margin:clamp(3.5rem, 7vw, 5.5rem) auto 0; padding:0; border:none; max-width:900px; text-align:center; }
+  .rtb-pullquote p{ font-family:'Fraunces'; font-style:italic; font-size:clamp(1.8rem, 3.6vw, 3rem); line-height:1.2; }
+  .rtb-pullquote cite{ display:block; margin-top:1rem; font-style:normal; font-size:0.85rem; color:var(--muted); }
+  .rtb-refs{ margin-top:clamp(3rem, 6vw, 4.5rem); }
+  .rtb-refs-l{ grid-column:1 / 5; }
+  .rtb-refs ol{ grid-column:5 / 13; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.4rem var(--gap); }
+  .rtb-refs li b{ display:block; font-weight:500; margin-bottom:0.3rem; }
+  .rtb-refs li span{ display:block; color:var(--muted); font-size:0.88rem; line-height:1.55; }
+  .rtb-refs li em{ display:block; margin-top:0.35rem; font-size:0.74rem; color:var(--muted); font-style:normal; }
+
+  /* 04 empathize */
+  .rtb-wide{ margin-top:clamp(2.5rem, 5vw, 3.5rem); }
+  .rtb-themes{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(2rem, 4vw, 3.5rem) var(--gap); margin-top:clamp(3.5rem, 7vw, 5rem); }
+  .rtb-theme{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1.3rem; border-top:1px solid var(--ink); padding-top:1.2rem; }
+  .rtb-theme .num{ font-family:'Fraunces'; font-style:italic; font-size:clamp(2.2rem, 4vw, 3.2rem); line-height:1; color:var(--peri); }
+  .rtb-theme h5{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.35rem, 2.2vw, 1.75rem); margin:0 0 0.5rem; }
+  .rtb-theme p{ line-height:1.6; }
+  .rtb-theme blockquote{ margin:1rem 0 0; padding:0 0 0 0.9rem; border-left:2px solid var(--lime); font-family:'Fraunces'; font-style:italic; font-size:1.05rem; }
+  .rtb-theme blockquote cite{ display:block; font-family:'Inter'; font-style:normal; font-size:0.75rem; color:var(--muted); margin-top:0.25rem; }
+  .rtb-insight{ margin:clamp(4rem, 9vw, 7rem) 0; text-align:center; }
+  .rtb-insight p{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.9rem, 4.4vw, 3.6rem); line-height:1.15; letter-spacing:-0.02em; max-width:26ch; margin:0 auto; color:var(--navy); }
+  .rtb-insight p em{ background:linear-gradient(transparent 60%, var(--lime) 60%); }
+  .rtb-laila .ll-img{ grid-column:1 / 7; }
+  .rtb-laila .ll-text{ grid-column:8 / 13; align-self:center; }
+  .rtb-laila .ll-name{ font-family:'Fraunces'; font-size:clamp(3rem, 6vw, 5rem); line-height:1; letter-spacing:-0.03em; color:var(--navy); }
+  .rtb-laila .ll-meta{ color:var(--muted); font-size:0.88rem; margin:0.6rem 0 1.2rem; }
+  .rtb-laila ul{ list-style:none; margin:1.2rem 0 0; padding:0; }
+  .rtb-laila li{ padding:0.55rem 0; border-top:1px solid var(--line); font-size:0.95rem; }
+  .rtb-personas-more{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--gap); margin-top:clamp(2.5rem, 5vw, 3.5rem); }
+  .rtb-personas-more h5{ font-family:'Fraunces'; font-size:1.5rem; font-weight:400; margin:1rem 0 0.2rem; }
+  .rtb-personas-more p{ color:var(--muted); font-size:0.92rem; line-height:1.55; max-width:46ch; }
+  .rtb-journey{ margin-top:clamp(4rem, 8vw, 6rem); }
+  .rtb-journey-quote{ font-family:'Fraunces'; font-style:italic; font-size:clamp(1.6rem, 3vw, 2.5rem); line-height:1.2; max-width:28ch; }
+  .rtb-phases{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--gap); margin-top:2.5rem; }
+  .rtb-phases div{ border-top:2px solid var(--peri); padding-top:0.9rem; }
+  .rtb-phases h5{ font-size:0.8rem; letter-spacing:0.05em; font-weight:500; margin:0 0 0.4rem; color:var(--navy); }
+  .rtb-phases p{ line-height:1.6; font-size:0.95rem; }
+
+  /* 05 ideate */
+  .rtb-principle{ margin:clamp(3rem, 6vw, 4.5rem) 0 0; }
+  .rtb-principle p{ font-family:'Fraunces'; font-size:clamp(1.9rem, 4.2vw, 3.4rem); line-height:1.14; letter-spacing:-0.02em; max-width:22ch; }
+  .rtb-principle p em{ font-style:italic; color:var(--peri); }
+  .rtb-sketches{ margin-top:clamp(3.5rem, 7vw, 5rem); }
+  .rtb-sketches .sk-a{ grid-column:1 / 8; }
+  .rtb-sketches .sk-b{ grid-column:8 / 13; margin-top:clamp(2rem, 6vw, 5rem); }
+  .rtb-map{ margin-top:clamp(3.5rem, 7vw, 5rem); }
+  .rtb-map-l{ grid-column:1 / 5; }
+  .rtb-map ol{ grid-column:5 / 13; list-style:none; padding:0; margin:0; }
+  .rtb-map li{ display:grid; grid-template-columns:minmax(0,1fr) 2.2rem minmax(0,1fr); align-items:baseline; gap:0.6rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+  .rtb-map li:first-child{ border-top:1px solid var(--ink); }
+  .rtb-map li span:first-child{ color:var(--muted); }
+  .rtb-map li i{ font-style:normal; color:var(--peri); text-align:center; }
+  .rtb-map li span:last-child{ font-family:'Fraunces'; font-style:italic; font-size:1.15rem; }
+  .rtb-decisions{ margin-top:clamp(4.5rem, 9vw, 7rem); }
+  .rtb-dec{ padding:clamp(2.5rem, 5vw, 4rem) 0; border-top:1px solid var(--ink); align-items:start; }
+  .rtb-dec .dec-media{ grid-column:1 / 6; display:grid; grid-template-columns:repeat(var(--n, 1), minmax(0,1fr)); gap:1rem; align-items:start; }
+  .rtb-dec .dec-text{ grid-column:7 / 13; }
+  .rtb-dec .dec-media[style*="--n:1"] .rtb-screen{ max-width:290px; }
+  .rtb-dec.flip .dec-media{ grid-column:8 / 13; grid-row:1; }
+  .rtb-dec.flip .dec-text{ grid-column:1 / 7; grid-row:1; }
+  .rtb-dec .dec-n{ font-family:'Fraunces'; font-style:italic; color:var(--peri); font-size:1.05rem; }
+  .rtb-dec h5{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.6rem, 2.8vw, 2.3rem); line-height:1.12; margin:0.3rem 0 1rem; max-width:20ch; }
+  .rtb-dec .rtb-tag{ margin:0 0.4rem 1.4rem 0; }
+  .rtb-chain{ list-style:none; margin:0; padding:0; }
+  .rtb-chain li{ display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:1rem; padding:0.85rem 0; border-top:1px solid var(--line); line-height:1.6; }
+  .rtb-chain li > span{ font-size:0.74rem; letter-spacing:0.05em; color:var(--muted); padding-top:0.2rem; }
+  .rtb-chain li.is-decision{ background:linear-gradient(90deg, var(--lav), transparent); }
+  .rtb-chain li.is-decision > span{ color:var(--navy); }
+  .rtb-chain li.is-decision > p{ font-weight:500; }
+  .rtb-iter{ margin-top:1.4rem; padding:1rem 1.2rem; background:var(--cream); border-left:2px solid var(--peri); font-size:0.92rem; line-height:1.6; }
+  .rtb-iter b{ display:block; font-size:0.74rem; letter-spacing:0.05em; font-weight:500; color:var(--navy); margin-bottom:0.3rem; }
+  .rtb-service{ margin-top:clamp(4.5rem, 9vw, 7rem); }
+  .rtb-touch{ list-style:none; padding:0; margin:2.4rem 0 0; display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); position:relative; }
+  .rtb-touch::before{ content:""; position:absolute; left:0; right:0; top:0.55rem; border-top:1px solid var(--navy); }
+  .rtb-touch li{ position:relative; padding:2rem 0.8rem 0 0; font-size:0.88rem; line-height:1.45; }
+  .rtb-touch li::before{ content:""; position:absolute; left:0; top:0.1rem; width:0.9rem; height:0.9rem; border-radius:50%; background:var(--navy); }
+  .rtb-touch li.is-proposed::before{ background:#fff; border:1px dashed var(--navy); box-sizing:border-box; }
+  .rtb-touch li b{ display:block; font-weight:500; margin-bottom:0.2rem; }
+  .rtb-touch li small{ color:var(--muted); font-size:0.74rem; }
+
+  /* 06 prototype */
+  .rtb-proto-block{ margin-top:clamp(4rem, 8vw, 6rem); }
+  .rtb-pb-head{ display:flex; align-items:baseline; gap:0.9rem; margin-bottom:1.6rem; }
+  .rtb-pb-head .letter{ font-family:'Fraunces'; font-style:italic; color:var(--peri); font-size:1.2rem; }
+  .rtb-pb-head h5{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.6rem, 2.8vw, 2.2rem); margin:0; }
+  .rtb-poster-spread .ps-poster{ grid-column:1 / 6; }
+  .rtb-poster-spread .ps-text{ grid-column:6 / 9; align-self:center; }
+  .rtb-poster-spread .ps-photos{ grid-column:9 / 13; display:grid; gap:1rem; align-self:end; }
+  .rtb-landing-spread .ls-main{ grid-column:1 / 9; }
+  .rtb-landing-spread .ls-side{ grid-column:9 / 13; }
+  .rtb-landing-spread .ls-side p{ line-height:1.65; margin-bottom:1.4rem; }
+  .rtb-gallery{ display:grid; grid-template-columns:repeat(var(--cols, 4), minmax(0,1fr)); gap:var(--gap); align-items:start; }
+  .rtb-gallery .rtb-screen{ max-width:300px; }
+  .rtb-gallery .note{ margin-top:1rem; }
+  .rtb-gallery .note b{ display:block; font-family:'Fraunces'; font-weight:400; font-style:italic; font-size:1.12rem; margin-bottom:0.3rem; }
+  .rtb-gallery .note p{ font-size:0.9rem; line-height:1.55; color:#4a4a4a; }
+  .rtb-buddy .bd-screens{ grid-column:1 / 7; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--gap); }
+  .rtb-buddy .bd-screens > :nth-child(2){ margin-top:clamp(1.5rem, 4vw, 3.5rem); }
+  .rtb-buddy .bd-notes{ grid-column:8 / 13; align-self:center; }
+  .rtb-anno{ list-style:none; margin:0; padding:0; counter-reset:a; }
+  .rtb-anno li{ counter-increment:a; display:grid; grid-template-columns:2rem minmax(0,1fr); padding:1rem 0; border-top:1px solid var(--line); line-height:1.6; }
+  .rtb-anno li::before{ content:counter(a); width:1.5rem; height:1.5rem; border-radius:50%; background:var(--lime); color:var(--navy); font-size:0.75rem; display:grid; place-items:center; }
+  .rtb-anno li b{ display:block; font-weight:500; }
+  .rtb-home .hm-ph{ grid-column:1 / 5; max-width:260px; }
+  .rtb-home .hm-text{ grid-column:6 / 12; align-self:center; }
+  .rtb-video{ margin-top:clamp(4rem, 8vw, 6rem); background:var(--navy); color:var(--cream); padding-top:clamp(3rem, 6vw, 5rem); padding-bottom:clamp(3rem, 6vw, 5rem); scroll-margin-top:calc(var(--rtb-top, 4.4rem) + 3.4rem); }
+  .rtb-video .rtb-pb-head .letter{ color:var(--lime); }
+  .rtb-video-frame{ max-width:1100px; margin:0 auto; }
+  .rtb-video-frame video{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; background:#0f1a30; border-radius:6px; }
+  .rtb-video-frame .rtb-ph-box{ aspect-ratio:16 / 9; background:repeating-linear-gradient(135deg, rgba(233,245,140,0.06) 0 14px, transparent 14px 28px), #16233f; border-color:rgba(233,245,140,0.45); color:var(--cream); align-items:center; justify-content:center; text-align:center; }
+  .rtb-video-frame .rtb-ph-box code{ color:rgba(250,249,245,0.7); }
+  .rtb-video-frame .rtb-ph-tag{ align-self:center; color:var(--navy); }
+  .rtb-video-frame .rtb-play{ width:4.2rem; height:4.2rem; border-radius:50%; background:var(--lime); color:var(--navy); display:grid; place-items:center; font-size:1.3rem; margin-bottom:0.6rem; }
+  .rtb-video-links{ display:flex; flex-wrap:wrap; gap:1rem 1.6rem; justify-content:center; margin-top:1.4rem; font-size:0.9rem; }
+  .rtb-video-links a{ color:var(--lime); text-decoration:underline; text-underline-offset:4px; min-height:44px; display:inline-flex; align-items:center; }
+  .rtb-video-links span{ color:rgba(250,249,245,0.7); display:inline-flex; align-items:center; }
+  .rtb-lang .lg-l{ grid-column:1 / 5; }
+  .rtb-lang .lg-r{ grid-column:5 / 13; }
+  .rtb-swatches{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.6rem; margin-bottom:2rem; }
+  .rtb-swatches div{ aspect-ratio:1 / 1.15; border-radius:4px; border:1px solid rgba(30,45,75,0.12); display:flex; flex-direction:column; justify-content:flex-end; padding:0.6rem; box-sizing:border-box; font-size:0.7rem; line-height:1.3; }
+  .rtb-swatches code{ font-size:0.66rem; opacity:0.8; }
+  .rtb-lang ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 var(--gap); }
+  .rtb-lang li{ padding:0.9rem 0; border-top:1px solid var(--line); line-height:1.55; font-size:0.94rem; }
+  .rtb-lang li b{ display:block; font-weight:500; }
+
+  /* 07 reflection */
+  .rtb-ref-head{ grid-column:1 / 8; }
+  .rtb-learned{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--gap); margin-top:clamp(3rem, 6vw, 4.5rem); }
+  .rtb-learned div{ border-top:1px solid var(--ink); padding-top:1rem; }
+  .rtb-learned h5{ font-family:'Fraunces'; font-weight:400; font-size:clamp(1.3rem, 2vw, 1.6rem); line-height:1.2; margin:0 0 0.6rem; }
+  .rtb-learned p{ color:#4a4a4a; line-height:1.6; }
+  .rtb-next{ margin-top:clamp(3rem, 6vw, 4.5rem); }
+  .rtb-next-l{ grid-column:1 / 5; }
+  .rtb-next ul{ grid-column:5 / 13; list-style:none; margin:0; padding:0; }
+  .rtb-next li{ padding:0.85rem 0; border-top:1px solid var(--line); display:flex; gap:1rem; }
+  .rtb-next li::before{ content:"→"; color:var(--peri); }
+  .rtb-closing{ background:var(--navy); color:var(--cream); padding-top:clamp(5rem, 11vw, 9rem); padding-bottom:clamp(4rem, 9vw, 7rem); }
+  .rtb-closing .line{ font-family:'Fraunces'; font-weight:400; font-size:clamp(2rem, 5vw, 4.4rem); line-height:1.08; letter-spacing:-0.025em; max-width:20ch; }
+  .rtb-closing .line + .line{ margin-top:clamp(2rem, 4vw, 3rem); color:var(--lime); font-style:italic; margin-left:auto; text-align:right; }
+  .rtb-closing .line span{ display:block; font-family:'Inter'; font-style:normal; font-size:0.8rem; letter-spacing:0.05em; color:rgba(250,249,245,0.6); margin-bottom:0.8rem; }
+  .rtb-sign{ display:flex; align-items:center; gap:1.4rem; margin-top:clamp(4rem, 8vw, 6rem); padding-top:2rem; border-top:1px solid rgba(250,249,245,0.2); }
+  .rtb-sign img{ width:clamp(64px, 8vw, 96px); height:auto; border-radius:50%; }
+  .rtb-sign p{ font-family:'Fraunces'; font-size:clamp(1.6rem, 3vw, 2.4rem); line-height:1.1; }
+  .rtb-sign p em{ display:block; font-size:0.55em; color:var(--lime); margin-top:0.3rem; }
+
+  /* lightbox */
+  .rtb-lightbox{ border:none; padding:0; max-width:100vw; max-height:100vh; width:100vw; height:100vh; background:rgba(16,22,38,0.92); color:var(--bg); }
+  .rtb-lightbox::backdrop{ background:rgba(16,22,38,0.6); }
+  .rtb-lightbox .lb-inner{ width:100%; height:100%; overflow:auto; display:grid; place-items:center; box-sizing:border-box; padding:4rem 3vw 3rem; }
+  .rtb-lightbox img{ max-width:94vw; max-height:80vh; width:auto; height:auto; cursor:zoom-in; background:#fff; }
+  .rtb-lightbox.is-full img{ max-width:none; max-height:none; cursor:zoom-out; }
+  .rtb-lightbox .lb-cap{ margin-top:1rem; font-size:0.85rem; color:rgba(255,255,255,0.75); max-width:70ch; text-align:center; }
+  .rtb-lightbox .lb-close{ position:fixed; top:1rem; right:1rem; min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid rgba(255,255,255,0.4); background:rgba(0,0,0,0.3); color:#fff; font-size:0.9rem; cursor:pointer; }
+  .rtb-lightbox .lb-close:focus-visible{ outline:2px solid var(--lime, #E9F58C); outline-offset:2px; }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .rtb-hero-text, .rtb-hero-art{ grid-column:1 / -1; }
+    .rtb-hero-art{ max-width:640px; width:100%; justify-self:center; }
+    .rtb-meta{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .rtb-touch{ grid-template-columns:repeat(4, minmax(0,1fr)); row-gap:2rem; }
+    .rtb-touch::before{ display:none; }
+    .rtb-gallery{ --cols:2 !important; }
+    .rtb-poster-spread .ps-poster{ grid-column:1 / 7; }
+    .rtb-poster-spread .ps-text{ grid-column:7 / 13; align-self:start; }
+    .rtb-poster-spread .ps-photos{ grid-column:1 / -1; grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .rtb-dec .dec-media, .rtb-dec.flip .dec-media, .rtb-dec .dec-text, .rtb-dec.flip .dec-text{ grid-column:1 / -1; grid-row:auto; }
+    .rtb-dec .dec-media{ max-width:560px; }
+    .rtb-chain li{ grid-template-columns:7rem minmax(0,1fr); }
+  }
+  @media (max-width:760px){
+    .rtb-grid > *{ grid-column:1 / -1 !important; grid-row:auto !important; }
+    .rtb-grid{ row-gap:2rem; }
+    .rtb-chapters a span{ display:none; }
+    .rtb-chapters a b{ margin-right:0; }
+    .rtb-methods, .rtb-themes, .rtb-phases, .rtb-learned, .rtb-personas-more, .rtb-nb-more, .rtb-tp6-grid{ grid-template-columns:minmax(0,1fr); }
+    .rtb-refs ol, .rtb-lang ul{ grid-template-columns:minmax(0,1fr); }
+    .rtb-tp-trio{ grid-template-columns:minmax(0,1fr); }
+    .rtb-tp-trio > div{ margin-top:0 !important; display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:1.2rem; align-items:center; }
+    .rtb-tp-trio .rtb-screen{ margin-bottom:0; }
+    .rtb-sketches .sk-b{ margin-top:0; }
+    .rtb-dec .dec-media{ max-width:520px; }
+    .rtb-chain li{ grid-template-columns:minmax(0,1fr); gap:0.2rem; }
+    .rtb-touch{ grid-template-columns:minmax(0,1fr); row-gap:0; }
+    .rtb-touch li{ padding:0.7rem 0 0.7rem 1.8rem; border-left:1px solid var(--navy); margin-left:0.45rem; }
+    .rtb-touch li::before{ left:-0.5rem; top:0.85rem; }
+    .rtb-gallery{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; padding-bottom:0.8rem; margin-inline:calc(-1 * var(--bleed)); padding-inline:var(--bleed); }
+    .rtb-gallery > div{ flex:0 0 68%; scroll-snap-align:start; }
+    .rtb-buddy .bd-screens > :nth-child(2){ margin-top:0; }
+    .rtb-swatches{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .rtb-map li{ grid-template-columns:minmax(0,1fr); gap:0.15rem; }
+    .rtb-map li i{ text-align:left; }
+    .rtb-closing .line + .line{ text-align:left; margin-left:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rtb *, .rtb *::after{ transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1584,6 +1949,630 @@
   setTab('recruiter');
 
   /* ========== CASE STUDIES ========== */
+  /* =========================================================
+     ROOM TO BEGIN case study
+     ---------------------------------------------------------
+     ASSET MAP: every image/video the case study uses lives here.
+     - files sit in assets/room-to-begin/<folder>/
+     - to swap a placeholder for a real file: drop the file in the
+       folder shown by `want`, then set `src` to that same path
+       (and update w/h to the file's pixel size so nothing shifts).
+     - any entry with src: null renders a labelled placeholder,
+       never a broken image.
+     ========================================================= */
+  const RTB_DIR = 'assets/room-to-begin/';
+  const RTB_LINKS = {
+    /* figma prototype from the final presentation: check its share settings are "anyone with the link" */
+    prototype: 'https://www.figma.com/proto/vDFLGKYTV9FzYyy3hAfzE3/Room-to-Begin?node-id=60-7&p=f&t=V5aOaPTFJUOOH0bP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=60%3A7'
+  };
+  const RTB = {
+    logo:            { src:'hero/logo.jpg', w:400, h:400, alt:'room to begin logo: two figures high-fiving beneath a barbell' },
+    /* research */
+    marinoCardio:    { src:'research/marino-cardio-floor.jpg', w:1125, h:1500, alt:'the cardio floor at marino recreation center, rows of treadmills under a curved ceiling', cap:'marino recreation center, where this project lives.' },
+    marinoCable:     { src:'research/marino-cable-machine.jpg', w:1125, h:1500, alt:'a cable machine at marino with handles and a weight stack', cap:'equipment like this came up again and again: unfamiliar, and a little intimidating to try in front of others.' },
+    interviewNotes:  { src:null, want:'research/interview-notes.jpg', w:4, h:3, label:'interview notes', alt:'notes from the ten user interviews', cap:'notes from my ten interviews.' },
+    observationNotes:{ src:null, want:'research/observation-notes.jpg', w:4, h:3, label:'field notes from the marino walkthrough', alt:'annotated field notes from the first-visit observation', cap:'field notes from the walkthrough with jingyi.' },
+    /* synthesis */
+    affinity:        { src:'affinity-mapping/affinity-map.jpg', w:2718, h:1462, alt:'affinity map of interview and observation notes clustered by colour into themes', cap:'affinity map: interview and observation notes, clustered until the four themes appeared. click to enlarge.' },
+    laila:           { src:'personas/laila.jpg', w:834, h:1040, alt:'persona card for laila, 21, a prospective beginner, listing motivation, core needs and pain points', cap:'laila’s persona card.' },
+    chelly:          { src:'personas/chelly.jpg', w:800, h:969, alt:'persona card for chelly, 35, a first-time beginner', cap:'' },
+    sydney:          { src:'personas/sydney.jpg', w:770, h:949, alt:'persona card for sydney, 27, an inconsistent gym user', cap:'' },
+    journeyNow:      { src:'journey-maps/current-state.jpg', w:2256, h:1316, alt:'current-state journey map across six stages, from deciding to go through leaving the gym, with actions, thoughts, emotions and pain points', cap:'current-state journey map. click to enlarge.' },
+    journeyFuture:   { src:'journey-maps/future-state.jpg', w:2210, h:1308, alt:'future-state journey map showing how room to begin supports each stage of a first visit', cap:'future-state journey map: the same journey with room to begin in it. click to enlarge.' },
+    /* ideation */
+    posterSketch:    { src:'ideation/poster-sketches.jpg', w:1600, h:1200, alt:'pencil wireframes of campus posters reading new to the gym and room to begin', cap:'early poster wireframes, meant for marino and around campus.' },
+    wireframes:      { src:'ideation/onboarding-wireframes.jpg', w:1124, h:1202, alt:'pencil wireframes of the landing screen and onboarding steps', cap:'first onboarding wireframes. the landing screen was added so students get context before being asked anything.' },
+    userFlow:        { src:null, want:'ideation/user-flow.png', w:16, h:9, label:'user flow', alt:'user flow from poster to confirmed meet-up', cap:'user flow.' },
+    blueprint:       { src:null, want:'service-blueprint/service-blueprint.png', w:16, h:9, label:'service blueprint', alt:'service blueprint showing frontstage, backstage and support processes', cap:'service blueprint.' },
+    /* poster */
+    poster:          { src:'poster/poster.jpg', w:1181, h:1800, alt:'room to begin poster: are you new to the gym? connect with a gym buddy, find a time together, learn the space and build confidence, with a qr code', cap:'the campus poster.' },
+    posterWall1:     { src:'poster/poster-on-campus-1.jpg', w:1050, h:1400, alt:'a student pointing at the printed room to begin poster on a wall', cap:'' },
+    posterWall2:     { src:'poster/poster-on-campus-2.jpg', w:1050, h:1400, alt:'the printed room to begin poster mounted on a grey wall', cap:'' },
+    /* website */
+    landing:         { src:'website/landing-hero.jpg', w:1671, h:1049, alt:'room to begin landing page: you belong at marino. even while you are figuring it out. meet a gym buddy. explore marino at your pace.', cap:'the landing page, made for northeastern students.' },
+    landingFull:     { src:null, want:'website/landing-full.png', w:9, h:16, label:'full landing page (how it works, gym buddies, faqs)', alt:'the full landing page', cap:'the full page: how it works, what gym buddies do, faqs.' },
+    /* app */
+    sSupport:        { src:'app/onboarding-support.jpg', w:720, h:1561, alt:'onboarding step 1 of 4: how would you like to be supported? options include get comfortable in weights area, ask questions, get a gym tour, build a routine and other', cap:'' },
+    sGoals:          { src:'app/onboarding-goals.jpg', w:720, h:1561, alt:'onboarding step 2 of 4: what are your goals for starting here? options include build strength, improve health, build stamina, learn machines and lose weight', cap:'' },
+    sSchedule:       { src:'app/onboarding-schedule.jpg', w:720, h:1561, alt:'onboarding step 3 of 4: just a few more details, with date, time and how often; these are preferences, not a booking', cap:'' },
+    sNote:           { src:'app/onboarding-note-to-self.jpg', w:720, h:1561, alt:'onboarding step 4 of 4: a note to your future self, optional, with skip for now', cap:'' },
+    sBrowse:         { src:'app/buddy-browse.jpg', w:720, h:1596, alt:'find a buddy: meet students who remember their first day, with filters and buddy cards for alyssa, marco and bea', cap:'' },
+    sProfile:        { src:'app/buddy-profile-alyssa.jpg', w:720, h:1596, alt:'alyssa’s buddy profile with a where i began story and what she can help with', cap:'' },
+    sMatch:          { src:'app/schedule-matching-times.jpg', w:720, h:1604, alt:'find a time together: your preferred time is matched, with other times that also work', cap:'' },
+    sReview:         { src:'app/schedule-review.jpg', w:720, h:1596, alt:'review your visit: visit details and what happens next before sending the request', cap:'' },
+    sSent:           { src:'app/schedule-request-sent.jpg', w:720, h:1591, alt:'meet-up request sent: you will get a notification when alyssa accepts', cap:'' },
+    sAccepted:       { src:'app/schedule-accepted.jpg', w:720, h:1591, alt:'it’s a plan: alyssa accepted your request, with add to calendar and view my plans', cap:'' },
+    sHome:           { src:null, want:'app/home-laila.png', w:9, h:19.5, label:'laila’s personalised home screen', alt:'laila’s personalised home screen', cap:'' },
+    /* prototype video */
+    video:           { src:null, want:'prototype/walkthrough.mp4', poster:null, wantPoster:'prototype/walkthrough-poster.jpg' }
+  };
+
+  function rtbFig(key, opts = {}){
+    const a = RTB[key];
+    const cls = opts.cls || '';
+    const cap = opts.cap !== undefined ? opts.cap : a.cap;
+    const capHtml = cap ? `<figcaption>${cap}</figcaption>` : '';
+    if(!a || !a.src){
+      return `<figure class="rtb-fig rtb-ph ${cls}"><div class="rtb-ph-box" style="--ar:${a.w} / ${a.h}" role="img" aria-label="placeholder for ${a.alt}"><span class="rtb-ph-tag">asset to upload</span><span class="rtb-ph-name">${a.label}</span><code class="no-lc">${RTB_DIR}${a.want}</code></div>${capHtml}</figure>`;
+    }
+    const src = RTB_DIR + a.src;
+    const img = `<img src="${src}" alt="${a.alt}" width="${a.w}" height="${a.h}" loading="${opts.eager ? 'eager' : 'lazy'}" decoding="async">`;
+    const inner = opts.zoom === false ? img : `<a href="${src}" class="rtb-zoom" target="_blank" rel="noopener" data-cursor="case" aria-label="enlarge image: ${a.alt}">${img}</a>`;
+    return `<figure class="rtb-fig ${cls}">${inner}${capHtml}</figure>`;
+  }
+  const rtbScreen = (key, opts = {}) => rtbFig(key, Object.assign({ cls:'rtb-screen' }, opts));
+
+  function rtbVideo(){
+    const v = RTB.video;
+    if(v.src){
+      return `<video controls preload="none" playsinline ${v.poster ? `poster="${RTB_DIR + v.poster}"` : ''} aria-label="room to begin prototype walkthrough"><source src="${RTB_DIR + v.src}" type="video/mp4">your browser does not support embedded video.</video>`;
+    }
+    return `<div class="rtb-ph-box" role="img" aria-label="placeholder for the prototype walkthrough video"><span class="rtb-play" aria-hidden="true">▶</span><span class="rtb-ph-tag">video to upload</span><span class="rtb-ph-name">prototype walkthrough</span><code class="no-lc">${RTB_DIR}${v.want}</code><code class="no-lc">poster frame: ${RTB_DIR}${v.wantPoster}</code></div>`;
+  }
+
+  const RTB_CHAPTERS = [['01','overview'],['02','solution'],['03','discover'],['04','empathize'],['05','ideate'],['06','prototype'],['07','reflection']];
+  const rtbLabel = (n) => `<p class="rtb-label"><b>${n}</b>/ ${RTB_CHAPTERS.find(c => c[0] === n)[1]}</p>`;
+
+  function rtbDecision(d, i){
+    const tags = d.tags.map(([cls, t]) => `<span class="rtb-tag ${cls}">${t}</span>`).join('');
+    return `<article class="rtb-grid rtb-dec${i % 2 ? ' flip' : ''}">
+      <div class="dec-media" style="--n:${d.media.length}">${d.media.map(k => RTB[k].w < RTB[k].h ? rtbScreen(k) : rtbFig(k, { cls:'rtb-artifact' })).join('')}</div>
+      <div class="dec-text">
+        <span class="dec-n">decision ${String(i + 1).padStart(2,'0')}</span>
+        <h5>${d.title}</h5>
+        ${tags}
+        <ol class="rtb-chain">
+          <li><span>research</span><p>${d.research}</p></li>
+          <li><span>opportunity</span><p>${d.opportunity}</p></li>
+          <li class="is-decision"><span>decision</span><p>${d.decision}</p></li>
+          <li><span>reasoning</span><p>${d.reasoning}</p></li>
+        </ol>
+        ${d.iteration ? `<div class="rtb-iter"><b>${d.iteration[0]}</b>${d.iteration[1]}</div>` : ''}
+      </div>
+    </article>`;
+  }
+
+  const RTB_DECISIONS = [
+    {
+      title:'a landing page before onboarding',
+      media:['landing'],
+      tags:[['is-built','in prototype'],['is-hypothesis','design hypothesis']],
+      research:'beginners felt uncertain about unfamiliar environments and about what to expect.',
+      opportunity:'let students understand the whole thing before they are asked to commit to anything.',
+      decision:'a landing page that explains room to begin, what gym buddies do and how meet-ups work, before anyone enters the app.',
+      reasoning:'less ambiguity, and an informed, low-pressure decision about whether to take part. this is a research-informed hypothesis, not a measured conversion result.',
+      iteration:['how it changed','my first wireframes pushed people straight into onboarding. i realised they needed context first: what they are getting into, and whether it is the right place for them.']
+    },
+    {
+      title:'support preferences before fitness goals',
+      media:['sSupport','sGoals'],
+      tags:[['is-built','in prototype']],
+      research:'different beginners wanted different kinds of reassurance and guidance. some wanted company, others privacy.',
+      opportunity:'separate what someone wants to achieve from what would make them comfortable starting.',
+      decision:'ask “how would you like to be supported?” on its own step, before “what are your goals?”',
+      reasoning:'what a student wants to achieve is not the same as what would make them comfortable beginning. matching on comfort first makes the buddy more useful.',
+      iteration:['iteration','an earlier version offered “go with someone”, which was redundant: going with someone is the whole service. i replaced it with a more specific form of support.']
+    },
+    {
+      title:'“where i began” stories',
+      media:['sProfile'],
+      tags:[['is-built','in prototype']],
+      research:'experienced gym-goers could feel intimidating to beginners.',
+      opportunity:'show the beginner in every experienced student.',
+      decision:'gym buddies share a short, relatable story about when they first started.',
+      reasoning:'it helps students judge how approachable someone is, and relate to a person who remembers being inexperienced.'
+    },
+    {
+      title:'scheduling with mutual confirmation',
+      media:['sMatch','sSent','sAccepted'],
+      tags:[['is-built','in prototype']],
+      research:'new experiences come with practical coordination and uncertainty about what happens next.',
+      opportunity:'make the next step obvious, for both people.',
+      decision:'show compatible times, let students review the details, and only confirm once the buddy accepts.',
+      reasoning:'a clear next step at every point, and respect for both participants’ agency: nobody is booked without saying yes.',
+      iteration:['language','early on i called this “booking a session”, which felt too formal, like meeting a trainer. it became “find a time together”, because this is a peer, not a service provider.']
+    },
+    {
+      title:'notes to self and little wins',
+      media:['sNote'],
+      tags:[['is-built','notes to self: in prototype'],['is-proposed','little wins: proposed concept']],
+      research:'the experience reaches beyond the workout, and progress is not only physical.',
+      opportunity:'make room for personal, emotional progress without turning it into another metric.',
+      decision:'an optional note to your future self during onboarding, and a proposed “little wins” reflection after visits.',
+      reasoning:'it recognises emotional progress without creating another performance obligation. little wins is a future concept and is not part of the finished prototype.'
+    }
+  ];
+
+  function renderRTB(){
+    const L = RTB_LINKS;
+    return `<div class="rtb" id="rtb">
+    <div class="rtb-chapters" role="navigation" aria-label="room to begin chapters">
+      <ol>${RTB_CHAPTERS.map(([n, t]) => `<li><a href="#rtb-${n}" data-rtb-jump><b>${n}</b><span>/ ${t}</span></a></li>`).join('')}</ol>
+      <div class="rtb-progress" aria-hidden="true"><span></span></div>
+    </div>
+
+    <header class="rtb-hero rtb-band">
+      <div class="rtb-grid rtb-hero-top">
+        <div class="rtb-hero-text">
+          <p class="rtb-kicker">case study · fall 2026</p>
+          <h3 class="rtb-title no-lc">Room to Begin</h3>
+          <p class="rtb-tagline"><span>you belong before you begin.</span></p>
+          <p class="rtb-intro">an experience designed to help northeastern students feel comfortable entering the gym, finding support, and beginning on their own terms.</p>
+          <a class="rtb-btn" href="#rtb-video" data-rtb-jump data-cursor="link">watch prototype <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="rtb-hero-art">
+          ${rtbFig('landing', { cls:'art-landing', cap:'', eager:true })}
+          ${rtbFig('poster', { cls:'art-poster', cap:'', eager:true })}
+          ${rtbScreen('sSupport', { cls:'rtb-screen art-phone-a', cap:'', eager:true })}
+          ${rtbScreen('sProfile', { cls:'rtb-screen art-phone-b', cap:'', eager:true })}
+        </div>
+      </div>
+      <dl class="rtb-meta">
+        <div><dt>role</dt><dd>ux research, experience design, ui/ux design, prototyping</dd></div>
+        <div><dt>context</dt><dd>northeastern university · experience design studio 1</dd></div>
+        <div><dt>timeline</dt><dd>fall 2026</dd></div>
+        <div><dt>type</dt><dd>academic concept · service &amp; digital experience</dd></div>
+      </dl>
+    </header>
+
+    <!-- 01 overview -->
+    <section class="rtb-sec" id="rtb-01" aria-labelledby="rtb-01-h">
+      <div class="rtb-grid">
+        <div class="rtb-ov-text">
+          ${rtbLabel('01')}
+          <h4 class="rtb-h" id="rtb-01-h">designing for belonging, not just access.</h4>
+          <p class="rtb-brief"><span>the studio brief</span><strong>design for belonging.</strong></p>
+          <div class="rtb-body">
+            <p>belonging is a feeling we rarely notice until it is missing. it can shape whether we enter a space, participate, ask questions, or decide to return.</p>
+            <p>i chose to explore this in fitness spaces, specifically marino recreation center at northeastern.</p>
+            <p>students might have physical access to the gym, but that does not mean they feel comfortable using it. for beginners, unfamiliar equipment, crowded workout areas and the sense that everyone else knows what they are doing can make an ordinary visit intimidating.</p>
+          </div>
+        </div>
+        <div class="rtb-ov-photo">${rtbFig('marinoCardio', { cls:'rtb-photo' })}</div>
+      </div>
+      <blockquote class="rtb-hmw">
+        <p class="rtb-mini">which led me to a question</p>
+        <p>how might we design fitness experiences that help beginners feel they <mark>belong</mark> before they feel confident or experienced?</p>
+      </blockquote>
+      <p class="rtb-after-hmw">the opportunity was not simply to make exercise easier. it was to make the experience of beginning feel less intimidating.</p>
+    </section>
+
+    <!-- 02 solution -->
+    <section class="rtb-sec rtb-band rtb-solution" id="rtb-02" aria-labelledby="rtb-02-h">
+      <div class="rtb-grid rtb-sol-head">
+        <div class="rtb-head-l">
+          ${rtbLabel('02')}
+          <h4 class="rtb-h" id="rtb-02-h">meet room to begin.</h4>
+        </div>
+        <div class="rtb-head-r">
+          <p class="rtb-lede">room to begin is a proposed student-to-student support experience that connects gym beginners with more experienced northeastern students, called gym buddies.</p>
+          <p class="rtb-body" style="margin-top:1rem">rather than expecting beginners to know what to do from the start, it helps them find approachable support, connect with someone who remembers being new, and gradually get familiar with marino.</p>
+          <a class="rtb-btn" href="#rtb-video" data-rtb-jump data-cursor="link">watch prototype <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="rtb-legend"><span class="rtb-tag is-built">designed &amp; prototyped</span><span class="rtb-tag is-proposed">proposed service, not prototyped</span></div>
+
+      <div class="rtb-grid rtb-tp rtb-tp1">
+        <div class="tp-poster">${rtbFig('poster', { cls:'rtb-artifact', cap:'' })}</div>
+        <div class="tp-text">
+          <div class="rtb-tp-n">01</div>
+          <h5 class="rtb-tp-name">discover</h5>
+          <span class="rtb-tag is-built">poster</span>
+          <p>a campus poster introduces room to begin and invites students to find out more, with a qr code to the landing page.</p>
+        </div>
+      </div>
+
+      <div class="rtb-grid rtb-tp rtb-tp2">
+        <div class="tp-text">
+          <div class="rtb-tp-n">02</div>
+          <h5 class="rtb-tp-name">understand</h5>
+          <span class="rtb-tag is-built">landing page</span>
+          <p>the landing page explains the service, what gym buddies do and how meet-ups work, before students decide whether to take part.</p>
+        </div>
+        <div class="tp-img">${rtbFig('landing', { cls:'rtb-artifact', cap:'' })}</div>
+      </div>
+
+      <div class="rtb-tp rtb-tp-trio">
+        <div>${rtbScreen('sSupport', { cap:'' })}<div><div class="rtb-tp-n">03</div><h5 class="rtb-tp-name">personalize</h5><p>the app asks about support preferences, goals, availability and, optionally, personal motivation.</p></div></div>
+        <div>${rtbScreen('sBrowse', { cap:'' })}<div><div class="rtb-tp-n">04</div><h5 class="rtb-tp-name">connect</h5><p>students explore gym buddy profiles and read “where i began” stories before choosing someone.</p></div></div>
+        <div>${rtbScreen('sAccepted', { cap:'' })}<div><div class="rtb-tp-n">05</div><h5 class="rtb-tp-name">plan</h5><p>matching availability helps arrange a visit. requests stay pending until the buddy accepts.</p></div></div>
+      </div>
+
+      <div class="rtb-tp6">
+        <div class="rtb-tp6-grid">
+          <div>
+            <div class="rtb-tp-n">06</div>
+            <h5 class="rtb-tp-name">begin</h5>
+            <span class="rtb-tag is-proposed">proposed in-person service · not prototyped</span>
+            <p style="margin-top:1rem">the intended in-person visit: companionship, orientation and reassurance while a beginner gets to know the gym.</p>
+          </div>
+          <p class="rtb-big">a familiar face before an unfamiliar space.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 discover -->
+    <section class="rtb-sec" id="rtb-03" aria-labelledby="rtb-03-h">
+      <div class="rtb-grid">
+        <div class="rtb-disc-head">
+          ${rtbLabel('03')}
+          <h4 class="rtb-h" id="rtb-03-h">before designing an experience, i needed to understand one.</h4>
+          <p class="rtb-lede" style="margin-top:1.6rem">i started by exploring how students experience the gym, what makes them hesitate, and what helps them feel comfortable enough to return.</p>
+        </div>
+      </div>
+      <div class="rtb-methods">
+        <div class="rtb-method"><div class="num">10</div><h5>user interviews</h5><p>motivations, insecurities, past experiences and support preferences.</p></div>
+        <div class="rtb-method"><div class="num">1</div><h5>contextual observation</h5><p>a first-time walkthrough of marino with jingyi.</p></div>
+        <div class="rtb-method"><div class="num">+</div><h5>secondary research</h5><p>gym anxiety, belonging, beginner experiences and existing forms of support.</p></div>
+      </div>
+      <div class="rtb-grid rtb-questions">
+        <div class="rtb-questions-l"><p class="rtb-sub">what i wanted to understand</p></div>
+        <ol><li>what creates uncertainty?</li><li>what makes support approachable?</li><li>what motivates someone to return?</li></ol>
+      </div>
+
+      <div class="rtb-notebook rtb-band">
+        <div class="rtb-grid">
+          <div class="rtb-nb-photo">${rtbFig('marinoCable', { cls:'rtb-photo' })}</div>
+          <div class="rtb-nb-text">
+            <p class="rtb-mini">featured research moment</p>
+            <p class="rtb-sub">a closer look at a first visit</p>
+            <p class="rtb-body">during my observation with jingyi at marino, i noticed how the physical environment shaped her decisions. she preferred a more private cardio area, felt uncomfortable exercising in front of others, and ran into unfamiliar equipment. worries about discomfort and injury added another layer of uncertainty.</p>
+            <ul class="rtb-nb-obs">
+              <li><span>visibility</span><q>i don’t want to run in front of everyone.</q></li>
+              <li><span>uncertainty</span><q>i don’t know if i am using this right.</q></li>
+              <li><span>safety</span><q>without help i will get hurt.</q></li>
+            </ul>
+            <p class="rtb-statement">knowing a space is available is different from knowing how to navigate it comfortably.</p>
+          </div>
+          <div class="rtb-nb-more">${rtbFig('observationNotes')}${rtbFig('interviewNotes')}</div>
+        </div>
+      </div>
+
+      <blockquote class="rtb-pullquote">
+        <p>“if there are already many people inside, i won’t go.”</p>
+        <cite>jingyi, during the first-visit observation</cite>
+      </blockquote>
+
+      <div class="rtb-grid rtb-refs">
+        <div class="rtb-refs-l"><p class="rtb-sub">what the literature said</p><p class="rtb-body" style="color:var(--muted)">secondary research that framed my interviews.</p></div>
+        <ol>
+          <li><b>fear of judgment</b><span>beginners may fear being judged for their bodies or lack of experience.</span><em class="no-lc">Hart et al., 1989; Salvatore &amp; Marecek, 2010</em></li>
+          <li><b>environment shapes comfort</b><span>mirrors, gendered workout areas and visibility can increase self-consciousness.</span><em class="no-lc">Coen et al., 2018; Martin Ginis et al., 2003</em></li>
+          <li><b>social support matters</b><span>friends and group support can encourage participation, though community alone does not guarantee attendance.</span><em class="no-lc">Carron et al., 1996; Whiteman-Sandland et al., 2018</em></li>
+          <li><b>motivation influences returning</b><span>enjoyment, personal value and growing competence support long-term exercise habits.</span><em class="no-lc">Teixeira et al., 2012; Pridgeon &amp; Grogan, 2012</em></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 empathize -->
+    <section class="rtb-sec" id="rtb-04" aria-labelledby="rtb-04-h">
+      ${rtbLabel('04')}
+      <h4 class="rtb-h" id="rtb-04-h">the barriers weren’t always physical.</h4>
+      <p class="rtb-lede" style="margin-top:1.6rem">after gathering research, i organised the findings with affinity mapping. four themes kept coming back.</p>
+      <div class="rtb-wide">${rtbFig('affinity', { cls:'rtb-artifact' })}</div>
+
+      <div class="rtb-themes">
+        <div class="rtb-theme"><span class="num">01</span><div><h5>fear of judgment</h5><p>beginners worried about being watched, making mistakes, or looking inexperienced.</p><blockquote>“i don’t want to run in front of everyone.”<cite>jingyi, observation</cite></blockquote></div></div>
+        <div class="rtb-theme"><span class="num">02</span><div><h5>unfamiliar equipment</h5><p>not knowing how to use equipment created uncertainty about technique, embarrassment and safety.</p><blockquote>“avoid it. don’t use that machine.”<cite>interview participant 05</cite></blockquote></div></div>
+        <div class="rtb-theme"><span class="num">03</span><div><h5>environment shapes comfort</h5><p>crowds, visibility and room layout influenced where beginners felt comfortable exercising.</p><blockquote>“if there are already many people inside, i won’t go.”<cite>jingyi, observation</cite></blockquote></div></div>
+        <div class="rtb-theme"><span class="num">04</span><div><h5>support is personal</h5><p>some beginners wanted company, while others preferred guidance, reassurance, privacy or independence.</p><blockquote>“i wouldn’t go alone at all.”<cite>interview participant 02</cite></blockquote><blockquote>“i want to do it alone.”<cite>interview participant 06</cite></blockquote></div></div>
+      </div>
+
+      <div class="rtb-insight">
+        <p class="rtb-mini">key insight</p>
+        <p>beginners don’t always lack motivation. sometimes they lack <em>an environment where they feel comfortable learning.</em></p>
+      </div>
+
+      <p class="rtb-sub">three research-informed personas</p>
+      <div class="rtb-grid rtb-laila">
+        <div class="ll-img">${rtbFig('laila', { cls:'rtb-artifact' })}</div>
+        <div class="ll-text">
+          <p class="rtb-mini">featured persona · followed through the final walkthrough</p>
+          <p class="ll-name">laila</p>
+          <p class="ll-meta">21 · northeastern student · prospective beginner</p>
+          <p class="rtb-body">laila wants to exercise to manage academic stress, but feels overwhelmed by crowds, unfamiliar equipment and the fear of being judged.</p>
+          <ul>
+            <li>needs a less crowded, comfortable space to start</li>
+            <li>needs clear, step-by-step help with equipment</li>
+            <li>needs reassurance that it is okay to be inexperienced</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rtb-personas-more">
+        <div>${rtbFig('sydney', { cls:'rtb-artifact', cap:'' })}<h5>sydney</h5><p>27 · inconsistent gym user. wants beginner-friendly community and an environment where asking questions feels safe, but struggles to stay consistent.</p></div>
+        <div>${rtbFig('chelly', { cls:'rtb-artifact', cap:'' })}<h5>chelly</h5><p>35 · first-time beginner. motivated by seeing others work towards their goals, and needs a structured, realistic way to start alongside a demanding schedule.</p></div>
+      </div>
+
+      <div class="rtb-journey">
+        <p class="rtb-mini">current-state journey</p>
+        <p class="rtb-journey-quote">the difficult moments didn’t start when someone picked up a dumbbell. they often started before entering the gym.</p>
+        <div class="rtb-wide">${rtbFig('journeyNow', { cls:'rtb-artifact' })}</div>
+        <div class="rtb-phases">
+          <div><h5>before arriving</h5><p>uncertainty about crowds, preparation and what to expect.</p></div>
+          <div><h5>during the workout</h5><p>fear of judgment, unfamiliar equipment and difficulty asking questions.</p></div>
+          <div><h5>after leaving</h5><p>feeling accomplished did not necessarily mean the next visit would feel easier.</p></div>
+        </div>
+        <p class="rtb-body" style="margin-top:2rem">uncertainty showed up before, during and after a visit, so the design needed to cover the whole experience, not just one interaction inside the gym.</p>
+      </div>
+    </section>
+
+    <!-- 05 ideate -->
+    <section class="rtb-sec" id="rtb-05" aria-labelledby="rtb-05-h">
+      <div class="rtb-grid">
+        <div style="grid-column:1 / 8">
+          ${rtbLabel('05')}
+          <h4 class="rtb-h" id="rtb-05-h">what would it take to make a beginner feel welcome?</h4>
+          <p class="rtb-lede" style="margin-top:1.6rem">i explored ways to support beginners across different moments of their journey, rather than only what happens during a workout. the idea gradually grew into a connected experience built around one principle:</p>
+        </div>
+      </div>
+      <div class="rtb-principle"><p>give beginners <em>a familiar face</em> before asking them to face an unfamiliar space.</p></div>
+
+      <div class="rtb-grid rtb-sketches">
+        <div class="sk-a">${rtbFig('posterSketch', { cls:'rtb-artifact' })}</div>
+        <div class="sk-b">${rtbFig('wireframes', { cls:'rtb-artifact' })}</div>
+      </div>
+
+      <div class="rtb-grid rtb-map">
+        <div class="rtb-map-l"><p class="rtb-sub">from insight to feature</p><p class="rtb-body" style="color:var(--muted)">every part of the experience answers something i heard or saw.</p></div>
+        <ol>
+          <li><span>beginners may feel uncomfortable going alone</span><i aria-hidden="true">→</i><span>find a gym buddy</span></li>
+          <li><span>experienced gym-goers can feel intimidating</span><i aria-hidden="true">→</i><span>“where i began” stories</span></li>
+          <li><span>different beginners need different support</span><i aria-hidden="true">→</i><span>personalised onboarding</span></li>
+          <li><span>crowded areas influence comfort</span><i aria-hidden="true">→</i><span>area-specific crowd information</span></li>
+          <li><span>emotional growth often goes unnoticed</span><i aria-hidden="true">→</i><span>notes to self</span></li>
+        </ol>
+      </div>
+
+      <div class="rtb-decisions">
+        <p class="rtb-mini">research → opportunity → decision → reasoning</p>
+        <p class="rtb-sub" style="margin-bottom:2rem">five decisions, and why i made them</p>
+        ${RTB_DECISIONS.map(rtbDecision).join('')}
+      </div>
+
+      <div class="rtb-service">
+        <p class="rtb-mini">service design</p>
+        <p class="rtb-sub">one experience, many touchpoints</p>
+        <p class="rtb-body">room to begin only works if the touchpoints work together, from noticing a poster to coming back for a second visit.</p>
+        <ol class="rtb-touch">
+          <li><b>campus awareness</b><small>poster · designed</small></li>
+          <li><b>landing page</b><small>website · designed</small></li>
+          <li><b>mobile onboarding</b><small>app · designed</small></li>
+          <li><b>gym buddy discovery</b><small>app · designed</small></li>
+          <li><b>meet-up coordination</b><small>app · designed</small></li>
+          <li class="is-proposed"><b>in-person visit</b><small>service · proposed</small></li>
+          <li class="is-proposed"><b>reflection &amp; returning</b><small>service · proposed</small></li>
+        </ol>
+        <div class="rtb-wide">${rtbFig('journeyFuture', { cls:'rtb-artifact' })}</div>
+        <div class="rtb-grid rtb-wide">
+          <div style="grid-column:1 / 7">${rtbFig('blueprint')}</div>
+          <div style="grid-column:7 / 13">${rtbFig('userFlow')}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 prototype -->
+    <section class="rtb-sec" id="rtb-06" aria-labelledby="rtb-06-h">
+      <div class="rtb-grid">
+        <div style="grid-column:1 / 8">
+          ${rtbLabel('06')}
+          <h4 class="rtb-h" id="rtb-06-h">making the first step feel smaller.</h4>
+          <p class="rtb-lede" style="margin-top:1.6rem">i turned the experience into a landing page and an interactive mobile prototype, focusing on clarity, reassurance and approachability. it needed to feel welcoming without overwhelming students with decisions.</p>
+        </div>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">a</span><h5>campus poster</h5></div>
+        <div class="rtb-grid rtb-poster-spread">
+          <div class="ps-poster">${rtbFig('poster', { cls:'rtb-artifact', cap:'' })}</div>
+          <div class="ps-text"><p class="rtb-body">the first point of discovery in the proposed campus journey. it leads with the question beginners are already asking themselves, keeps the promise to three simple steps, and hands off to the landing page through a qr code.</p></div>
+          <div class="ps-photos">${rtbFig('posterWall1', { cls:'rtb-photo', cap:'' })}${rtbFig('posterWall2', { cls:'rtb-photo', cap:'the printed poster, in context.' })}</div>
+        </div>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">b</span><h5>landing page</h5></div>
+        <div class="rtb-grid rtb-landing-spread">
+          <div class="ls-main">${rtbFig('landing', { cls:'rtb-artifact' })}</div>
+          <div class="ls-side"><p>the website explains the service before asking students to begin: what room to begin is, what a gym buddy does and how a meet-up works.</p>${rtbFig('landingFull')}</div>
+        </div>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">c</span><h5>onboarding</h5></div>
+        <div class="rtb-gallery" style="--cols:4">
+          <div>${rtbScreen('sSupport', { cap:'' })}<div class="note"><b>support first</b><p>how someone wants to be supported is asked on its own, before goals: comfort and ambition are different questions.</p></div></div>
+          <div>${rtbScreen('sGoals', { cap:'' })}<div class="note"><b>goals</b><p>select all that feel right, with an “other” option for anything the presets miss.</p></div></div>
+          <div>${rtbScreen('sSchedule', { cap:'' })}<div class="note"><b>scheduling</b><p>date, time and how often. “these are preferences, not a booking” keeps the stakes low.</p></div></div>
+          <div>${rtbScreen('sNote', { cap:'' })}<div class="note"><b>notes to self</b><p>an optional reminder of why you started, with a clear “skip for now”.</p></div></div>
+        </div>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">d</span><h5>finding a gym buddy</h5></div>
+        <div class="rtb-grid rtb-buddy">
+          <div class="bd-screens">${rtbScreen('sBrowse', { cap:'' })}${rtbScreen('sProfile', { cap:'' })}</div>
+          <div class="bd-notes">
+            <ol class="rtb-anno">
+              <li><div><b>browse buddies</b>“meet students who remember their first day.” each card leads with a short line in the buddy’s own words, plus filters for gender and availability.</div></li>
+              <li><div><b>alyssa’s profile</b>years at the gym, usual time and focus tags give a quick sense of fit.</div></li>
+              <li><div><b>where i began</b>alyssa’s story of feeling out of place on her first visit makes her relatable, not intimidating.</div></li>
+              <li><div><b>available support</b>“alyssa can help with” lists concrete things, so students choose based on what they actually need.</div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">e</span><h5>scheduling and confirmation</h5></div>
+        <div class="rtb-gallery" style="--cols:4">
+          <div>${rtbScreen('sMatch', { cap:'' })}<div class="note"><b>matching times</b><p>your preferred time, marked when it matches, with other times that also work.</p></div></div>
+          <div>${rtbScreen('sReview', { cap:'' })}<div class="note"><b>review meet-up</b><p>details and “what happens next” before anything is sent.</p></div></div>
+          <div>${rtbScreen('sSent', { cap:'' })}<div class="note"><b>request sent</b><p>a pending state: nothing is confirmed until alyssa accepts.</p></div></div>
+          <div>${rtbScreen('sAccepted', { cap:'' })}<div class="note"><b>accepted</b><p>“it’s a plan.” a distinct confirmed state, with add to calendar.</p></div></div>
+        </div>
+        <p class="rtb-body" style="margin-top:1.6rem">request and acceptance look deliberately different, so a beginner never shows up thinking a visit is confirmed when it isn’t.</p>
+      </div>
+
+      <div class="rtb-proto-block">
+        <div class="rtb-pb-head"><span class="letter">f</span><h5>personalised home</h5></div>
+        <div class="rtb-grid rtb-home">
+          <div class="hm-ph">${rtbScreen('sHome', { cap:'' })}</div>
+          <div class="hm-text"><p class="rtb-body">laila’s home screen brings her back to what matters next: her confirmed plans, her notes to self, buddy discovery and her own journey.</p></div>
+        </div>
+      </div>
+
+      <div class="rtb-video rtb-band" id="rtb-video">
+        <div class="rtb-pb-head"><span class="letter">g</span><h5>interactive prototype</h5></div>
+        <div class="rtb-video-frame">${rtbVideo()}</div>
+        <div class="rtb-video-links">${L.prototype ? `<a href="${L.prototype}" target="_blank" rel="noopener" data-cursor="link">open the interactive figma prototype ↗</a>` : ''}<span>a walkthrough of laila’s journey, from onboarding to a confirmed meet-up.</span></div>
+      </div>
+
+      <div class="rtb-proto-block rtb-grid rtb-lang">
+        <div class="lg-l"><p class="rtb-mini">visual language</p><p class="rtb-sub">warm on purpose</p><p class="rtb-body" style="color:var(--muted)">choices meant to support reassurance and welcome. they reflect my design intent and haven’t been tested with users yet.</p></div>
+        <div class="lg-r">
+          <div class="rtb-swatches">
+            <div style="background:#7D86D9;color:#fff">periwinkle<code class="no-lc">#7D86D9</code></div>
+            <div style="background:#E9F58C;color:#1E2D4B">lime<code class="no-lc">#E9F58C</code></div>
+            <div style="background:#1E2D4B;color:#FAF9F5">navy<code class="no-lc">#1E2D4B</code></div>
+            <div style="background:#FAF9F5;color:#1E2D4B">cream<code class="no-lc">#FAF9F5</code></div>
+            <div style="background:#F1EEFC;color:#1E2D4B">lavender<code class="no-lc">#F1EEFC</code></div>
+            <div style="background:#F0F4E4;color:#1E2D4B">sage<code class="no-lc">#F0F4E4</code></div>
+          </div>
+          <ul>
+            <li><b>warm cream backgrounds</b>softer than stark white, closer to paper than to a dashboard.</li>
+            <li><b>lavender and lime</b>friendly and energetic without the aggressive tone of typical fitness branding.</li>
+            <li><b>rounded components</b>soft shapes that feel approachable.</li>
+            <li><b>friendly illustration</b>avatars and icons instead of athletic photography.</li>
+            <li><b>approachable language</b>“find a time together”, not “book a session”.</li>
+            <li><b>clear navigation and status</b>step counters and distinct pending and confirmed states.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 reflection -->
+    <section class="rtb-sec" id="rtb-07" aria-labelledby="rtb-07-h">
+      <div class="rtb-grid">
+        <div class="rtb-ref-head">
+          ${rtbLabel('07')}
+          <h4 class="rtb-h" id="rtb-07-h">the gym hasn’t changed. their relationship with it can.</h4>
+          <div class="rtb-body" style="margin-top:1.6rem">
+            <p>room to begin started as an exploration of belonging and became an exercise in designing an experience that reaches beyond a screen.</p>
+            <p>my biggest realisation was that our relationship with a space is shaped by more than what happens inside it. it can begin with a poster, a reassuring explanation, a relatable story, or knowing someone will be there when we arrive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rtb-learned">
+        <div><h5>belonging is not the same as confidence.</h5><p>people shouldn’t need experience before feeling welcome.</p></div>
+        <div><h5>different beginnings need different support.</h5><p>a good experience makes room for different needs and comfort levels.</p></div>
+        <div><h5>a service exists beyond the interface.</h5><p>the app only matters if the in-person experience genuinely supports the person who shows up.</p></div>
+      </div>
+      <div class="rtb-grid rtb-next">
+        <div class="rtb-next-l"><p class="rtb-sub">what comes next</p><p class="rtb-body" style="color:var(--muted)">room to begin is an academic concept and prototype, not a deployed university service.</p></div>
+        <ul>
+          <li>test the experience with beginner students</li>
+          <li>evaluate how clear matching and onboarding are</li>
+          <li>validate gym buddy recruitment and coordination</li>
+          <li>explore safety, training and university identity verification</li>
+          <li>study how comfort and willingness to return change over time</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rtb-closing rtb-band" aria-label="closing">
+      <p class="line"><span>confidence says</span>“i know what i’m doing.”</p>
+      <p class="line"><span>belonging says</span>“it’s okay if i don’t know what i’m doing yet.”</p>
+      <div class="rtb-sign">
+        ${RTB.logo.src ? `<img src="${RTB_DIR + RTB.logo.src}" alt="${RTB.logo.alt}" width="96" height="96" loading="lazy">` : ''}
+        <p><span class="no-lc">Room to Begin</span><em>you belong before you begin.</em></p>
+      </div>
+    </section>
+  </div>`;
+  }
+
+  /* chapter nav, progress and lightbox for the room to begin page */
+  let rtbScrollBound = false;
+  function initRTB(root){
+    const navEl = document.querySelector('body > nav, nav');
+    const setTop = () => root.style.setProperty('--rtb-top', (navEl ? navEl.getBoundingClientRect().height : 64) + 'px');
+    setTop();
+    root.querySelectorAll('[data-rtb-jump]').forEach(a => a.addEventListener('click', (e) => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' });
+    }));
+    root.querySelectorAll('.rtb-zoom').forEach(a => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = a.querySelector('img');
+      const cap = a.closest('figure') && a.closest('figure').querySelector('figcaption');
+      rtbOpenLightbox(a.getAttribute('href'), img ? img.alt : '', cap ? cap.textContent : '', a);
+    }));
+    if(!rtbScrollBound){
+      rtbScrollBound = true;
+      const onScroll = () => {
+        const r = document.getElementById('rtb');
+        if(!r) return;
+        const box = r.getBoundingClientRect();
+        const total = box.height - window.innerHeight;
+        const p = Math.min(1, Math.max(0, -box.top / (total > 0 ? total : 1)));
+        const bar = r.querySelector('.rtb-progress span');
+        if(bar) bar.style.transform = `scaleX(${p})`;
+        let active = null;
+        r.querySelectorAll('.rtb-sec[id^="rtb-0"]').forEach(s => { if(s.getBoundingClientRect().top < window.innerHeight * 0.35) active = s.id; });
+        r.querySelectorAll('.rtb-chapters a').forEach(a => {
+          const on = a.getAttribute('href') === '#' + active;
+          a.classList.toggle('is-active', on);
+          if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', () => { const r = document.getElementById('rtb'); if(r){ const n = document.querySelector('nav'); r.style.setProperty('--rtb-top', (n ? n.getBoundingClientRect().height : 64) + 'px'); } onScroll(); });
+    }
+  }
+
+  function rtbOpenLightbox(src, alt, cap, opener){
+    let dlg = document.getElementById('rtb-lightbox');
+    if(!dlg){
+      dlg = document.createElement('dialog');
+      dlg.id = 'rtb-lightbox';
+      dlg.className = 'rtb-lightbox';
+      dlg.setAttribute('aria-label', 'enlarged image');
+      dlg.innerHTML = `<button type="button" class="lb-close" data-cursor="link">close ✕</button><div class="lb-inner"><div><img alt=""><p class="lb-cap"></p></div></div>`;
+      document.body.appendChild(dlg);
+      dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+      dlg.querySelector('img').addEventListener('click', () => dlg.classList.toggle('is-full'));
+      dlg.addEventListener('click', (e) => { if(e.target === dlg || e.target.classList.contains('lb-inner')) dlg.close(); });
+      dlg.addEventListener('close', () => { dlg.classList.remove('is-full'); if(dlg._opener) dlg._opener.focus(); });
+    }
+    const img = dlg.querySelector('img');
+    img.src = src; img.alt = alt;
+    dlg.querySelector('.lb-cap').textContent = (cap ? cap.replace(' click to enlarge.', '') + ' ' : '') + 'click the image to see it at full size.';
+    dlg._opener = opener;
+    dlg.showModal();
+    dlg.querySelector('.lb-close').focus();
+  }
+
   /* sketchbook (field notes, section 04): swap these paths if the files move */
   const SKETCHBOOK = {
     pdf: 'https://drive.google.com/file/d/1q_P3yB7t52M8KnoQPy6lEeooR46D9iOz/view?usp=drive_link',
@@ -1780,8 +2769,7 @@
     },
     roomtobegin: {
       title: `<span class="no-lc">Room to Begin</span>`,
-      soon: true,
-      soonNote: `this case study is on its way.`
+      custom: renderRTB
     },
     fieldnotes: {
       title: `<span class="no-lc">Design Systems Field Notes</span>`,
@@ -1958,6 +2946,14 @@
         e.preventDefault();
         closeCase('contact');
       });
+      viewer.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+    if(data.custom){
+      viewer.innerHTML = `<button type="button" class="back-link cv-back" id="cvBack" data-cursor="link">← back to work</button>` + data.custom();
+      viewer.classList.add('open');
+      document.getElementById('cvBack').addEventListener('click', closeCase);
+      initRTB(viewer.querySelector('.rtb'));
       viewer.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
