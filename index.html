@@ -1168,6 +1168,11 @@
   .rtb-pair .cv-fig img{ background:#fff; }
   .rtb-arrow{ font-family:'Fraunces'; color:var(--muted); font-size:1.2rem; margin-bottom:1.4rem; }
 
+  .rtb-future{ grid-column:1 / -1; margin-top:2.8rem; }
+  .rtb-future-text{ max-width:72ch; font-size:1.05rem; }
+  .rtb-future-text p + p{ margin-top:1rem; }
+  .rtb-future .cv-fig{ margin-top:1.4rem; }
+  .rtb-future .cv-fig img{ width:100%; height:auto; background:#fff; }
   /* 06 prototype: one panel for the app (video + flow), then decisions and palette */
   .rtb-app-panel{
     grid-column:1 / -1; margin-top:2rem;
@@ -1971,6 +1976,15 @@
               <span class="rtb-arrow" aria-hidden="true">→</span>
               ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'final onboarding')}
             </div>
+          </div>
+          <div class="rtb-future">
+            <div class="rtb-future-text">
+              <p><b>visualizing the experience before designing it.</b></p>
+              <p>before finalizing the app, i mapped out the future experience from discovering room to begin to meeting a gym buddy, navigating marino, and deciding whether to return.</p>
+              <p>i wanted to see how the entire experience would unfold, identify potential pain points, and think through what support students might need at each stage.</p>
+              <p>visualizing the journey helped me uncover gaps and dependencies that weren't immediately obvious when looking at individual screens. it reminded me that designing an experience means thinking about everything that happens between interactions, not just the interactions themselves.</p>
+            </div>
+            ${figCap('assets/room-to-begin/journey-maps/future-state.jpg', 'future-state journey map from discovering room to begin through meeting a gym buddy, navigating marino and deciding to return', 'future-state journey map · anticipating friction across the end-to-end experience')}
           </div>`],
         ["prototype", paras(
           `i designed the poster, a landing page and a mobile app, focusing on clarity and reassurance. every screen answers something i heard in research.`
