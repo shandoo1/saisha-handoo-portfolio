@@ -1243,6 +1243,40 @@
     .rtb-app-panel{ padding:1.2rem; }
     .rtb-pair{ gap:0.45rem; }
   }
+  /* ---------- elucia (scoped) ---------- */
+  .elu-mascot{ display:block; align-self:center; }
+  .elu-mascot .cv-fig img{ max-height:none; border:none; background:none; }
+  .elu-pillars{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1rem; margin-top:1.6rem; }
+  .elu-pillar{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.3rem 1.3rem 1.4rem; border-top:3px solid #5E8A5F; }
+  .elu-pillar-n{ display:block; color:#5E8A5F; font-size:0.74rem; letter-spacing:0.06em; margin-bottom:0.7rem; }
+  .elu-pillar h4{ font-family:'Fraunces'; font-weight:400; font-size:1.2rem; line-height:1.25; margin:0 0 0.6rem; }
+  .elu-pillar p{ font-size:0.9rem; line-height:1.55; color:#4a4a4a; margin:0; }
+  .elu-challenge{ grid-column:1 / -1; margin-top:1.8rem; padding:1.6rem 1.8rem; background:#F1F5EE; border-left:3px solid #5E8A5F; border-radius:4px; }
+  .elu-challenge p{ font-family:'Fraunces'; font-size:clamp(1.2rem, 2vw, 1.55rem); line-height:1.35; margin:0.5rem 0 0; max-width:40ch; }
+  .cv-stats.elu-stats{ grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:1.6rem; }
+  .elu-stats .cv-stat-l{ max-width:22ch; margin-left:auto; margin-right:auto; line-height:1.45; }
+  #case-viewer[data-case="elucia"] .cv-step:not(:has(> .cv-media)) .step-body{ max-width:72ch; }
+  #case-viewer[data-case="elucia"] .cv-step .step-body:empty{ display:none; }
+  .cv-stats.elu-stats:first-of-type{ margin-top:0.4rem; }
+  .elu-takeaway{ grid-column:1 / -1; max-width:72ch; font-size:1.05rem; margin-top:1.4rem; }
+  .elu-decisions{ margin-top:0.4rem; }
+  .elu-note{ grid-column:1 / -1; color:var(--muted); font-size:0.78rem; margin-top:0.7rem; }
+  .elu-decisions{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem; }
+  .elu-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
+  .elu-dec-n{ font-family:'Fraunces'; font-style:italic; color:#5E8A5F; font-size:0.95rem; }
+  .elu-dec h4{ font-family:'Fraunces'; font-weight:400; font-size:1.1rem; line-height:1.28; margin:0.2rem 0 0.6rem; }
+  .elu-dec p{ font-size:0.88rem; line-height:1.5; color:#4a4a4a; margin:0; }
+  @media (max-width:1000px){
+    .elu-pillars{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .elu-decisions{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .cv-stats.elu-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:1.4rem; }
+    .elu-stats .cv-stat:nth-child(3){ border-left:0; }
+  }
+  @media (max-width:600px){
+    .elu-pillars, .elu-decisions{ grid-template-columns:minmax(0,1fr); }
+    .cv-stats.elu-stats{ grid-template-columns:minmax(0,1fr); }
+    .elu-stats .cv-stat + .cv-stat{ border-left:0; }
+  }
 </style>
 </head>
 <body>
@@ -1725,6 +1759,25 @@
     ['notes to self', 'progress is not only physical.', 'an optional note to your future self during onboarding.', 'room for emotional progress without another performance metric. a “little wins” reflection is a future concept.']
   ];
   const RTB_SWATCHES = [['periwinkle','#7D86D9','#fff'],['lime','#E9F58C','#1E2D4B'],['navy','#1E2D4B','#FAF9F5'],['cream','#FAF9F5','#1E2D4B'],['lavender','#F1EEFC','#1E2D4B'],['sage','#F0F4E4','#1E2D4B']];
+  const ELU_PILLARS = [
+    ['01', 'discover', 'plant a seed of curiosity.', 'personalized daily discoveries introduce users to ideas they might never have thought to explore.'],
+    ['02', 'explain', 'give understanding roots.', 'users explain ideas in their own words while an <span class="no-lc">AI</span> coach helps them question, clarify, and deepen their thinking.'],
+    ['03', 'connect', 'let ideas branch beyond their boundaries.', 'meaningful relationships help users connect new discoveries to existing knowledge, even across different disciplines.'],
+    ['04', 'my brain', 'see what your curiosity has become.', 'a living conceptual map visualizes explored ideas, personal reflections, and the relationships between them.']
+  ];
+  const ELU_STATS = [
+    ['95.2%', 'engage in curiosity-driven learning at least once a week.'],
+    ['71.4%', 'enjoy learning because they want to understand how things work.'],
+    ['71.4%', 'associate grades and scores with learning feeling like homework.'],
+    ['57.1%', 'identify distraction as a barrier to exploring their curiosity.']
+  ];
+  const ELU_DECISIONS = [
+    ['removing search from the core experience', 'designing for guided serendipity rather than competing with google or chat<span class="no-lc">GPT</span>.'],
+    ['designing <span class="no-lc">AI</span> as a thinking partner', 'helping users articulate ideas instead of simply giving them answers.'],
+    ['making uncertainty acceptable', 'introducing “i’m not sure yet” as a legitimate interaction.'],
+    ['turning a brand metaphor into product functionality', 'seeds, roots and branches representing different stages of understanding.'],
+    ['rethinking the homepage after usability testing', 'moving from a content-first experience to a personal space that visualizes accumulated curiosity.']
+  ];
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
     sweetvida: {
@@ -1903,7 +1956,46 @@
     },
     elucia: {
       title: `<span class="no-lc">Elucia</span>`,
-      soon: true
+      steps: [
+        ["overview", paras(
+          `<b>turning everyday curiosity into lasting understanding.</b>`,
+          `we encounter interesting information every day. we save articles, watch videos, listen to podcasts, and fall down rabbit holes. but how much of what we consume can we actually explain, remember, or connect to something we already know?`,
+          `elucia is an <span class="no-lc">AI</span>-powered daily curiosity ritual that helps people move beyond passive information consumption. through personalized discoveries, voice-first articulation, thoughtful <span class="no-lc">AI</span> coaching, and a growing conceptual map, elucia helps users make ideas their own.`,
+          `rather than measuring how much someone has learned, elucia makes visible how their understanding grows.`
+        ), false,
+          `<div class="cv-media elu-mascot">${fig('assets/elucia.png', 'elucia’s green cloud mascot')}</div>`],
+        ["solution", paras(
+          `<b>the solution at a glance.</b>`
+        ), true,
+          `<div class="elu-pillars">
+            ${ELU_PILLARS.map(([n, name, title, text]) => `<div class="elu-pillar"><span class="elu-pillar-n"><span class="no-lc">${n}</span> — ${name}</span><h4>${title}</h4><p>${text}</p></div>`).join('')}
+          </div>`],
+        ["the origin", paras(
+          `<b>it started with a habit of mine.</b>`,
+          `i have always enjoyed going down rabbit holes. one day, i might be learning about the double-slit experiment, the next about cognitive biases, and another about how ocean currents influence our planet.`,
+          `i loved discovering new things, but i began noticing something about my own learning habits. i could spend hours exploring an idea, feel as though i understood it, and then struggle to explain it clearly when someone asked me about it.`,
+          `i started questioning the difference between recognizing information and actually understanding it.`,
+          `was curiosity alone enough? what happens to everything we learn once we close the tab? and could the ideas we encounter across completely different subjects become part of something more meaningful?`,
+          `these questions became the starting point for elucia.`
+        ), false],
+        ["the problem", paras(
+          `<b>we have never had more access to information. but access does not guarantee understanding.</b>`,
+          `existing digital experiences make discovering information incredibly easy. however, consuming an interesting idea does not necessarily mean we can articulate it, retain it, or connect it to our existing knowledge.`,
+          `i wanted to investigate what happens after the moment of discovery.`,
+          `rather than designing another platform that delivers more information, i explored how design could help people engage more actively with the information they already encounter.`
+        ), false,
+          `<div class="elu-challenge"><span class="cv-explore-label">the design challenge.</span><p>how might we help curious people turn everyday information into lasting understanding?</p></div>`],
+        ["research &amp; discovery", '', false,
+          `<div class="cv-stats elu-stats" role="group" aria-label="survey findings">
+            ${ELU_STATS.map(([n, l]) => `<div class="cv-stat"><span class="cv-stat-n no-lc">${n}</span><span class="cv-stat-l">${l}</span></div>`).join('')}
+          </div>
+          <p class="elu-note">exploratory survey, n = 21. the sample was small and predominantly aged 18–24.</p>
+          <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>`],
+        ["design decisions", '', false,
+          `<div class="elu-decisions">
+            ${ELU_DECISIONS.map(([t, d], i) => `<div class="elu-dec"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}
+          </div>`]
+      ]
     },
     roomtobegin: {
       title: `<span class="no-lc">Room to Begin</span>`,
@@ -2224,7 +2316,7 @@
       html += `<div class="cv-links">${data.links.map(([label, url]) =>
         `<a href="${url}" target="_blank" rel="noopener" data-cursor="link">${label} ↗</a>`).join('')}</div>`;
     }
-    html += `<div class="cv-built"><b>built with</b>: ${data.built}</div>`;
+    if(data.built) html += `<div class="cv-built"><b>built with</b>: ${data.built}</div>`;
     if(data.closing) html += data.closing;
     viewer.innerHTML = html;
     viewer.dataset.case = key;
