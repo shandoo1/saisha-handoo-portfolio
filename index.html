@@ -2534,7 +2534,7 @@
     if(stepObserver) stepObserver.disconnect();
     stepObserver = new IntersectionObserver((entries) => {
       entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('in'); });
-    }, { threshold:0.15 });
+    }, { threshold:0, rootMargin:'0px 0px -12% 0px' });
     document.querySelectorAll('.cv-step').forEach(s => stepObserver.observe(s));
   }
 
