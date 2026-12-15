@@ -1263,11 +1263,13 @@
   .elu-interviews{ grid-column:1 / -1; margin-top:2.6rem; padding-top:2rem; border-top:1px dashed var(--line); }
   .elu-interviews-text{ max-width:72ch; font-size:1.05rem; }
   .elu-interviews-text p + p{ margin-top:0.8rem; }
-  .elu-photos{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.8rem; margin-top:1.5rem; max-width:58rem; }
-  .elu-photos .cv-fig:first-child{ grid-column:1 / -1; }
-  .elu-photos .cv-fig:not(:first-child){ grid-column:auto; }
+  .elu-photos{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.43fr); gap:0.8rem; margin-top:1.5rem; max-width:58rem; align-items:stretch; }
+  .elu-photos-stack{ display:grid; gap:0.8rem; align-content:start; }
+  .elu-photos .cv-fig{ grid-column:auto; }
   .elu-photos .cv-fig img{ max-height:none; width:100%; height:auto; object-fit:cover; border-radius:6px; border:none; background:#1a1a1a; }
-  .elu-photos .cv-fig:not(:first-child) img{ aspect-ratio:3 / 2; }
+  .elu-photos-stack .cv-fig:last-child img{ aspect-ratio:3 / 2; }
+  .elu-photos-phone, .elu-photos-phone .cv-fig, .elu-photos-phone .cv-fig a{ height:100%; }
+  .elu-photos-phone .cv-fig img{ height:100%; object-fit:cover; object-position:top; border-radius:14px; }
   .elu-photos-cap{ color:var(--muted); font-size:0.78rem; line-height:1.45; margin-top:0.7rem; max-width:58rem; }
   .elu-stories{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:2.2rem; row-gap:0; margin:1.8rem 0 0.6rem; }
   .elu-story{ border-top:1px solid var(--ink); padding-top:1rem; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
@@ -1279,7 +1281,7 @@
   .elu-story .elu-impl{ margin-top:1.1rem; padding:0.1rem 0 0.1rem 0.9rem; border-left:2px solid #5E8A5F; font-size:0.88rem; color:#3f5b40; align-self:start; }
   .elu-impl b{ display:block; font-weight:500; font-size:0.72rem; letter-spacing:0.05em; color:#5E8A5F; margin-bottom:0.25rem; }
   @media (max-width:900px){ .elu-stories{ grid-template-columns:minmax(0,1fr); row-gap:2.4rem; } .elu-story{ display:block; } }
-  @media (max-width:600px){ .elu-photos{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:600px){ .elu-photos{ grid-template-columns:minmax(0,1fr); } .elu-photos-phone{ max-width:62%; margin:0 auto; } .elu-photos-phone .cv-fig img{ height:auto; } }
   /* elucia: ideate / prototype / reflection */
   #case-viewer[data-case="elucia"] .cv-fig figcaption{ color:var(--muted); font-size:0.8rem; line-height:1.45; margin-top:0.6rem; }
   #case-viewer[data-case="elucia"] .cv-fig figcaption b{ color:var(--ink); font-weight:500; }
@@ -2160,9 +2162,11 @@
               <p>beyond the survey, i wanted to understand the personal experiences behind people's learning habits. through user interviews, i explored how individuals discover new ideas, what prevents them from retaining information, how comfortable they feel articulating their understanding, and whether they naturally connect new knowledge to what they already know.</p>
             </div>
             <div class="elu-photos">
-              ${fig('assets/elucia/interview-zoom.jpg', 'a user interview over zoom')}
-              ${fig('assets/elucia/interview-facetime-desktop.jpg', 'a user interview over facetime')}
-              ${fig('assets/elucia/interview-facetime-phone.jpg', 'a user interview over facetime on a phone')}
+              <div class="elu-photos-stack">
+                ${fig('assets/elucia/interview-zoom.jpg', 'a user interview over zoom')}
+                ${fig('assets/elucia/interview-facetime-desktop.jpg', 'a user interview over facetime')}
+              </div>
+              <div class="elu-photos-phone">${fig('assets/elucia/interview-facetime-phone.jpg', 'a user interview over facetime on a phone')}</div>
             </div>
             <p class="elu-photos-cap">conversations exploring everyday curiosity, learning habits, and the gap between consuming information and understanding it.</p>
           </div>`],
