@@ -1260,6 +1260,26 @@
   .cv-stats.elu-stats:first-of-type{ margin-top:0.4rem; }
   .elu-takeaway{ grid-column:1 / -1; max-width:72ch; font-size:1.05rem; margin-top:1.4rem; }
   .elu-decisions{ margin-top:0.4rem; }
+  .elu-interviews{ grid-column:1 / -1; margin-top:2.6rem; padding-top:2rem; border-top:1px dashed var(--line); }
+  .elu-interviews-text{ max-width:72ch; font-size:1.05rem; }
+  .elu-interviews-text p + p{ margin-top:0.8rem; }
+  .elu-photos{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.8rem; margin-top:1.5rem; max-width:58rem; }
+  .elu-photos .cv-fig:first-child{ grid-column:1 / -1; }
+  .elu-photos .cv-fig:not(:first-child){ grid-column:auto; }
+  .elu-photos .cv-fig img{ max-height:none; width:100%; height:auto; object-fit:cover; border-radius:6px; border:none; background:#1a1a1a; }
+  .elu-photos .cv-fig:not(:first-child) img{ aspect-ratio:3 / 2; }
+  .elu-photos-cap{ color:var(--muted); font-size:0.78rem; line-height:1.45; margin-top:0.7rem; max-width:58rem; }
+  .elu-stories{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:2.2rem; row-gap:0; margin:1.8rem 0 0.6rem; }
+  .elu-story{ border-top:1px solid var(--ink); padding-top:1rem; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+  .elu-story-head{ display:flex; justify-content:space-between; align-items:center; }
+  .elu-story-n{ font-family:'Fraunces'; font-style:italic; color:#5E8A5F; font-size:0.95rem; }
+  .elu-icon{ width:28px; height:28px; fill:none; stroke:#5E8A5F; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+  .elu-story h4{ font-family:'Fraunces'; font-weight:400; font-size:1.2rem; line-height:1.25; margin:0.5rem 0 0.7rem; }
+  .elu-story > p{ font-size:0.95rem; line-height:1.6; margin:0; }
+  .elu-story .elu-impl{ margin-top:1.1rem; padding:0.1rem 0 0.1rem 0.9rem; border-left:2px solid #5E8A5F; font-size:0.88rem; color:#3f5b40; align-self:start; }
+  .elu-impl b{ display:block; font-weight:500; font-size:0.72rem; letter-spacing:0.05em; color:#5E8A5F; margin-bottom:0.25rem; }
+  @media (max-width:900px){ .elu-stories{ grid-template-columns:minmax(0,1fr); row-gap:2.4rem; } .elu-story{ display:block; } }
+  @media (max-width:600px){ .elu-photos{ grid-template-columns:minmax(0,1fr); } }
   .elu-note{ grid-column:1 / -1; color:var(--muted); font-size:0.78rem; margin-top:0.7rem; }
   .elu-decisions{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem; }
   .elu-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
@@ -1765,6 +1785,17 @@
     ['03', 'connect', 'let ideas branch beyond their boundaries.', 'meaningful relationships help users connect new discoveries to existing knowledge, even across different disciplines.'],
     ['04', 'my brain', 'see what your curiosity has become.', 'a living conceptual map visualizes explored ideas, personal reflections, and the relationships between them.']
   ];
+  const ELU_STORIES = [
+    ['01', 'the curious learner', 'branches', 'as a curious learner, i want to discover connections between ideas i encounter so i can build a broader understanding of the world.', 'make relationships between concepts visible through a growing personal conceptual map.'],
+    ['02', 'the interdisciplinary explorer', 'seed', 'as a chemistry student, i want to explore ideas outside my field so i can broaden my knowledge and discover unexpected connections back to chemistry.', 'introduce guided serendipity through personalized discoveries, daredevil topics, and cross-disciplinary connections.'],
+    ['03', 'the thoughtful communicator', 'roots', 'as a working professional, i want to practice articulating my ideas so i can communicate complex thoughts clearly and ensure i am understood.', 'create a voice-first articulation experience supported by thoughtful, nonjudgmental <span class="no-lc">AI</span> coaching.']
+  ];
+  /* minimal line icons in elucia's seed / roots / branches language */
+  const ELU_ICONS = {
+    seed: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c-5 0-8-4-8-9 0-6 5-11 8-13 3 2 8 7 8 13 0 5-3 9-8 9z"/><path d="M16 27V14"/></svg>`,
+    roots: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v12"/><path d="M16 16c0 5-4 7-8 11"/><path d="M16 16c0 5 4 7 8 11"/><path d="M16 16v12"/><path d="M11 9c2 0 5 1 5 3"/></svg>`,
+    branches: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V12"/><path d="M16 18l-7-6"/><path d="M16 14l7-6"/><circle cx="16" cy="9" r="2.5"/><circle cx="8" cy="10.5" r="2.5"/><circle cx="24" cy="6.5" r="2.5"/></svg>`
+  };
   const ELU_STATS = [
     ['95.2%', 'engage in curiosity-driven learning at least once a week.'],
     ['71.4%', 'enjoy learning because they want to understand how things work.'],
@@ -1968,7 +1999,7 @@
           `<b>the solution at a glance.</b>`
         ), true,
           `<div class="elu-pillars">
-            ${ELU_PILLARS.map(([n, name, title, text]) => `<div class="elu-pillar"><span class="elu-pillar-n"><span class="no-lc">${n}</span> — ${name}</span><h4>${title}</h4><p>${text}</p></div>`).join('')}
+            ${ELU_PILLARS.map(([n, name, title, text]) => `<div class="elu-pillar"><span class="elu-pillar-n"><span class="no-lc">${n}</span> / ${name}</span><h4>${title}</h4><p>${text}</p></div>`).join('')}
           </div>`],
         ["the origin", paras(
           `<b>it started with a habit of mine.</b>`,
@@ -1989,8 +2020,32 @@
           `<div class="cv-stats elu-stats" role="group" aria-label="survey findings">
             ${ELU_STATS.map(([n, l]) => `<div class="cv-stat"><span class="cv-stat-n no-lc">${n}</span><span class="cv-stat-l">${l}</span></div>`).join('')}
           </div>
-          <p class="elu-note">exploratory survey, n = 21. the sample was small and predominantly aged 18–24.</p>
-          <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>`],
+          <p class="elu-note">exploratory survey, n = 21. the sample was small and predominantly aged 18 to 24.</p>
+          <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>
+          <div class="elu-interviews">
+            <div class="elu-interviews-text">
+              <p><b>understanding curiosity through conversations</b></p>
+              <p>beyond the survey, i wanted to understand the personal experiences behind people's learning habits. through user interviews, i explored how individuals discover new ideas, what prevents them from retaining information, how comfortable they feel articulating their understanding, and whether they naturally connect new knowledge to what they already know.</p>
+            </div>
+            <div class="elu-photos">
+              ${fig('assets/elucia/interview-zoom.jpg', 'a user interview over zoom')}
+              ${fig('assets/elucia/interview-facetime-desktop.jpg', 'a user interview over facetime')}
+              ${fig('assets/elucia/interview-facetime-phone.jpg', 'a user interview over facetime on a phone')}
+            </div>
+            <p class="elu-photos-cap">conversations exploring everyday curiosity, learning habits, and the gap between consuming information and understanding it.</p>
+          </div>`],
+        ["user stories", paras(
+          `<b>translating research into user needs</b>`,
+          `curiosity looks different depending on someone's background, interests, and motivations. i developed user stories to translate these different needs into actionable design opportunities and ensure that elucia could support curiosity beyond a single academic or professional context.`
+        ), false,
+          `<div class="elu-stories">
+            ${ELU_STORIES.map(([n, title, icon, story, implication]) => `<div class="elu-story">
+              <div class="elu-story-head"><span class="elu-story-n no-lc">${n}</span>${ELU_ICONS[icon]}</div>
+              <h4>${title}</h4>
+              <p>${story}</p>
+              <p class="elu-impl"><b>design implication:</b> ${implication}</p>
+            </div>`).join('')}
+          </div>`],
         ["design decisions", '', false,
           `<div class="elu-decisions">
             ${ELU_DECISIONS.map(([t, d], i) => `<div class="elu-dec"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}
