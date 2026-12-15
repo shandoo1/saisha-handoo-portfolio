@@ -1259,7 +1259,6 @@
   #case-viewer[data-case="elucia"] .cv-step .step-body:empty{ display:none; }
   .cv-stats.elu-stats:first-of-type{ margin-top:0.4rem; }
   .elu-takeaway{ grid-column:1 / -1; max-width:72ch; font-size:1.05rem; margin-top:1.4rem; }
-  .elu-decisions{ margin-top:0.4rem; }
   .elu-interviews{ grid-column:1 / -1; margin-top:2.6rem; padding-top:2rem; border-top:1px dashed var(--line); }
   .elu-interviews-text{ max-width:72ch; font-size:1.05rem; }
   .elu-interviews-text p + p{ margin-top:0.8rem; }
@@ -1335,10 +1334,6 @@
   .elu-cmp-why b{ font-weight:500; }
   #case-viewer[data-case="elucia"] .elu-rh{ margin-top:1.8rem; }
   #case-viewer[data-case="elucia"] .elu-rh:first-child{ margin-top:0; }
-  .elu-next{ max-width:72ch; }
-  .elu-next ul{ margin:0; padding-left:1.1rem; display:grid; gap:0.45rem; list-style:disc; }
-  .elu-next li{ font-size:0.95rem; line-height:1.55; }
-  .elu-next li::marker{ color:#5E8A5F; }
   @media (max-width:1000px){
     .elu-wires{ grid-template-columns:repeat(3, minmax(0,1fr)); }
     .elu-findings{ grid-template-columns:repeat(2, minmax(0,1fr)); }
@@ -1355,28 +1350,104 @@
     .elu-wires, .elu-v1, .elu-finals{ grid-template-columns:repeat(2, minmax(0,1fr)); }
     .elu-findings{ grid-template-columns:minmax(0,1fr); }
   }
-  .elu-walk{ text-align:center; }
-  .elu-walk .elu-h{ text-align:left; }
-  .elu-walk-video{ margin:1.2rem auto 0; }
-  .elu-walk-video video{ width:100%; max-width:320px; height:auto; max-height:none; margin:0 auto; display:block; object-fit:contain; background:none; border-radius:9% / 4.2%; box-shadow:0 18px 40px rgba(9,21,11,0.18); }
-  .elu-walk-cap{ color:var(--muted); font-size:0.78rem; margin-top:0.9rem; }
-  @media (max-width:600px){ .elu-walk-video video{ max-width:250px; } }
   .elu-note{ grid-column:1 / -1; color:var(--muted); font-size:0.78rem; margin-top:0.7rem; }
-  .elu-decisions{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem; }
-  .elu-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
+  /* elucia: layout + spacing system */
+  #case-viewer[data-case="elucia"]{ --s1:0.6rem; --s2:1.2rem; --s3:3.2rem; --s4:3.2rem; }
+  #case-viewer[data-case="elucia"] .cv-title{ margin-bottom:0; }
+  #case-viewer[data-case="elucia"] .cv-step{ padding:var(--s4) 0; }
+  #case-viewer[data-case="elucia"] .cv-title + .cv-step{ border-top:none; }
+  #case-viewer[data-case="elucia"] .cv-step.solution{ padding:var(--s4) min(1.8rem, 4.5vw); }
+  #case-viewer[data-case="elucia"] .cv-step .step-body p + p{ margin-top:var(--s2); }
+  #case-viewer[data-case="elucia"] .elu-block{ margin-top:var(--s3); }
+  #case-viewer[data-case="elucia"] .elu-h{ margin:0 0 var(--s2); }
+  #case-viewer[data-case="elucia"] .elu-lede{ margin:0 0 var(--s2); }
+  #case-viewer[data-case="elucia"] .elu-pillars, #case-viewer[data-case="elucia"] .elu-stories, #case-viewer[data-case="elucia"] .cv-stats.elu-stats{ margin-top:var(--s2); }
+  #case-viewer[data-case="elucia"] .elu-stories{ margin-bottom:0; }
+  #case-viewer[data-case="elucia"] .elu-note{ margin-top:var(--s1); }
+  #case-viewer[data-case="elucia"] .elu-takeaway{ margin-top:var(--s2); }
+  /* side column: origin questions, design challenge */
+  #case-viewer[data-case="elucia"] .cv-step:has(> .elu-side){ grid-template-columns:minmax(0,1fr) minmax(0,0.72fr); column-gap:clamp(2rem, 5vw, 4.5rem); align-items:center; }
+  .elu-side{ grid-column:auto; margin:0; }
+  .elu-questions{ border-left:3px solid #E2F6D3; padding:0.4rem 0 0.4rem 1.6rem; }
+  .elu-q{ font-family:'Fraunces'; font-style:italic; font-size:clamp(1.15rem, 1.7vw, 1.4rem); line-height:1.45; margin:0; color:#09150B; }
+  .elu-q-foot{ margin:var(--s2) 0 0; font-size:0.95rem; color:#3f5b40; }
+  #case-viewer[data-case="elucia"] .elu-challenge{ margin-top:0; }
+  /* interviews: text left, photos right */
+  #case-viewer[data-case="elucia"] .elu-interviews{ display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.5fr); column-gap:clamp(2rem, 4vw, 3.6rem); align-items:center; margin-top:var(--s3); padding-top:var(--s3); border-top:1px dashed var(--line); }
+  #case-viewer[data-case="elucia"] .elu-interviews-text p + p{ margin-top:var(--s2); }
+  #case-viewer[data-case="elucia"] .elu-photos{ margin-top:0; max-width:none; }
+  #case-viewer[data-case="elucia"] .elu-photos-cap{ margin-top:var(--s2); }
+  /* visual language art */
+  #case-viewer[data-case="elucia"] .elu-vl-art{ align-items:stretch; align-self:center; }
+  .elu-vl-art .cv-fig:first-child{ display:flex; flex-direction:column; }
+  .elu-vl-art .cv-fig:first-child > a{ flex:1; display:flex; align-items:center; justify-content:center; background:#F1F5EE; border-radius:12px; padding:1.2rem; }
+  .elu-vl-art .cv-fig:first-child img{ width:100%; }
+  /* initial prototype beside the testing intro */
+  .elu-v1-row{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(2rem, 5vw, 4.5rem); align-items:center; }
+  #case-viewer[data-case="elucia"] .elu-v1{ max-width:none; }
+  #case-viewer[data-case="elucia"] .elu-findings-block{ margin-top:var(--s3); }
+  /* refined experience: walkthrough beside the screens */
+  .elu-refined{ display:grid; grid-template-columns:minmax(0,17rem) minmax(0,1fr); column-gap:clamp(2rem, 4vw, 3.6rem); align-items:start; }
+  .elu-walk{ position:sticky; top:5.5rem; }
+  .elu-walk-video{ margin:0; }
+  .elu-walk-video video{ width:100%; height:auto; max-height:none; display:block; object-fit:contain; background:none; border-radius:9% / 4.2%; box-shadow:0 18px 40px rgba(9,21,11,0.16); }
+  .elu-walk-cap{ color:var(--muted); font-size:0.8rem; line-height:1.45; margin-top:var(--s2); }
+  .elu-walk-cap b{ color:var(--ink); font-weight:500; }
+  #case-viewer[data-case="elucia"] .elu-finals{ max-width:none; gap:var(--s3) 1.4rem; }
+  /* reflection grid */
+  .elu-reflect{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2rem 2.6rem; margin-top:var(--s3); }
+  .elu-reflect .elu-kd p{ font-size:0.95rem; }
+  #case-viewer[data-case="elucia"] .elu-closing{ padding:var(--s3) 0 var(--s2); margin-top:0; }
+  @media (max-width:1000px){
+    #case-viewer[data-case="elucia"] .elu-interviews{ grid-template-columns:minmax(0,1fr); row-gap:var(--s2); }
+    .elu-v1-row{ grid-template-columns:minmax(0,1fr); row-gap:var(--s3); }
+    .elu-v1-row .elu-v1{ max-width:40rem; }
+    .elu-refined{ grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
+  }
+  @media (max-width:760px){
+    #case-viewer[data-case="elucia"]{ --s3:2.4rem; --s4:2.4rem; }
+    #case-viewer[data-case="elucia"] .cv-step:has(> .elu-side){ grid-template-columns:minmax(0,1fr); row-gap:var(--s2); }
+    .elu-refined{ grid-template-columns:minmax(0,1fr); row-gap:var(--s3); }
+    .elu-walk{ position:static; max-width:15rem; margin:0 auto; text-align:center; }
+    .elu-reflect{ grid-template-columns:minmax(0,1fr); }
+  }
   .elu-dec-n{ font-family:'Fraunces'; font-style:italic; color:#5E8A5F; font-size:0.95rem; }
-  .elu-dec h4{ font-family:'Fraunces'; font-weight:400; font-size:1.1rem; line-height:1.28; margin:0.2rem 0 0.6rem; }
-  .elu-dec p{ font-size:0.88rem; line-height:1.5; color:#4a4a4a; margin:0; }
   @media (max-width:1000px){
     .elu-pillars{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-    .elu-decisions{ grid-template-columns:repeat(2, minmax(0,1fr)); }
     .cv-stats.elu-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:1.4rem; }
     .elu-stats .cv-stat:nth-child(3){ border-left:0; }
   }
   @media (max-width:600px){
-    .elu-pillars, .elu-decisions{ grid-template-columns:minmax(0,1fr); }
-    .cv-stats.elu-stats{ grid-template-columns:minmax(0,1fr); }
-    .elu-stats .cv-stat + .cv-stat{ border-left:0; }
+    .elu-pillars{ grid-template-columns:minmax(0,1fr); }
+    .cv-stats.elu-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); padding:1.2rem 0.2rem; }
+    .elu-stats .cv-stat{ padding:0 0.6rem; }
+  }
+  /* responsive refinements */
+  #case-viewer[data-case="elucia"] .elu-interviews{ grid-template-areas:"text photos" "cap photos"; grid-template-rows:auto auto; }
+  #case-viewer[data-case="elucia"] .elu-interviews-text{ grid-area:text; align-self:end; }
+  #case-viewer[data-case="elucia"] .elu-photos{ grid-area:photos; }
+  #case-viewer[data-case="elucia"] .elu-photos-cap{ grid-area:cap; align-self:start; max-width:40ch; }
+  @media (max-width:1000px){
+    #case-viewer[data-case="elucia"] .elu-interviews{ grid-template-areas:"text" "photos" "cap"; }
+    #case-viewer[data-case="elucia"] .elu-photos-cap{ margin-top:0; max-width:none; }
+    #case-viewer[data-case="elucia"] .elu-vl-art{ align-items:center; }
+    #case-viewer[data-case="elucia"] .elu-compare{ grid-template-columns:repeat(2, minmax(0,1fr)); max-width:none; gap:var(--s3) 1.8rem; }
+  }
+  @media (max-width:900px){
+    .elu-refined{ grid-template-columns:minmax(0,13rem) minmax(0,1fr); }
+    #case-viewer[data-case="elucia"] .elu-finals{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width:760px){
+    #case-viewer[data-case="elucia"] .elu-compare{ grid-template-columns:minmax(0,1fr); }
+    .elu-refined{ grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:600px){
+    .elu-mascot{ max-width:58%; margin:var(--s2) auto 0; }
+    .elu-swatches{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:0.6rem; }
+    .elu-swatches div{ width:auto; font-size:0.68rem; }
+    .elu-swatches code{ font-size:0.6rem; }
+    #case-viewer[data-case="elucia"] .elu-v1{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s2) 0.6rem; }
+    #case-viewer[data-case="elucia"] .elu-v1 figcaption{ font-size:0.72rem; }
   }
 </style>
 </head>
@@ -1939,15 +2010,6 @@
     ['my mental model is not necessarily the user’s mental model.', 'i understood how elucia’s different features connected because i had designed them. however, usability testing revealed that users did not always see those relationships immediately. the original homepage and transcription experience were particularly valuable examples of this. i learned that an experience can make complete sense to its designer while still being unclear to someone encountering it for the first time.'],
     ['more features do not always create more value.', 'throughout the design process, i found myself wanting to add more ways for users to reflect, articulate, and connect ideas. however, user feedback reminded me that meaningful learning does not have to be demanding. simplifying the experience and making certain interactions optional became just as important as introducing new functionality.']
   ];
-  const ELU_NEXT = [
-    'conduct a second round of usability testing to validate the revised information architecture.',
-    'test whether users understand the seed, roots, and branches metaphor without explanation.',
-    'evaluate whether users can distinguish recording, transcription, and editing states.',
-    'investigate whether <span class="no-lc">AI</span> coaching helps users develop clearer explanations over time.',
-    'explore how conceptual maps remain usable as users accumulate hundreds of ideas.',
-    'investigate whether elucia supports a sustainable curiosity habit over longer periods.',
-    'explore how <span class="no-lc">AI</span>-generated connections can be grounded in credible sources and reviewed by users.'
-  ];
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
     sweetvida: {
@@ -2145,17 +2207,19 @@
           `<b>it started with a habit of mine.</b>`,
           `i have always enjoyed going down rabbit holes. one day, i might be learning about the double-slit experiment, the next about cognitive biases, and another about how ocean currents influence our planet.`,
           `i loved discovering new things, but i began noticing something about my own learning habits. i could spend hours exploring an idea, feel as though i understood it, and then struggle to explain it clearly when someone asked me about it.`,
-          `i started questioning the difference between recognizing information and actually understanding it.`,
-          `was curiosity alone enough? what happens to everything we learn once we close the tab? and could the ideas we encounter across completely different subjects become part of something more meaningful?`,
-          `these questions became the starting point for elucia.`
-        ), false],
+          `i started questioning the difference between recognizing information and actually understanding it.`
+        ), false,
+          `<aside class="elu-side elu-questions">
+            <p class="elu-q">was curiosity alone enough? what happens to everything we learn once we close the tab? and could the ideas we encounter across completely different subjects become part of something more meaningful?</p>
+            <p class="elu-q-foot">these questions became the starting point for elucia.</p>
+          </aside>`],
         ["the problem", paras(
           `<b>we have never had more access to information. but access does not guarantee understanding.</b>`,
           `existing digital experiences make discovering information incredibly easy. however, consuming an interesting idea does not necessarily mean we can articulate it, retain it, or connect it to our existing knowledge.`,
           `i wanted to investigate what happens after the moment of discovery.`,
           `rather than designing another platform that delivers more information, i explored how design could help people engage more actively with the information they already encounter.`
         ), false,
-          `<div class="elu-challenge"><span class="cv-explore-label">the design challenge.</span><p>how might we help curious people turn everyday information into lasting understanding?</p></div>`],
+          `<div class="elu-side elu-challenge"><span class="cv-explore-label">the design challenge.</span><p>how might we help curious people turn everyday information into lasting understanding?</p></div>`],
         ["research &amp; discovery", '', false,
           `<div class="cv-stats elu-stats" role="group" aria-label="survey findings">
             ${ELU_STATS.map(([n, l]) => `<div class="cv-stat"><span class="cv-stat-n no-lc">${n}</span><span class="cv-stat-l">${l}</span></div>`).join('')}
@@ -2164,7 +2228,7 @@
           <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>
           <div class="elu-interviews">
             <div class="elu-interviews-text">
-              <p><b>understanding curiosity through conversations</b></p>
+              <p class="elu-h"><b>understanding curiosity through conversations</b></p>
               <p>beyond the survey, i wanted to understand the personal experiences behind people's learning habits. through user interviews, i explored how individuals discover new ideas, what prevents them from retaining information, how comfortable they feel articulating their understanding, and whether they naturally connect new knowledge to what they already know.</p>
             </div>
             <div class="elu-photos">
@@ -2233,13 +2297,17 @@
               </div>
             </div>
           </div>
-          <div class="elu-block">
-            <p class="elu-h"><b>initial high-fidelity prototype</b></p>
-            <div class="elu-screens elu-v1">${ELU_V1.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
+          <div class="elu-block elu-v1-row">
+            <div>
+              <p class="elu-h"><b>initial high-fidelity prototype</b></p>
+              <div class="elu-screens elu-v1">${ELU_V1.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
+            </div>
+            <div class="elu-v1-test">
+              <p class="elu-h"><b>usability testing</b></p>
+              <p class="elu-lede">after developing my first interactive prototype, i shared it with users to understand whether the experience communicated its purpose clearly, whether interactions felt intuitive, and whether the product's central metaphor was evident without additional explanation.</p>
+            </div>
           </div>
-          <div class="elu-block">
-            <p class="elu-h"><b>usability testing</b></p>
-            <p class="elu-lede">after developing my first interactive prototype, i shared it with users to understand whether the experience communicated its purpose clearly, whether interactions felt intuitive, and whether the product's central metaphor was evident without additional explanation.</p>
+          <div class="elu-block elu-findings-block">
             <div class="elu-findings">${ELU_FINDINGS.map(([t, f, r], i) => `<div class="elu-finding"><span class="elu-finding-n">finding <span class="no-lc">${String(i + 1).padStart(2,'0')}</span></span><h4>${t}</h4><p>${f}</p><p class="elu-impl"><b>design response:</b> ${r}</p></div>`).join('')}</div>
           </div>
           <div class="elu-block">
@@ -2256,18 +2324,16 @@
           <div class="elu-block">
             <p class="elu-h"><b>the refined experience</b></p>
             <p class="elu-lede">these screens are research-informed iterations from the second prototype. they haven't been through another round of testing yet.</p>
-            <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
-          </div>
-          <div class="elu-block elu-walk">
-            <p class="elu-h"><b>prototype walkthrough</b></p>
-            ${rtbLoop('assets/elucia/prototype/elucia-prototype.mp4', 'elucia prototype walkthrough, looping', 'elu-walk-video')}
-            <p class="elu-walk-cap">a walkthrough of the refined elucia prototype.</p>
+            <div class="elu-refined">
+              <div class="elu-walk">
+                ${rtbLoop('assets/elucia/prototype/elucia-prototype.mp4', 'elucia prototype walkthrough, looping', 'elu-walk-video')}
+                <p class="elu-walk-cap"><b>prototype walkthrough.</b> a walkthrough of the refined elucia prototype.</p>
+              </div>
+              <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
+            </div>
           </div>`],
-        ["reflection", ELU_REFLECT.map(([t, b]) => `<p class="elu-rh"><b>${t}</b></p><p>${b}</p>`).join(''), false,
-          `<div class="elu-block elu-next">
-            <p class="elu-h"><b>what's next?</b></p>
-            <ul>${ELU_NEXT.map(x => `<li>${x}</li>`).join('')}</ul>
-          </div>`]
+        ["reflection", `<p><b>${ELU_REFLECT[0][0]}</b></p><p>${ELU_REFLECT[0][1]}</p>`, false,
+          `<div class="elu-reflect">${ELU_REFLECT.slice(1).map(([t, b], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${b}</p></div>`).join('')}</div>`]
       ]
     },
     roomtobegin: {
