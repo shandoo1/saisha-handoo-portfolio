@@ -1202,7 +1202,8 @@
   .rtb-palette p{ max-width:60ch; color:#4a4a4a; font-size:0.92rem; line-height:1.6; margin:0; }
 
   /* 07 reflection: the two poster photos side by side */
-  .rtb-photos{ align-self:start; }
+  .rtb-photos{ align-self:start; position:sticky; top:5.5rem; grid-template-columns:minmax(0,1fr); }
+  .rtb-sub{ display:inline-block; margin-top:1.4rem; }
   .rtb-photos .cv-fig{ grid-column:auto; }
   .rtb-photos .cv-fig img{ aspect-ratio:3 / 4; object-fit:cover; }
 
@@ -1230,7 +1231,7 @@
     .rtb-screens{ grid-template-columns:repeat(2, minmax(0,1fr)); }
     .rtb-dec{ grid-template-columns:1fr; }
     .rtb-swatches{ grid-template-columns:repeat(3, 4.2rem); }
-    .rtb-photos{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .rtb-photos{ grid-template-columns:repeat(2, minmax(0,1fr)); position:static; }
   }
   @media (max-width:520px){
     .rtb-voices{ grid-template-columns:1fr; }
@@ -1998,9 +1999,20 @@
             </div>
           </div>`],
         ["reflection", paras(
-          `belonging is not the same as confidence. people shouldn't need experience before they feel welcome.`,
-          `a service exists beyond the interface. the app only matters if the in-person visit genuinely supports the person who shows up.`,
-          `room to begin is an academic concept, not a deployed service. next, i'd test it with beginner students and work through buddy recruitment, safety and training.`
+          `<b>01 / belonging looks different for everyone.</b>`,
+          `one of my biggest takeaways from this project was realizing how differently people experience belonging. during my interviews, some students said they felt more comfortable having someone beside them, while others preferred exercising alone, without being watched or interrupted.`,
+          `it made me realize that belonging isn't always about connection or being surrounded by people. sometimes, it's about having the freedom to be alone and still feel comfortable in a space.`,
+          `belonging is not the same as confidence, either. someone shouldn't have to know how every machine works or have years of experience before feeling like they deserve to be there.`,
+          `this changed how i thought about designing for belonging: rather than deciding what support should look like for everyone, i wanted to give people the choice to define what feeling comfortable meant to them.`,
+          `<b class="rtb-sub">02 / a service exists beyond the interface.</b>`,
+          `one thing this project taught me is that designing a good interface doesn't necessarily mean you've designed a good experience.`,
+          `room to begin doesn't end when someone finds a gym buddy or sends a meet-up request. the real experience begins when they walk into marino, meet someone new, and navigate a space that once felt intimidating.`,
+          `it pushed me to think beyond screens and consider the people, interactions, and support systems that make a service work. the app can create the connection, but it's the experience that follows that determines whether someone actually feels supported.`,
+          `<b class="rtb-sub">03 / the gym hasn't changed. your relationship with it has.</b>`,
+          `i realized that designing for belonging doesn't always mean changing the physical space itself. sometimes, it's about changing how someone experiences that space.`,
+          `the same crowded weights area that once felt intimidating might begin to feel more familiar when someone has a friendly face beside them, knows where to go, or feels comfortable asking questions.`,
+          `room to begin isn't about making beginners confident overnight. it's about making that first step feel a little less intimidating, so that eventually, they might feel comfortable taking the next one on their own.`,
+          `because you shouldn't have to know what you're doing to feel like you belong.`
         ), false,
           `<div class="cv-media rtb-photos">${fig('assets/room-to-begin/poster/poster-on-campus-1.jpg', 'a student pointing at the printed room to begin poster on a wall')}${fig('assets/room-to-begin/poster/poster-on-campus-2.jpg', 'the printed room to begin poster mounted on a wall')}</div>`]
       ]
