@@ -1280,6 +1280,79 @@
   .elu-impl b{ display:block; font-weight:500; font-size:0.72rem; letter-spacing:0.05em; color:#5E8A5F; margin-bottom:0.25rem; }
   @media (max-width:900px){ .elu-stories{ grid-template-columns:minmax(0,1fr); row-gap:2.4rem; } .elu-story{ display:block; } }
   @media (max-width:600px){ .elu-photos{ grid-template-columns:minmax(0,1fr); } }
+  /* elucia: ideate / prototype / reflection */
+  #case-viewer[data-case="elucia"] .cv-fig figcaption{ color:var(--muted); font-size:0.8rem; line-height:1.45; margin-top:0.6rem; }
+  #case-viewer[data-case="elucia"] .cv-fig figcaption b{ color:var(--ink); font-weight:500; }
+  .elu-block{ grid-column:1 / -1; margin-top:2.8rem; }
+  .elu-h{ font-size:1.05rem; margin:0 0 0.8rem; }
+  .elu-lede{ max-width:72ch; font-size:1.05rem; line-height:1.6; margin:0 0 1.4rem; }
+  .elu-keydec{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.6rem 2.6rem; }
+  .elu-kd{ border-top:1px solid var(--ink); padding-top:0.9rem; }
+  .elu-kd h4{ font-family:'Fraunces'; font-weight:400; font-size:1.2rem; line-height:1.28; margin:0.2rem 0 0.55rem; }
+  .elu-kd p{ font-size:0.95rem; line-height:1.6; color:#3d3d3d; margin:0; }
+  .elu-loop{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:0.8rem; padding:1.8rem 1.6rem 3.2rem; background:#F1F5EE; border-radius:12px; }
+  .elu-loop-step{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.35rem; }
+  .elu-loop .elu-icon{ width:40px; height:40px; padding:10px; box-sizing:content-box; background:#fff; border-radius:50%; border:1px solid rgba(94,138,95,0.35); }
+  .elu-loop-name{ font-family:'Fraunces'; font-size:1.15rem; margin-top:0.4rem; }
+  .elu-loop-line{ font-size:0.85rem; color:#4a4a4a; max-width:18ch; line-height:1.45; }
+  .elu-loop-arrow{ color:#5E8A5F; font-size:1.3rem; }
+  .elu-loop-back{ position:absolute; left:12%; right:12%; bottom:1.1rem; height:1.2rem; border:1.5px dashed rgba(94,138,95,0.55); border-top:none; border-radius:0 0 14px 14px; }
+  .elu-loop-back span{ position:absolute; left:50%; bottom:-0.75rem; transform:translateX(-50%); background:#F1F5EE; color:#5E8A5F; padding:0 0.5rem; font-size:1rem; }
+  .elu-loop-note{ max-width:72ch; font-size:0.95rem; color:#4a4a4a; line-height:1.6; margin:1rem 0 0; }
+  .elu-screens{ display:grid; gap:1.4rem 1.1rem; align-items:start; }
+  .elu-screens .cv-fig{ grid-column:auto; }
+  .elu-screens .cv-fig img, .elu-cmp-pair .cv-fig img{ aspect-ratio:900 / 1952; width:100%; height:auto; max-height:none; object-fit:cover; object-position:top; background:#fff; border:1px solid var(--line); border-radius:12px; }
+  .elu-wires{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+  .elu-v1{ grid-template-columns:repeat(3, minmax(0,1fr)); max-width:46rem; }
+  .elu-finals{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:2rem 1.6rem; max-width:62rem; }
+  .elu-finals figcaption{ font-size:0.86rem !important; }
+  .elu-vl{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:2.6rem; align-items:start; }
+  .elu-vl-list{ list-style:none; padding:0; margin:0 0 1.2rem; display:grid; gap:0.7rem; }
+  .elu-vl-list li{ font-size:0.95rem; line-height:1.55; padding-left:1rem; border-left:2px solid #E2F6D3; }
+  .elu-vl-list b{ font-weight:500; }
+  .elu-vl-why{ font-size:0.95rem; line-height:1.6; color:#3f5b40; max-width:62ch; margin:0 0 1.4rem; }
+  .elu-swatches{ display:flex; flex-wrap:wrap; gap:1rem; }
+  .elu-swatches div{ display:flex; flex-direction:column; font-size:0.74rem; line-height:1.3; width:4.6rem; }
+  .elu-swatches span{ display:block; aspect-ratio:1; border-radius:50%; border:1px solid rgba(0,0,0,0.1); margin-bottom:0.45rem; }
+  .elu-swatches code{ font-size:0.66rem; color:var(--muted); }
+  .elu-vl-art{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; align-items:end; }
+  .elu-vl-art .cv-fig{ grid-column:auto; }
+  .elu-vl-art .cv-fig img{ max-height:none; border:none; background:none; }
+  .elu-vl-art .cv-fig:last-child img{ aspect-ratio:900 / 1952; object-fit:cover; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .elu-findings{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.8rem 2rem; }
+  .elu-finding{ border-top:1px solid var(--ink); padding-top:0.9rem; }
+  .elu-finding-n{ font-size:0.72rem; letter-spacing:0.06em; color:#5E8A5F; }
+  .elu-finding h4, .elu-cmp-head h4{ font-family:'Fraunces'; font-weight:400; font-size:1.15rem; line-height:1.28; margin:0.25rem 0 0.55rem; }
+  .elu-finding > p{ font-size:0.9rem; line-height:1.55; color:#3d3d3d; margin:0; }
+  .elu-finding .elu-impl{ margin-top:0.9rem; padding:0.1rem 0 0.1rem 0.9rem; border-left:2px solid #5E8A5F; font-size:0.86rem; color:#3f5b40; }
+  .elu-compare{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2.6rem 2.8rem; }
+  .elu-cmp{ border-top:1px solid var(--ink); padding-top:0.9rem; }
+  .elu-cmp-pair{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; margin-top:0.6rem; }
+  .elu-cmp-pair .cv-fig{ grid-column:auto; }
+  .elu-cmp-why{ font-size:0.9rem; line-height:1.55; color:#3f5b40; margin:1rem 0 0; padding-left:0.9rem; border-left:2px solid #5E8A5F; }
+  .elu-cmp-why b{ font-weight:500; }
+  #case-viewer[data-case="elucia"] .elu-rh{ margin-top:1.8rem; }
+  #case-viewer[data-case="elucia"] .elu-rh:first-child{ margin-top:0; }
+  .elu-next{ max-width:72ch; }
+  .elu-next ul{ margin:0; padding-left:1.1rem; display:grid; gap:0.45rem; list-style:disc; }
+  .elu-next li{ font-size:0.95rem; line-height:1.55; }
+  .elu-next li::marker{ color:#5E8A5F; }
+  @media (max-width:1000px){
+    .elu-wires{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .elu-findings{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .elu-compare{ grid-template-columns:minmax(0,1fr); max-width:40rem; }
+    .elu-vl{ grid-template-columns:minmax(0,1fr); }
+    .elu-vl-art{ max-width:26rem; }
+  }
+  @media (max-width:760px){
+    .elu-loop{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.6rem 1rem; padding:1.6rem 1rem 1.6rem; }
+    .elu-loop-arrow, .elu-loop-back{ display:none; }
+    .elu-keydec{ grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:600px){
+    .elu-wires, .elu-v1, .elu-finals{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .elu-findings{ grid-template-columns:minmax(0,1fr); }
+  }
   .elu-note{ grid-column:1 / -1; color:var(--muted); font-size:0.78rem; margin-top:0.7rem; }
   .elu-decisions{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem; }
   .elu-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
@@ -1794,6 +1867,7 @@
   const ELU_ICONS = {
     seed: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c-5 0-8-4-8-9 0-6 5-11 8-13 3 2 8 7 8 13 0 5-3 9-8 9z"/><path d="M16 27V14"/></svg>`,
     roots: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v12"/><path d="M16 16c0 5-4 7-8 11"/><path d="M16 16c0 5 4 7 8 11"/><path d="M16 16v12"/><path d="M11 9c2 0 5 1 5 3"/></svg>`,
+    brain: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.5"/><circle cx="7" cy="9" r="2"/><circle cx="25" cy="8" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="25" cy="24" r="2"/><path d="M14.2 14.3L8.5 10.3M17.8 14.2l5.6-4.6M14 17.5l-6.3 3.4M18 17.6l5.4 5"/></svg>`,
     branches: `<svg class="elu-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V12"/><path d="M16 18l-7-6"/><path d="M16 14l7-6"/><circle cx="16" cy="9" r="2.5"/><circle cx="8" cy="10.5" r="2.5"/><circle cx="24" cy="6.5" r="2.5"/></svg>`
   };
   const ELU_STATS = [
@@ -1802,12 +1876,69 @@
     ['71.4%', 'associate grades and scores with learning feeling like homework.'],
     ['57.1%', 'identify distraction as a barrier to exploring their curiosity.']
   ];
-  const ELU_DECISIONS = [
-    ['removing search from the core experience', 'designing for guided serendipity rather than competing with google or chat<span class="no-lc">GPT</span>.'],
-    ['designing <span class="no-lc">AI</span> as a thinking partner', 'helping users articulate ideas instead of simply giving them answers.'],
-    ['making uncertainty acceptable', 'introducing “i’m not sure yet” as a legitimate interaction.'],
-    ['turning a brand metaphor into product functionality', 'seeds, roots and branches representing different stages of understanding.'],
-    ['rethinking the homepage after usability testing', 'moving from a content-first experience to a personal space that visualizes accumulated curiosity.']
+  const ELU_KEYDEC = [
+    ['guided serendipity instead of another search engine', 'i considered allowing users to search for anything they wanted to learn. however, existing platforms already make finding information incredibly easy. i wanted elucia to introduce users to ideas they might never have thought to search for themselves. this led to personalized daily discoveries and daredevil topics that encourage exploration beyond familiar interests.'],
+    ['articulation instead of passive consumption', 'reading something interesting does not necessarily mean we understand it. i wanted users to actively engage with ideas by explaining them in their own words, rather than simply moving on to the next piece of content.'],
+    ['<span class="no-lc">AI</span> as a thinking partner', 'instead of designing an <span class="no-lc">AI</span> that immediately provides answers or evaluates users, i wanted elucia to listen, ask thoughtful follow-up questions, and encourage users to explore gaps in their understanding without making them feel judged.'],
+    ['knowledge as a network of ideas', 'i wanted learning to feel cumulative rather than isolated. this inspired my brain, a personal conceptual map that allows users to visualize relationships between ideas they have explored across different disciplines.']
+  ];
+  const ELU_LOOP = [
+    ['discover', 'plant a seed of curiosity.', 'seed'],
+    ['explain', 'give understanding roots.', 'roots'],
+    ['connect', 'let ideas branch beyond their boundaries.', 'branches'],
+    ['my brain', 'see how your curiosity has grown.', 'brain']
+  ];
+  const ELU_WIRES = [
+    ['wire-home', 'wireframe of the first home screen', 'home and navigation: today’s topic, a daredevil card and a streak, with home, discover, explain and my brain in the tab bar.'],
+    ['wire-discover', 'wireframe of a daily topic', 'the daily discovery: a topic with an “imagine this” prompt and a choice of “what changes first?”'],
+    ['wire-explain', 'wireframe of the explain screen with a microphone', 'explain: one large microphone and an “explain without looking” toggle.'],
+    ['wire-heard', 'wireframe of the transcript screen', '“here’s what i heard”: the transcript, editable, with record again or keep going.'],
+    ['wire-tension', 'wireframe of the coaching screen', 'early coaching: “one thing to consider”, with “i’m not sure yet” already offered as an answer.'],
+    ['wire-mybrain', 'wireframe of my brain', 'my brain: a field of idea nodes around the mascot, with map and trails views.']
+  ];
+  const ELU_V1 = [
+    ['v1-onboarding', 'first prototype onboarding: here’s how curiosity grows', 'onboarding introduced discover, explain and connect.'],
+    ['v1-discover', 'first prototype topic page for cognitive dissonance', 'each topic opened with a scenario and a choice.'],
+    ['v1-tension', 'first prototype coaching screen with a written prompt', 'coaching asked for written answers as well as spoken ones.']
+  ];
+  const ELU_FINDINGS = [
+    ['the homepage felt too abrupt', 'users felt they were immediately brought into the daily topic without first understanding the product or feeling welcomed into a personal space.', 'rethink home as a personal space centered around my brain and move the daily learning content into discover.'],
+    ['the transcription interaction was unclear', 'users interpreted the transcription area as a text input field and could not clearly tell whether their speech was being transcribed.', 'introduce a clearly labeled “your words” section, visible live transcription status, recording feedback, and a distinction between recording and editing.'],
+    ['the experience required too much effort', 'users felt there were too many steps and writing activities.', 'simplify the learning journey, prioritize voice articulation, reduce unnecessary interactions, and make reflection optional.'],
+    ['the central concept was not evident enough', 'users wanted the seed, roots, and growing brain metaphor to be more consistently expressed throughout the application.', 'reinforce the metaphor across onboarding, discover, explain, connect, and my brain.'],
+    ['users needed clearer orientation', 'users wanted to understand the steps they would go through before beginning the experience.', 'introduce a clear journey indicator and onboarding that communicates elucia’s purpose and personalizes the experience.'],
+    ['visual inconsistencies affected usability', 'feedback highlighted icon alignment, unclear section separation, and areas of the interface that needed greater visual refinement.', 'standardize icon placement, improve spacing and hierarchy, introduce subtle section dividers, and refine component consistency.']
+  ];
+  const ELU_COMPARE = [
+    ['01', 'from a daily topic to a personal space', 'v1-home', 'home opened straight onto today’s topic and a begin session button.', 'final-home', 'home opens on my brain and what has grown, with today’s idea waiting below.', 'users felt dropped into a lesson before they understood the product. home now starts from their own growing map so it can feel like a personal space, and the daily topic moves to discover.'],
+    ['02', 'making transcription visible', 'v1-heard', 'the transcript appeared in a large box that read like a text field.', 'final-listening', 'a recording timer and waveform, a “transcribing live” status beside “your words”, and a note that words can be edited once finished.', 'users couldn’t tell whether they were being heard or expected to type. separating recording from editing is meant to make it clear, while they speak, that elucia is listening.'],
+    ['05', 'knowing where you are', 'v1-explain', 'explain stood on its own, and my brain sat in the tab bar.', 'final-explain', 'a discover → explain → connect indicator sits at the top, and connect takes my brain’s place in the tab bar.', 'users wanted to see the steps ahead. the indicator shows the journey at a glance, and my brain now lives on home.'],
+    ['04', 'letting the metaphor do the work', 'v1-mybrain', 'my brain was a scattered field of idea nodes around the mascot.', 'final-mybrain', 'ideas branch out from the mascot like a growing plant, each marked explored, explained or reflected.', 'users wanted the seed and roots idea to show up in the product. the map now grows the way the metaphor describes.']
+  ];
+  const ELU_FINALS = [
+    ['final-interests', 'onboarding: what draws you in?', 'onboarding.', ' choosing what you’d love to understand personalizes discoveries from day one.'],
+    ['final-journey', 'onboarding: here’s how curiosity grows', 'the journey up front.', ' discover, explain, connect and my brain are laid out before anything begins.'],
+    ['final-discover', 'discover: something worth wondering about', 'discover.', ' a daily idea and a daredevil topic, picked for you instead of searched for.'],
+    ['final-coach', 'ai coaching: a thought worth noticing', '<span class="no-lc">AI</span> coaching.', ' one observation and one question. “i’m not sure yet” is always a valid answer.'],
+    ['final-uncovered', 'you uncovered something', 'what took root.', ' a recap of what you explained and noticed. reflecting is optional.'],
+    ['final-connect', 'connect: ideas rarely grow alone', 'connect.', ' suggested and unexpected connections, plus the option to make your own.']
+  ];
+  const ELU_SWATCHES = [['deep green','#38694C'],['mascot green','#5E8A5F'],['soft green','#E2F6D3'],['warm yellow','#FFEDBD'],['ink','#09150B']];
+  const ELU_REFLECT = [
+    ['curiosity does not need more information. it needs direction.', 'one of the most interesting things i learned was that people already have curiosity. the opportunity was not necessarily to encourage them to consume more information, but to help them engage more meaningfully with what they discover. this shifted my approach from designing a content platform to designing a curiosity ritual.'],
+    ['a metaphor should do more than decorate an interface.', 'i initially approached the seed and roots concept as part of elucia’s visual identity. through usability testing, i realized that the metaphor could also help users understand the experience itself. discovering an idea, articulating it, and connecting it to existing knowledge could all become visible stages of growth. this taught me that a strong visual concept can influence information architecture and interaction design, not just aesthetics.'],
+    ['designing with <span class="no-lc">AI</span> also means designing its behavior.', 'working on elucia made me think beyond the interface surrounding <span class="no-lc">AI</span>. i had to consider when the <span class="no-lc">AI</span> should respond, when it should ask a question, how it should communicate uncertainty, and when it should allow the user to think independently. i wanted <span class="no-lc">AI</span> to support the user’s thinking rather than replace it.'],
+    ['my mental model is not necessarily the user’s mental model.', 'i understood how elucia’s different features connected because i had designed them. however, usability testing revealed that users did not always see those relationships immediately. the original homepage and transcription experience were particularly valuable examples of this. i learned that an experience can make complete sense to its designer while still being unclear to someone encountering it for the first time.'],
+    ['more features do not always create more value.', 'throughout the design process, i found myself wanting to add more ways for users to reflect, articulate, and connect ideas. however, user feedback reminded me that meaningful learning does not have to be demanding. simplifying the experience and making certain interactions optional became just as important as introducing new functionality.']
+  ];
+  const ELU_NEXT = [
+    'conduct a second round of usability testing to validate the revised information architecture.',
+    'test whether users understand the seed, roots, and branches metaphor without explanation.',
+    'evaluate whether users can distinguish recording, transcription, and editing states.',
+    'investigate whether <span class="no-lc">AI</span> coaching helps users develop clearer explanations over time.',
+    'explore how conceptual maps remain usable as users accumulate hundreds of ideas.',
+    'investigate whether elucia supports a sustainable curiosity habit over longer periods.',
+    'explore how <span class="no-lc">AI</span>-generated connections can be grounded in credible sources and reviewed by users.'
   ];
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
@@ -1987,6 +2118,7 @@
     },
     elucia: {
       title: `<span class="no-lc">Elucia</span>`,
+      closing: `<div class="cv-signature elu-closing"><blockquote>every idea begins with a question. what matters is what we do with it next.</blockquote></div>`,
       steps: [
         ["overview", paras(
           `<b>turning everyday curiosity into lasting understanding.</b>`,
@@ -2046,9 +2178,80 @@
               <p class="elu-impl"><b>design implication:</b> ${implication}</p>
             </div>`).join('')}
           </div>`],
-        ["design decisions", '', false,
-          `<div class="elu-decisions">
-            ${ELU_DECISIONS.map(([t, d], i) => `<div class="elu-dec"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}
+        ["ideate", paras(
+          `<b>from research to possibilities</b>`,
+          `after synthesizing my research, i began exploring how elucia could turn everyday curiosity into a meaningful learning ritual. rather than immediately designing screens, i wanted to establish what the experience should encourage, how users would move through it, and what would make it different from existing learning platforms.`
+        ), false,
+          `<div class="elu-block">
+            <p class="elu-h"><b>key design decisions</b></p>
+            <div class="elu-keydec">${ELU_KEYDEC.map(([t, d], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>establishing the experience</b></p>
+            <div class="elu-loop" role="list">
+              ${ELU_LOOP.map(([name, line, icon], i) => `<div class="elu-loop-step" role="listitem">${ELU_ICONS[icon]}<span class="elu-loop-name">${name}</span><span class="elu-loop-line">${line}</span></div>${i < 3 ? '<span class="elu-loop-arrow" aria-hidden="true">→</span>' : ''}`).join('')}
+              <div class="elu-loop-back" aria-hidden="true"><span>↺</span></div>
+            </div>
+            <p class="elu-loop-note">these stages form a continuous loop rather than a set of separate features. each idea a user explains and connects grows their brain, and what grows there shapes the next discovery.</p>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>early wireframes</b></p>
+            <p class="elu-lede">before focusing on visual design, i created initial wireframes to explore the information architecture, content hierarchy, navigation, and interactions. these helped me visualize how users might move from discovering an idea to articulating and connecting it.</p>
+            <div class="elu-screens elu-wires">${ELU_WIRES.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
+          </div>`],
+        ["prototype &amp; iterate", paras(
+          `<b>bringing elucia to life</b>`,
+          `once i had established the core experience, i began translating my wireframes into a high-fidelity interactive prototype. i wanted elucia to feel warm, intelligent, and inviting, while making the process of articulating knowledge feel less intimidating.`
+        ), false,
+          `<div class="elu-block">
+            <p class="elu-h"><b>designing a visual language for curiosity</b></p>
+            <div class="elu-vl">
+              <div class="elu-vl-text">
+                <p class="elu-lede">the idea of growth became the foundation of elucia's visual language. a new idea begins as a seed, articulation helps it take root, and connections allow it to branch into existing knowledge. i wanted this metaphor to extend beyond branding and become part of how users experience the product.</p>
+                <ul class="elu-vl-list">
+                  <li><b>the mascot.</b> elucia's little cloud shows up while it is thinking and listening, so the <span class="no-lc">AI</span> feels like a companion rather than a tool.</li>
+                  <li><b>color.</b> deep greens for growth, with soft green and warm yellow surfaces that keep each screen calm and encouraging.</li>
+                  <li><b>typography.</b> bold, compact headlines with small uppercase labels, so every screen is about one idea.</li>
+                  <li><b>organic illustration and the map.</b> roots, branches and the my brain map carry the metaphor into the interface itself.</li>
+                </ul>
+                <p class="elu-vl-why">the playful pieces stay small, while the layouts, type and spacing stay calm. that balance lets elucia feel approachable without talking down to the adults using it.</p>
+                <div class="elu-swatches">${ELU_SWATCHES.map(([n, h]) => `<div><span style="background:${h}"></span>${n}<code class="no-lc">${h}</code></div>`).join('')}</div>
+              </div>
+              <div class="elu-vl-art">
+                ${figCap('assets/elucia.png', 'elucia’s green cloud mascot', 'the mascot')}
+                ${figCap('assets/elucia/final-seed.jpg', 'onboarding screen: a seed growing roots beneath the mascot', 'every mind starts with a seed')}
+              </div>
+            </div>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>initial high-fidelity prototype</b></p>
+            <div class="elu-screens elu-v1">${ELU_V1.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>usability testing</b></p>
+            <p class="elu-lede">after developing my first interactive prototype, i shared it with users to understand whether the experience communicated its purpose clearly, whether interactions felt intuitive, and whether the product's central metaphor was evident without additional explanation.</p>
+            <div class="elu-findings">${ELU_FINDINGS.map(([t, f, r], i) => `<div class="elu-finding"><span class="elu-finding-n">finding <span class="no-lc">${String(i + 1).padStart(2,'0')}</span></span><h4>${t}</h4><p>${f}</p><p class="elu-impl"><b>design response:</b> ${r}</p></div>`).join('')}</div>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>showing the evolution</b></p>
+            <div class="elu-compare">${ELU_COMPARE.map(([n, t, bf, bc, af, ac, why]) => `<div class="elu-cmp">
+              <div class="elu-cmp-head"><span class="elu-finding-n">finding <span class="no-lc">${n}</span></span><h4>${t}</h4></div>
+              <div class="elu-cmp-pair">
+                <div>${figCap(`assets/elucia/${bf}.jpg`, `before: ${bc}`, `<b>before.</b> ${bc}`)}</div>
+                <div>${figCap(`assets/elucia/${af}.jpg`, `after: ${ac}`, `<b>after.</b> ${ac}`)}</div>
+              </div>
+              <p class="elu-cmp-why"><b>why:</b> ${why}</p>
+            </div>`).join('')}</div>
+          </div>
+          <div class="elu-block">
+            <p class="elu-h"><b>the refined experience</b></p>
+            <p class="elu-lede">these screens are research-informed iterations from the second prototype. they haven't been through another round of testing yet.</p>
+            <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
+          </div>`],
+        ["reflection", ELU_REFLECT.map(([t, b]) => `<p class="elu-rh"><b>${t}</b></p><p>${b}</p>`).join(''), false,
+          `<div class="elu-block elu-next">
+            <p class="elu-h"><b>what's next?</b></p>
+            <ul>${ELU_NEXT.map(x => `<li>${x}</li>`).join('')}</ul>
           </div>`]
       ]
     },
