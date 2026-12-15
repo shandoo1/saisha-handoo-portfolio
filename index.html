@@ -1397,6 +1397,7 @@
   /* reflection grid */
   .elu-reflect{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2rem 2.6rem; margin-top:var(--s3); }
   .elu-reflect .elu-kd p{ font-size:0.95rem; }
+  #case-viewer[data-case="elucia"] .cv-text:has(> .step-body:empty) + .elu-reflect{ margin-top:var(--s1); }
   #case-viewer[data-case="elucia"] .elu-closing{ padding:var(--s3) 0 var(--s2); margin-top:0; }
   @media (max-width:1000px){
     #case-viewer[data-case="elucia"] .elu-interviews{ grid-template-columns:minmax(0,1fr); row-gap:var(--s2); }
@@ -2004,11 +2005,10 @@
   ];
   const ELU_SWATCHES = [['deep green','#38694C'],['mascot green','#5E8A5F'],['soft green','#E2F6D3'],['warm yellow','#FFEDBD'],['ink','#09150B']];
   const ELU_REFLECT = [
-    ['curiosity does not need more information. it needs direction.', 'one of the most interesting things i learned was that people already have curiosity. the opportunity was not necessarily to encourage them to consume more information, but to help them engage more meaningfully with what they discover. this shifted my approach from designing a content platform to designing a curiosity ritual.'],
-    ['a metaphor should do more than decorate an interface.', 'i initially approached the seed and roots concept as part of elucia’s visual identity. through usability testing, i realized that the metaphor could also help users understand the experience itself. discovering an idea, articulating it, and connecting it to existing knowledge could all become visible stages of growth. this taught me that a strong visual concept can influence information architecture and interaction design, not just aesthetics.'],
-    ['designing with <span class="no-lc">AI</span> also means designing its behavior.', 'working on elucia made me think beyond the interface surrounding <span class="no-lc">AI</span>. i had to consider when the <span class="no-lc">AI</span> should respond, when it should ask a question, how it should communicate uncertainty, and when it should allow the user to think independently. i wanted <span class="no-lc">AI</span> to support the user’s thinking rather than replace it.'],
-    ['my mental model is not necessarily the user’s mental model.', 'i understood how elucia’s different features connected because i had designed them. however, usability testing revealed that users did not always see those relationships immediately. the original homepage and transcription experience were particularly valuable examples of this. i learned that an experience can make complete sense to its designer while still being unclear to someone encountering it for the first time.'],
-    ['more features do not always create more value.', 'throughout the design process, i found myself wanting to add more ways for users to reflect, articulate, and connect ideas. however, user feedback reminded me that meaningful learning does not have to be demanding. simplifying the experience and making certain interactions optional became just as important as introducing new functionality.']
+    ['a metaphor should do more than decorate an interface.', 'what began as elucia’s visual identity became a way to communicate the experience itself. a strong metaphor can shape information architecture and interaction design, not just aesthetics.'],
+    ['designing with <span class="no-lc">AI</span> also means designing its behavior.', 'designing for <span class="no-lc">AI</span> meant considering when to respond, when to question, and when to stay silent. the goal was to support independent thinking, not replace it.'],
+    ['my mental model is not necessarily the user’s mental model.', 'what felt intuitive to me was not always intuitive to users. usability testing reminded me to design for someone encountering elucia for the first time, not someone who already understands it.'],
+    ['more features do not always create more value.', 'meaningful learning does not have to be demanding. removing unnecessary steps and making interactions optional became just as valuable as introducing new features.']
   ];
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
@@ -2332,8 +2332,8 @@
               <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
             </div>
           </div>`],
-        ["reflection", `<p><b>${ELU_REFLECT[0][0]}</b></p><p>${ELU_REFLECT[0][1]}</p>`, false,
-          `<div class="elu-reflect">${ELU_REFLECT.slice(1).map(([t, b], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${b}</p></div>`).join('')}</div>`]
+        ["reflection", '', false,
+          `<div class="elu-reflect">${ELU_REFLECT.map(([t, b], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${b}</p></div>`).join('')}</div>`]
       ]
     },
     roomtobegin: {
