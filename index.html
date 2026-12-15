@@ -1450,6 +1450,13 @@
     #case-viewer[data-case="elucia"] .elu-v1{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s2) 0.6rem; }
     #case-viewer[data-case="elucia"] .elu-v1 figcaption{ font-size:0.72rem; }
   }
+  /* research artifacts */
+  .elu-artifacts{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.4rem; margin-top:var(--s3); align-items:start; }
+  .elu-artifact-wide{ grid-column:1 / -1; margin-top:var(--s3); }
+  .elu-artifacts .cv-fig, .elu-artifact-wide .cv-fig{ grid-column:auto; margin:0; }
+  #case-viewer[data-case="elucia"] .elu-artifacts .cv-fig img, #case-viewer[data-case="elucia"] .elu-artifact-wide .cv-fig img{ width:100%; height:auto; max-height:none; object-fit:contain; border:1px solid var(--line); border-radius:10px; background:#f4f4f2; }
+  #case-viewer[data-case="elucia"] .elu-artifacts .cv-fig img{ aspect-ratio:3 / 2; object-fit:cover; object-position:top; }
+  @media (max-width:760px){ .elu-artifacts{ grid-template-columns:minmax(0,1fr); } #case-viewer[data-case="elucia"] .elu-artifacts .cv-fig img{ aspect-ratio:auto; object-fit:contain; } }
 </style>
 </head>
 <body>
@@ -2225,6 +2232,10 @@
             ${ELU_STATS.map(([n, l]) => `<div class="cv-stat"><span class="cv-stat-n no-lc">${n}</span><span class="cv-stat-l">${l}</span></div>`).join('')}
           </div>
           <p class="elu-note">exploratory survey, n = 21. the sample was small and predominantly aged 18 to 24.</p>
+          <div class="elu-artifacts">
+            ${figCap('assets/elucia/research/discovery-board.jpg', 'elucia discovery board with assumptions, competitor research and interview questions', '<b>discovery board.</b> user, behavior and product assumptions, competitor research across three categories, and the interview questions.')}
+            ${figCap('assets/elucia/research/survey.jpg', 'survey response charts about curiosity and learning habits', '<b>survey responses.</b> why people learn voluntarily, what makes learning feel like homework, and what they do when something sparks their curiosity.')}
+          </div>
           <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>
           <div class="elu-interviews">
             <div class="elu-interviews-text">
@@ -2239,6 +2250,9 @@
               <div class="elu-photos-phone">${fig('assets/elucia/interview-facetime-phone.jpg', 'a user interview over facetime on a phone')}</div>
             </div>
             <p class="elu-photos-cap">conversations exploring everyday curiosity, learning habits, and the gap between consuming information and understanding it.</p>
+          </div>
+          <div class="elu-artifact-wide">
+            ${figCap('assets/elucia/research/synthesis.jpg', 'research synthesis board with seven patterns, four core insights and user needs', '<b>synthesis.</b> seven patterns from the research, the four core insights they led to, and the user needs behind them.')}
           </div>`],
         ["user stories", paras(
           `<b>translating research into user needs</b>`,
@@ -2259,6 +2273,9 @@
           `<div class="elu-block">
             <p class="elu-h"><b>key design decisions</b></p>
             <div class="elu-keydec">${ELU_KEYDEC.map(([t, d], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+          </div>
+          <div class="elu-block elu-artifact-wide">
+            ${figCap('assets/elucia/research/journey.jpg', 'maya whitfield user journey map across stages from discovery to ai coaching', '<b>maya whitfield’s user journey.</b> her actions, thoughts, feelings, touchpoints, pain points and opportunities at each stage, from discovery to <span class="no-lc">AI</span> coaching.')}
           </div>
           <div class="elu-block">
             <p class="elu-h"><b>establishing the experience</b></p>
