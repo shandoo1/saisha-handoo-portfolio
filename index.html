@@ -1355,6 +1355,12 @@
     .elu-wires, .elu-v1, .elu-finals{ grid-template-columns:repeat(2, minmax(0,1fr)); }
     .elu-findings{ grid-template-columns:minmax(0,1fr); }
   }
+  .elu-walk{ text-align:center; }
+  .elu-walk .elu-h{ text-align:left; }
+  .elu-walk-video{ margin:1.2rem auto 0; }
+  .elu-walk-video video{ width:100%; max-width:320px; height:auto; max-height:none; margin:0 auto; display:block; object-fit:contain; background:none; border-radius:9% / 4.2%; box-shadow:0 18px 40px rgba(9,21,11,0.18); }
+  .elu-walk-cap{ color:var(--muted); font-size:0.78rem; margin-top:0.9rem; }
+  @media (max-width:600px){ .elu-walk-video video{ max-width:250px; } }
   .elu-note{ grid-column:1 / -1; color:var(--muted); font-size:0.78rem; margin-top:0.7rem; }
   .elu-decisions{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem; }
   .elu-dec{ border-top:1px solid var(--ink); padding-top:0.9rem; }
@@ -2251,6 +2257,11 @@
             <p class="elu-h"><b>the refined experience</b></p>
             <p class="elu-lede">these screens are research-informed iterations from the second prototype. they haven't been through another round of testing yet.</p>
             <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
+          </div>
+          <div class="elu-block elu-walk">
+            <p class="elu-h"><b>prototype walkthrough</b></p>
+            ${rtbLoop('assets/elucia/prototype/elucia-prototype.mp4', 'elucia prototype walkthrough, looping', 'elu-walk-video')}
+            <p class="elu-walk-cap">a walkthrough of the refined elucia prototype.</p>
           </div>`],
         ["reflection", ELU_REFLECT.map(([t, b]) => `<p class="elu-rh"><b>${t}</b></p><p>${b}</p>`).join(''), false,
           `<div class="elu-block elu-next">
