@@ -30,6 +30,8 @@
     overflow-x:hidden;
   }
   pre, code, .no-lc{ text-transform:none; }
+  /* long-form writing (case studies, about-me letter) is written in sentence case in the source */
+  #case-viewer, #letter{ text-transform:none; }
   @media (hover:hover) and (pointer:fine){
     body, a, button, [role="button"]{ cursor:none; }
   }
@@ -351,6 +353,8 @@
   .cv-back{ display:inline-block; margin-bottom:2rem; cursor:pointer; }
   .cv-title{ font-family:inherit; font-weight:400; letter-spacing:0; font-size:clamp(1.7rem,3.6vw,2.6rem); margin-bottom:3rem; border-bottom:1px solid var(--line); padding-bottom:1.6rem; }
   .cv-title small{ display:block; font-size:0.55em; color:var(--muted); }
+  .cv-title:has(.cv-date){ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.4rem 2rem; }
+  .cv-date{ font-size:0.85rem; color:var(--muted); white-space:nowrap; text-transform:lowercase; }
   .cv-step{
     display:grid; grid-template-columns:minmax(0,1fr);
     column-gap:4vw; align-items:start;
@@ -1544,6 +1548,16 @@
           <span class="tagline">reimagining the gym experience to help beginners feel they belong before they feel confident.</span>
         </div>
       </article>
+      <article class="case-card has-thumb" data-case="fieldnotes" data-cursor="case" tabindex="0" role="button">
+        <div class="case-media">
+          <img src="assets/fieldnotes/thumb.jpg" alt="design? systems! and. then. what? a colourful collage of connected shapes, with the line: eventually, everything connects.">
+        </div>
+        <div class="case-copy">
+          <span class="tag">design explorations</span>
+          <span class="name no-lc">Design Systems Field Notes</span>
+          <span class="tagline">exploring the relationships between design, human behavior, and unintended consequences.</span>
+        </div>
+      </article>
       <article class="case-card has-thumb" data-case="sweetvida" data-cursor="case" tabindex="0" role="button">
         <div class="case-media">
           <img src="assets/sweetvida.jpg" alt="layered strawberry desserts for the SweetVida project">
@@ -1562,16 +1576,6 @@
           <span class="tag"><span class="no-lc">UX</span> research &amp; design</span>
           <span class="name no-lc">Tech Turn Up</span>
           <span class="tagline">a <span class="no-lc">UI/UX</span> makeathon where we designed a safe, engaging online ecosystem extension for <span class="no-lc">Tech Turn Up</span> students.</span>
-        </div>
-      </article>
-      <article class="case-card has-thumb" data-case="fieldnotes" data-cursor="case" tabindex="0" role="button">
-        <div class="case-media">
-          <img src="assets/fieldnotes/thumb.jpg" alt="design? systems! and. then. what? a colourful collage of connected shapes, with the line: eventually, everything connects.">
-        </div>
-        <div class="case-copy">
-          <span class="tag">design explorations</span>
-          <span class="name no-lc">Design Systems Field Notes</span>
-          <span class="tagline">exploring the relationships between design, human behavior, and unintended consequences.</span>
         </div>
       </article>
     </div>
@@ -1711,74 +1715,74 @@
 
 <div id="letter" class="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
   <article class="overlay-panel letter-sheet">
-    <div class="section-head"><h2 id="letterTitle">hi, i am saisha. <span class="serif-note" aria-hidden="true">✦</span></h2><button type="button" class="back-link" id="letterClose" data-cursor="link">fold it back up ✕</button></div>
+    <div class="section-head"><h2 id="letterTitle">Hi, I am Saisha. <span class="serif-note" aria-hidden="true">✦</span></h2><button type="button" class="back-link" id="letterClose" data-cursor="link">fold it back up ✕</button></div>
 
-    <p>i have lived in five countries so far, and every move changed how i see things a little.</p>
-    <p class="letter-route">india <span>→</span> china <span>→</span> indonesia <span>→</span> thailand <span>→</span> the united states</p>
-    <p>moving between them made me curious about how differently people see, use, and experience the same things. the same crosswalk, the same app, the same breakfast, understood in completely different ways. that curiosity is a big part of why i ended up in product design.</p>
-    <p>i like noticing the little things that do not work, asking why they work that way, and thinking about how they could feel different.</p>
-    <p>right now i am doing my master's in product management and design at northeastern university. mostly, though, i am a lifelong learner. i genuinely like following a question wherever it leads me.</p>
+    <p>I have lived in five countries so far, and every move changed how I see things a little.</p>
+    <p class="letter-route">India <span>→</span> China <span>→</span> Indonesia <span>→</span> Thailand <span>→</span> the United States</p>
+    <p>Moving between them made me curious about how differently people see, use, and experience the same things. The same crosswalk, the same app, the same breakfast, understood in completely different ways. That curiosity is a big part of why I ended up in product design.</p>
+    <p>I like noticing the little things that do not work, asking why they work that way, and thinking about how they could feel different.</p>
+    <p>Right now I am doing my master's in product management and design at Northeastern University. Mostly, though, I am a lifelong learner. I genuinely like following a question wherever it leads me.</p>
 
     <p class="serif-note">a few little things about me <span aria-hidden="true">↓</span></p>
 
     <section class="letter-moment">
       <div class="letter-copy">
-        <h3 class="item-head"><span class="num" aria-hidden="true">✿</span>photography</h3>
-        <p>i love photography, especially of places that make me stop for a second. this is one of them.</p>
+        <h3 class="item-head"><span class="num" aria-hidden="true">✿</span>Photography</h3>
+        <p>I love photography, especially of places that make me stop for a second. This is one of them.</p>
       </div>
       <figure class="snap landscape right taped" style="--r:2deg">
         <img src="assets/letter/dal-lake.jpg" alt="a shikara boat gliding across a misty dal lake" width="1024" height="768" loading="lazy">
-        <figcaption>one of my favorites — dal lake, kashmir</figcaption>
+        <figcaption>One of my favorites — Dal Lake, Kashmir</figcaption>
       </figure>
     </section>
 
     <section class="letter-moment">
       <div class="letter-copy">
-        <h3 class="item-head"><span class="num" aria-hidden="true">♡</span>baking</h3>
-        <p>i love baking, especially when i can make something from scratch and then immediately eat it. waiting for things to cool down is not really my strength.</p>
+        <h3 class="item-head"><span class="num" aria-hidden="true">♡</span>Baking</h3>
+        <p>I love baking, especially when I can make something from scratch and then immediately eat it. Waiting for things to cool down is not really my strength.</p>
       </div>
       <figure class="snap portrait left pinned" style="--r:-3deg">
         <img src="assets/letter/banana-bread.jpg" alt="two loaves of chocolate chip banana bread on a wooden board" width="576" height="1024" loading="lazy">
-        <figcaption>current favorite: banana bread</figcaption>
+        <figcaption>Current favorite: banana bread</figcaption>
       </figure>
     </section>
 
     <section class="letter-moment">
       <div class="letter-copy">
-        <h3 class="item-head"><span class="num" aria-hidden="true">→</span>the gym</h3>
-        <p>i have become really consistent with going to the gym, and i genuinely enjoy it now. i am still a little surprised about that.</p>
+        <h3 class="item-head"><span class="num" aria-hidden="true">→</span>The gym</h3>
+        <p>I have become really consistent with going to the gym, and I genuinely enjoy it now. I am still a little surprised about that.</p>
       </div>
       <figure class="snap portrait right taped" style="--r:3deg; --focus:30% 42%">
         <img src="assets/letter/gym.jpg" alt="saisha and a friend taking a mirror selfie at the gym" width="576" height="1024" loading="lazy">
-        <figcaption>somehow, this became one of my favorite routines</figcaption>
+        <figcaption>Somehow, this became one of my favorite routines</figcaption>
       </figure>
     </section>
 
     <section class="letter-moment">
       <div class="letter-copy">
-        <h3 class="item-head"><span class="num" aria-hidden="true">✿</span>hiking</h3>
-        <p>i love hiking and being outside, ideally somewhere with a view that makes the climb worth it.</p>
+        <h3 class="item-head"><span class="num" aria-hidden="true">✿</span>Hiking</h3>
+        <p>I love hiking and being outside, ideally somewhere with a view that makes the climb worth it.</p>
       </div>
       <figure class="snap landscape left pinned" style="--r:-1.5deg">
         <img src="assets/letter/hiking.jpg" alt="saisha walking up a hillside trail on a sunny day" width="1024" height="768" loading="lazy">
-        <figcaption>somewhere on the way up</figcaption>
+        <figcaption>Somewhere on the way up</figcaption>
       </figure>
     </section>
 
     <p class="letter-divider" aria-hidden="true">⋆ &nbsp; ✦ &nbsp; ⋆</p>
 
     <section class="letter-moment sunsets">
-      <h3 class="item-head"><span class="num" aria-hidden="true">✦</span>sunsets</h3>
-      <p>and i love chasing sunsets. if you are ever walking with me around golden hour, we are probably stopping.</p>
+      <h3 class="item-head"><span class="num" aria-hidden="true">✦</span>Sunsets</h3>
+      <p>And I love chasing sunsets. If you are ever walking with me around golden hour, we are probably stopping.</p>
       <figure class="snap big taped" style="--r:-1deg">
         <img src="assets/letter/sunset.jpg" alt="the sun setting over the ocean from a sandy beach" width="768" height="1024" loading="lazy">
-        <figcaption>always stopping for the sunset <span aria-hidden="true">♡</span></figcaption>
+        <figcaption>Always stopping for the sunset <span aria-hidden="true">♡</span></figcaption>
       </figure>
     </section>
 
     <div class="letter-end">
-      <p>anyway, that is a little bit about me.<br>thanks for opening this.</p>
-      <p class="letter-sign">— saisha</p>
+      <p>Anyway, that is a little bit about me.<br>Thanks for opening this.</p>
+      <p class="letter-sign">— Saisha</p>
     </div>
   </article>
 </div>
@@ -1932,23 +1936,23 @@
   };
   const rtbLoop = (src, label, cls) => `<figure class="cv-fig cv-video ${cls}"><video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="${src.replace('.mp4', '-poster.jpg')}" src="${src}" aria-label="${label}"></video></figure>`;
   const RTB_DECISIONS = [
-    ['a landing page before onboarding', 'beginners were unsure what to expect.', 'explain the service, gym buddies and meet-ups before anyone signs up.', 'a low-pressure, informed choice to join. a design hypothesis, not a measured result.'],
-    ['support before goals', 'some beginners wanted company, others privacy or guidance.', 'ask “how would you like to be supported?” before “what are your goals?”', 'comfort and ambition are different questions. i also replaced a redundant “go with someone” option with more specific support.'],
-    ['“where i began” stories', 'experienced gym-goers could feel intimidating.', 'buddies share what their first visit felt like.', 'students can judge who feels approachable and relatable.'],
-    ['mutual confirmation', 'new plans come with uncertainty.', 'show matching times, review the details, confirm only when the buddy accepts.', 'a clear next step, and nobody is booked without saying yes.'],
-    ['notes to self', 'progress is not only physical.', 'an optional note to your future self during onboarding.', 'room for emotional progress without another performance metric. a “little wins” reflection is a future concept.']
+    ['A landing page before onboarding', 'Beginners were unsure what to expect.', 'Explain the service, gym buddies and meet-ups before anyone signs up.', 'A low-pressure, informed choice to join. A design hypothesis, not a measured result.'],
+    ['Support before goals', 'Some beginners wanted company, others privacy or guidance.', 'Ask “How would you like to be supported?” before “What are your goals?”', 'Comfort and ambition are different questions. I also replaced a redundant “Go with someone” option with more specific support.'],
+    ['“Where I began” stories', 'Experienced gym-goers could feel intimidating.', 'Buddies share what their first visit felt like.', 'Students can judge who feels approachable and relatable.'],
+    ['Mutual confirmation', 'New plans come with uncertainty.', 'Show matching times, review the details, confirm only when the buddy accepts.', 'A clear next step, and nobody is booked without saying yes.'],
+    ['Notes to self', 'Progress is not only physical.', 'An optional note to your future self during onboarding.', 'Room for emotional progress without another performance metric. A “Little wins” reflection is a future concept.']
   ];
   const RTB_SWATCHES = [['periwinkle','#7D86D9','#fff'],['lime','#E9F58C','#1E2D4B'],['navy','#1E2D4B','#FAF9F5'],['cream','#FAF9F5','#1E2D4B'],['lavender','#F1EEFC','#1E2D4B'],['sage','#F0F4E4','#1E2D4B']];
   const ELU_PILLARS = [
-    ['01', 'discover', 'plant a seed of curiosity.', 'personalized daily discoveries introduce users to ideas they might never have thought to explore.'],
-    ['02', 'explain', 'give understanding roots.', 'users explain ideas in their own words while an <span class="no-lc">AI</span> coach helps them question, clarify, and deepen their thinking.'],
-    ['03', 'connect', 'let ideas branch beyond their boundaries.', 'meaningful relationships help users connect new discoveries to existing knowledge, even across different disciplines.'],
-    ['04', 'my brain', 'see what your curiosity has become.', 'a living conceptual map visualizes explored ideas, personal reflections, and the relationships between them.']
+    ['01', 'Discover', 'Plant a seed of curiosity.', 'Personalized daily discoveries introduce users to ideas they might never have thought to explore.'],
+    ['02', 'Explain', 'Give understanding roots.', 'Users explain ideas in their own words while an <span class="no-lc">AI</span> coach helps them question, clarify, and deepen their thinking.'],
+    ['03', 'Connect', 'Let ideas branch beyond their boundaries.', 'Meaningful relationships help users connect new discoveries to existing knowledge, even across different disciplines.'],
+    ['04', 'My Brain', 'See what your curiosity has become.', 'A living conceptual map visualizes explored ideas, personal reflections, and the relationships between them.']
   ];
   const ELU_STORIES = [
-    ['01', 'the curious learner', 'branches', 'as a curious learner, i want to discover connections between ideas i encounter so i can build a broader understanding of the world.', 'make relationships between concepts visible through a growing personal conceptual map.'],
-    ['02', 'the interdisciplinary explorer', 'seed', 'as a chemistry student, i want to explore ideas outside my field so i can broaden my knowledge and discover unexpected connections back to chemistry.', 'introduce guided serendipity through personalized discoveries, daredevil topics, and cross-disciplinary connections.'],
-    ['03', 'the thoughtful communicator', 'roots', 'as a working professional, i want to practice articulating my ideas so i can communicate complex thoughts clearly and ensure i am understood.', 'create a voice-first articulation experience supported by thoughtful, nonjudgmental <span class="no-lc">AI</span> coaching.']
+    ['01', 'The curious learner', 'branches', 'As a curious learner, I want to discover connections between ideas I encounter so I can build a broader understanding of the world.', 'Make relationships between concepts visible through a growing personal conceptual map.'],
+    ['02', 'The interdisciplinary explorer', 'seed', 'As a chemistry student, I want to explore ideas outside my field so I can broaden my knowledge and discover unexpected connections back to chemistry.', 'Introduce guided serendipity through personalized discoveries, daredevil topics, and cross-disciplinary connections.'],
+    ['03', 'The thoughtful communicator', 'roots', 'As a working professional, I want to practice articulating my ideas so I can communicate complex thoughts clearly and ensure I am understood.', 'Create a voice-first articulation experience supported by thoughtful, nonjudgmental <span class="no-lc">AI</span> coaching.']
   ];
   /* minimal line icons in elucia's seed / roots / branches language */
   const ELU_ICONS = {
@@ -1964,118 +1968,119 @@
     ['57.1%', 'identify distraction as a barrier to exploring their curiosity.']
   ];
   const ELU_KEYDEC = [
-    ['guided serendipity instead of another search engine', 'i considered allowing users to search for anything they wanted to learn. however, existing platforms already make finding information incredibly easy. i wanted elucia to introduce users to ideas they might never have thought to search for themselves. this led to personalized daily discoveries and daredevil topics that encourage exploration beyond familiar interests.'],
-    ['articulation instead of passive consumption', 'reading something interesting does not necessarily mean we understand it. i wanted users to actively engage with ideas by explaining them in their own words, rather than simply moving on to the next piece of content.'],
-    ['<span class="no-lc">AI</span> as a thinking partner', 'instead of designing an <span class="no-lc">AI</span> that immediately provides answers or evaluates users, i wanted elucia to listen, ask thoughtful follow-up questions, and encourage users to explore gaps in their understanding without making them feel judged.'],
-    ['knowledge as a network of ideas', 'i wanted learning to feel cumulative rather than isolated. this inspired my brain, a personal conceptual map that allows users to visualize relationships between ideas they have explored across different disciplines.']
+    ['Guided serendipity instead of another search engine', 'I considered allowing users to search for anything they wanted to learn. However, existing platforms already make finding information incredibly easy. I wanted Elucia to introduce users to ideas they might never have thought to search for themselves. This led to personalized daily discoveries and daredevil topics that encourage exploration beyond familiar interests.'],
+    ['Articulation instead of passive consumption', 'Reading something interesting does not necessarily mean we understand it. I wanted users to actively engage with ideas by explaining them in their own words, rather than simply moving on to the next piece of content.'],
+    ['<span class="no-lc">AI</span> as a thinking partner', 'Instead of designing an <span class="no-lc">AI</span> that immediately provides answers or evaluates users, I wanted Elucia to listen, ask thoughtful follow-up questions, and encourage users to explore gaps in their understanding without making them feel judged.'],
+    ['Knowledge as a network of ideas', 'I wanted learning to feel cumulative rather than isolated. This inspired My Brain, a personal conceptual map that allows users to visualize relationships between ideas they have explored across different disciplines.']
   ];
   const ELU_LOOP = [
-    ['discover', 'plant a seed of curiosity.', 'seed'],
-    ['explain', 'give understanding roots.', 'roots'],
-    ['connect', 'let ideas branch beyond their boundaries.', 'branches'],
-    ['my brain', 'see how your curiosity has grown.', 'brain']
+    ['Discover', 'Plant a seed of curiosity.', 'seed'],
+    ['Explain', 'Give understanding roots.', 'roots'],
+    ['Connect', 'Let ideas branch beyond their boundaries.', 'branches'],
+    ['My Brain', 'See how your curiosity has grown.', 'brain']
   ];
   const ELU_WIRES = [
-    ['wire-home', 'wireframe of the first home screen', 'home and navigation: today’s topic, a daredevil card and a streak, with home, discover, explain and my brain in the tab bar.'],
-    ['wire-discover', 'wireframe of a daily topic', 'the daily discovery: a topic with an “imagine this” prompt and a choice of “what changes first?”'],
-    ['wire-explain', 'wireframe of the explain screen with a microphone', 'explain: one large microphone and an “explain without looking” toggle.'],
-    ['wire-heard', 'wireframe of the transcript screen', '“here’s what i heard”: the transcript, editable, with record again or keep going.'],
-    ['wire-tension', 'wireframe of the coaching screen', 'early coaching: “one thing to consider”, with “i’m not sure yet” already offered as an answer.'],
-    ['wire-mybrain', 'wireframe of my brain', 'my brain: a field of idea nodes around the mascot, with map and trails views.']
+    ['wire-home', 'wireframe of the first home screen', 'Home and navigation: today’s topic, a daredevil card and a streak, with Home, Discover, Explain and My Brain in the tab bar.'],
+    ['wire-discover', 'wireframe of a daily topic', 'The daily discovery: a topic with an “Imagine this” prompt and a choice of “What changes first?”'],
+    ['wire-explain', 'wireframe of the explain screen with a microphone', 'Explain: one large microphone and an “Explain without looking” toggle.'],
+    ['wire-heard', 'wireframe of the transcript screen', '“Here’s what I heard”: the transcript, editable, with record again or keep going.'],
+    ['wire-tension', 'wireframe of the coaching screen', 'Early coaching: “One thing to consider”, with “I’m not sure yet” already offered as an answer.'],
+    ['wire-mybrain', 'wireframe of my brain', 'My Brain: a field of idea nodes around the mascot, with map and trails views.']
   ];
   const ELU_V1 = [
-    ['v1-onboarding', 'first prototype onboarding: here’s how curiosity grows', 'onboarding introduced discover, explain and connect.'],
-    ['v1-discover', 'first prototype topic page for cognitive dissonance', 'each topic opened with a scenario and a choice.'],
-    ['v1-tension', 'first prototype coaching screen with a written prompt', 'coaching asked for written answers as well as spoken ones.']
+    ['v1-onboarding', 'first prototype onboarding: here’s how curiosity grows', 'Onboarding introduced Discover, Explain and Connect.'],
+    ['v1-discover', 'first prototype topic page for cognitive dissonance', 'Each topic opened with a scenario and a choice.'],
+    ['v1-tension', 'first prototype coaching screen with a written prompt', 'Coaching asked for written answers as well as spoken ones.']
   ];
   const ELU_FINDINGS = [
-    ['the homepage felt too abrupt', 'users felt they were immediately brought into the daily topic without first understanding the product or feeling welcomed into a personal space.', 'rethink home as a personal space centered around my brain and move the daily learning content into discover.'],
-    ['the transcription interaction was unclear', 'users interpreted the transcription area as a text input field and could not clearly tell whether their speech was being transcribed.', 'introduce a clearly labeled “your words” section, visible live transcription status, recording feedback, and a distinction between recording and editing.'],
-    ['the experience required too much effort', 'users felt there were too many steps and writing activities.', 'simplify the learning journey, prioritize voice articulation, reduce unnecessary interactions, and make reflection optional.'],
-    ['the central concept was not evident enough', 'users wanted the seed, roots, and growing brain metaphor to be more consistently expressed throughout the application.', 'reinforce the metaphor across onboarding, discover, explain, connect, and my brain.'],
-    ['users needed clearer orientation', 'users wanted to understand the steps they would go through before beginning the experience.', 'introduce a clear journey indicator and onboarding that communicates elucia’s purpose and personalizes the experience.'],
-    ['visual inconsistencies affected usability', 'feedback highlighted icon alignment, unclear section separation, and areas of the interface that needed greater visual refinement.', 'standardize icon placement, improve spacing and hierarchy, introduce subtle section dividers, and refine component consistency.']
+    ['The homepage felt too abrupt', 'Users felt they were immediately brought into the daily topic without first understanding the product or feeling welcomed into a personal space.', 'Rethink Home as a personal space centered around My Brain and move the daily learning content into Discover.'],
+    ['The transcription interaction was unclear', 'Users interpreted the transcription area as a text input field and could not clearly tell whether their speech was being transcribed.', 'Introduce a clearly labeled “Your words” section, visible live transcription status, recording feedback, and a distinction between recording and editing.'],
+    ['The experience required too much effort', 'Users felt there were too many steps and writing activities.', 'Simplify the learning journey, prioritize voice articulation, reduce unnecessary interactions, and make reflection optional.'],
+    ['The central concept was not evident enough', 'Users wanted the seed, roots, and growing brain metaphor to be more consistently expressed throughout the application.', 'Reinforce the metaphor across onboarding, Discover, Explain, Connect, and My Brain.'],
+    ['Users needed clearer orientation', 'Users wanted to understand the steps they would go through before beginning the experience.', 'Introduce a clear journey indicator and onboarding that communicates Elucia’s purpose and personalizes the experience.'],
+    ['Visual inconsistencies affected usability', 'Feedback highlighted icon alignment, unclear section separation, and areas of the interface that needed greater visual refinement.', 'Standardize icon placement, improve spacing and hierarchy, introduce subtle section dividers, and refine component consistency.']
   ];
   const ELU_COMPARE = [
-    ['01', 'from a daily topic to a personal space', 'v1-home', 'home opened straight onto today’s topic and a begin session button.', 'final-home', 'home opens on my brain and what has grown, with today’s idea waiting below.', 'users felt dropped into a lesson before they understood the product. home now starts from their own growing map so it can feel like a personal space, and the daily topic moves to discover.'],
-    ['02', 'making transcription visible', 'v1-heard', 'the transcript appeared in a large box that read like a text field.', 'final-listening', 'a recording timer and waveform, a “transcribing live” status beside “your words”, and a note that words can be edited once finished.', 'users couldn’t tell whether they were being heard or expected to type. separating recording from editing is meant to make it clear, while they speak, that elucia is listening.'],
-    ['05', 'knowing where you are', 'v1-explain', 'explain stood on its own, and my brain sat in the tab bar.', 'final-explain', 'a discover → explain → connect indicator sits at the top, and connect takes my brain’s place in the tab bar.', 'users wanted to see the steps ahead. the indicator shows the journey at a glance, and my brain now lives on home.'],
-    ['04', 'letting the metaphor do the work', 'v1-mybrain', 'my brain was a scattered field of idea nodes around the mascot.', 'final-mybrain', 'ideas branch out from the mascot like a growing plant, each marked explored, explained or reflected.', 'users wanted the seed and roots idea to show up in the product. the map now grows the way the metaphor describes.']
+    ['01', 'From a daily topic to a personal space', 'v1-home', 'Home opened straight onto today’s topic and a begin session button.', 'final-home', 'Home opens on My Brain and what has grown, with today’s idea waiting below.', 'Users felt dropped into a lesson before they understood the product. Home now starts from their own growing map so it can feel like a personal space, and the daily topic moves to Discover.'],
+    ['02', 'Making transcription visible', 'v1-heard', 'The transcript appeared in a large box that read like a text field.', 'final-listening', 'A recording timer and waveform, a “Transcribing live” status beside “Your words”, and a note that words can be edited once finished.', 'Users couldn’t tell whether they were being heard or expected to type. Separating recording from editing is meant to make it clear, while they speak, that Elucia is listening.'],
+    ['05', 'Knowing where you are', 'v1-explain', 'Explain stood on its own, and My Brain sat in the tab bar.', 'final-explain', 'A Discover → Explain → Connect indicator sits at the top, and Connect takes My Brain’s place in the tab bar.', 'Users wanted to see the steps ahead. The indicator shows the journey at a glance, and My Brain now lives on Home.'],
+    ['04', 'Letting the metaphor do the work', 'v1-mybrain', 'My Brain was a scattered field of idea nodes around the mascot.', 'final-mybrain', 'Ideas branch out from the mascot like a growing plant, each marked explored, explained or reflected.', 'Users wanted the seed and roots idea to show up in the product. The map now grows the way the metaphor describes.']
   ];
   const ELU_FINALS = [
-    ['final-interests', 'onboarding: what draws you in?', 'onboarding.', ' choosing what you’d love to understand personalizes discoveries from day one.'],
-    ['final-journey', 'onboarding: here’s how curiosity grows', 'the journey up front.', ' discover, explain, connect and my brain are laid out before anything begins.'],
-    ['final-discover', 'discover: something worth wondering about', 'discover.', ' a daily idea and a daredevil topic, picked for you instead of searched for.'],
-    ['final-coach', 'ai coaching: a thought worth noticing', '<span class="no-lc">AI</span> coaching.', ' one observation and one question. “i’m not sure yet” is always a valid answer.'],
-    ['final-uncovered', 'you uncovered something', 'what took root.', ' a recap of what you explained and noticed. reflecting is optional.'],
-    ['final-connect', 'connect: ideas rarely grow alone', 'connect.', ' suggested and unexpected connections, plus the option to make your own.']
+    ['final-interests', 'onboarding: what draws you in?', 'Onboarding.', ' Choosing what you’d love to understand personalizes discoveries from day one.'],
+    ['final-journey', 'onboarding: here’s how curiosity grows', 'The journey up front.', ' Discover, Explain, Connect and My Brain are laid out before anything begins.'],
+    ['final-discover', 'discover: something worth wondering about', 'Discover.', ' A daily idea and a daredevil topic, picked for you instead of searched for.'],
+    ['final-coach', 'ai coaching: a thought worth noticing', '<span class="no-lc">AI</span> coaching.', ' One observation and one question. “I’m not sure yet” is always a valid answer.'],
+    ['final-uncovered', 'you uncovered something', 'What took root.', ' A recap of what you explained and noticed. Reflecting is optional.'],
+    ['final-connect', 'connect: ideas rarely grow alone', 'Connect.', ' Suggested and unexpected connections, plus the option to make your own.']
   ];
   const ELU_SWATCHES = [['deep green','#38694C'],['mascot green','#5E8A5F'],['soft green','#E2F6D3'],['warm yellow','#FFEDBD'],['ink','#09150B']];
   const ELU_REFLECT = [
-    ['a metaphor should do more than decorate an interface.', 'what began as elucia’s visual identity became a way to communicate the experience itself. a strong metaphor can shape information architecture and interaction design, not just aesthetics.'],
-    ['designing with <span class="no-lc">AI</span> also means designing its behavior.', 'designing for <span class="no-lc">AI</span> meant considering when to respond, when to question, and when to stay silent. the goal was to support independent thinking, not replace it.'],
-    ['my mental model is not necessarily the user’s mental model.', 'what felt intuitive to me was not always intuitive to users. usability testing reminded me to design for someone encountering elucia for the first time, not someone who already understands it.'],
-    ['more features do not always create more value.', 'meaningful learning does not have to be demanding. removing unnecessary steps and making interactions optional became just as valuable as introducing new features.']
+    ['A metaphor should do more than decorate an interface.', 'What began as Elucia’s visual identity became a way to communicate the experience itself. A strong metaphor can shape information architecture and interaction design, not just aesthetics.'],
+    ['Designing with <span class="no-lc">AI</span> also means designing its behavior.', 'Designing for <span class="no-lc">AI</span> meant considering when to respond, when to question, and when to stay silent. The goal was to support independent thinking, not replace it.'],
+    ['My mental model is not necessarily the user’s mental model.', 'What felt intuitive to me was not always intuitive to users. Usability testing reminded me to design for someone encountering Elucia for the first time, not someone who already understands it.'],
+    ['More features do not always create more value.', 'Meaningful learning does not have to be demanding. Removing unnecessary steps and making interactions optional became just as valuable as introducing new features.']
   ];
   const mediaFit = (...items) => `<div class="cv-media cv-fill">${items.join('')}</div>`;
   const cases = {
     sweetvida: {
       title: `<span class="no-lc">SweetVida</span>`,
-      built: "figma · canva · sublime · html · notion",
+      date: "may 2026",
+      built: "Figma · Canva · Sublime · HTML · Notion",
       links: [
         ["click to read the full report", "https://drive.google.com/file/d/1xq9fkOHKSv3RrCEdcT_VUD3-uahQV_Pc/view"],
         ["click to view the user manual", "https://drive.google.com/file/d/1HWDDPaqATqVB_GTjxMACnJiarf4ngdIq/view"]
       ],
       steps: [
-        ["overview", paras(
-          `our friend evan has a bakery, sweetvida! sweetvida was mostly running through instagram. orders came through dms and stories, payments were scattered across venmo, cash app, and zelle, and there was no centralized place to keep track of everything. as the bakery grew, it became harder to keep up with orders, ingredients, and how much could actually be produced.`
-        ) + `<p><a class="cv-inline-link" href="https://www.instagram.com/sweetvidaaa/?hl=en" target="_blank" rel="noopener" data-cursor="link">sweetvida on instagram ↗</a></p>`,
+        ["Overview", paras(
+          `Our friend Evan has a bakery, SweetVida! SweetVida was mostly running through Instagram. Orders came through DMs and stories, payments were scattered across Venmo, Cash App, and Zelle, and there was no centralized place to keep track of everything. As the bakery grew, it became harder to keep up with orders, ingredients, and how much could actually be produced.`
+        ) + `<p><a class="cv-inline-link" href="https://www.instagram.com/sweetvidaaa/?hl=en" target="_blank" rel="noopener" data-cursor="link">SweetVida on Instagram ↗</a></p>`,
           false,
           media(videoFig('assets/sweetvida/overview.mp4', 'SweetVida overview'))],
-        ["solution", paras(
-          `designed a full e-commerce and inventory management system for sweetvida!`,
-          `the idea was to really bring the pieces that were scattered across different platforms into one place to avoid confusion and delays. customers could browse the menu, place and track orders, and manage loyalty points, while sweetvida could manage orders, ingredients, employees, and business analytics from the other side.`
+        ["Solution", paras(
+          `Designed a full e-commerce and inventory management system for SweetVida!`,
+          `The idea was to really bring the pieces that were scattered across different platforms into one place to avoid confusion and delays. Customers could browse the menu, place and track orders, and manage loyalty points, while SweetVida could manage orders, ingredients, employees, and business analytics from the other side.`
         ), true,
           media(fig('assets/sweetvida/trending-products.jpg', 'SweetVida owner home page showing trending products'))],
-        ["discover", paras(
-          `we started by looking at how sweetvida actually operated day to day.`,
-          `the biggest issue was not that there was no way to order. it was that everything was happening in different places. instagram handled the conversation, payment apps handled the money, and inventory was something that had to be tracked separately.`,
-          `we also found that sweetvida could produce around 100 units per working night, which made capacity another important part of the system! taking too many orders was a problem, but so was turning customers away when there was still room to produce.`
+        ["Discover", paras(
+          `We started by looking at how SweetVida actually operated day to day.`,
+          `The biggest issue was not that there was no way to order. It was that everything was happening in different places. Instagram handled the conversation, payment apps handled the money, and inventory was something that had to be tracked separately.`,
+          `We also found that SweetVida could produce around 100 units per working night, which made capacity another important part of the system! Taking too many orders was a problem, but so was turning customers away when there was still room to produce.`
         ), false,
           media(
             fig('assets/sweetvida/discover-festival.jpg', 'SweetVida instagram post about the first festival with a customer asking how much per order'),
             fig('assets/sweetvida/discover-sweet-drop.jpg', 'SweetVida instagram sweet drop post explaining how to claim an order through dms')
           )],
-        ["empathize", paras(
-          `we focused on two sides of the experience: the customer and the people actually running sweetvida.`,
-          `for customers, ordering needed to feel simple and give them visibility into their order after they placed it.`,
-          `for employees, the system needed to make active orders and ingredient levels easy to understand without adding another complicated process to their day.`,
-          `for evan, the system needed to give her a clearer picture of what was happening across orders, inventory, and sales without having to piece everything together herself and wasting time doing that.`
+        ["Empathize", paras(
+          `We focused on two sides of the experience: the customer and the people actually running SweetVida.`,
+          `For customers, ordering needed to feel simple and give them visibility into their order after they placed it.`,
+          `For employees, the system needed to make active orders and ingredient levels easy to understand without adding another complicated process to their day.`,
+          `For Evan, the system needed to give her a clearer picture of what was happening across orders, inventory, and sales without having to piece everything together herself and wasting time doing that.`
         ), false,
           media(
             fig('assets/sweetvida/cart.png', 'SweetVida cart with order summary, reward points, and delivery details'),
             fig('assets/sweetvida/menu-1.png', 'SweetVida menu display'),
             fig('assets/sweetvida/menu-2.png', 'SweetVida menu display with edit controls and add new product')
           )],
-        ["ideate", paras(
-          `we started mapping out what a centralized sweetvida system could actually look like.`,
-          `this led us to three main parts: the customer experience, the employee side, and an owner dashboard.`,
-          `customers could browse the menu, order, pay, view order history, and earn or use loyalty points. employees could manage active orders and see ingredient availability. evan could manage the menu and inventory, keep track of employees, and see sales and inventory data in one place.`,
-          `one of the ideas i especially liked was automated ingredient depletion. when an order is completed, the system uses the recipe information to automatically subtract the ingredients used. instead of someone having to manually update inventory every time, the system does it for them.`
+        ["Ideate", paras(
+          `We started mapping out what a centralized SweetVida system could actually look like.`,
+          `This led us to three main parts: the customer experience, the employee side, and an owner dashboard.`,
+          `Customers could browse the menu, order, pay, view order history, and earn or use loyalty points. Employees could manage active orders and see ingredient availability. Evan could manage the menu and inventory, keep track of employees, and see sales and inventory data in one place.`,
+          `One of the ideas I especially liked was automated ingredient depletion. When an order is completed, the system uses the recipe information to automatically subtract the ingredients used. Instead of someone having to manually update inventory every time, the system does it for them.`
         ), false,
           media(
             fig('assets/sweetvida/ideate-erd.jpg', 'SweetVida entity relationship diagram connecting accounts, customers, employees, orders, payments, menu, recipes, and ingredients'),
             fig('assets/sweetvida/ideate-dfd-ingredients.jpg', 'SweetVida level 1 data flow diagram for employee authentication, order management, and automated ingredient depletion'),
             fig('assets/sweetvida/ideate-dfd-admin.jpg', 'SweetVida level 1 data flow diagram for owner authentication, menu and catalog management, and business analytics')
           )],
-        ["prototype", paras(
-          `we turned the system into a working e-commerce experience with customer, employee, and owner flows.`,
-          `the customer side included the menu, checkout, order history, order status, and loyalty points.`,
-          `behind that, we built out the operational side with an active order queue, ingredient tracking, low inventory alerts, menu management, and business analytics.`,
-          `the final system was built using html, php, bootstrap, and sql, with the goal of making the system actually functional rather than just designing what it could look like.`
+        ["Prototype", paras(
+          `We turned the system into a working e-commerce experience with customer, employee, and owner flows.`,
+          `The customer side included the menu, checkout, order history, order status, and loyalty points.`,
+          `Behind that, we built out the operational side with an active order queue, ingredient tracking, low inventory alerts, menu management, and business analytics.`,
+          `The final system was built using HTML, PHP, Bootstrap, and SQL, with the goal of making the system actually functional rather than just designing what it could look like.`
         ) + `<div class="cv-explore">
-            <div class="cv-explore-label">early visual explorations</div>
-            ${paras(`before settling on the final direction, we explored a few different visual directions in canva to figure out what kind of look and feel made sense for sweetvida.`)}
+            <div class="cv-explore-label">Early visual explorations</div>
+            ${paras(`Before settling on the final direction, we explored a few different visual directions in Canva to figure out what kind of look and feel made sense for SweetVida.`)}
           </div>`, false,
           `<div class="cv-media">
             ${fig('assets/sweetvida/prototype-my-orders.png', 'SweetVida my orders page with order status and delivery date')}
@@ -2092,86 +2097,87 @@
               </div>
             </div>
           </div>`],
-        ["reflection", paras(
-          `i really loved how this one came together because it started with a pretty simple problem: everything was scattered.`,
-          `if i were doing it again, i would want to talk to more people than just evan. especially her customers. i think we made a lot of decisions from the business side, but hearing how customers actually want to browse, order, track, and interact with sweetvida could have changed parts of the experience.`,
-          `i also think we could have tested the system earlier with real users instead of waiting until later in the process. it would have been interesting to see where people got confused or what they expected to happen without us explaining it.`,
-          `another thing i learned was how much of product design is really about understanding what should be connected. the problem was not just “sweetvida needs a website.” it was that orders, payments, inventory, capacity, and customer information were all disconnected. once we started thinking about how those pieces affected each other, the system started making a lot more sense.`,
-          `overall, i liked that the final product was not just a prettier way to take orders. it was designed around how the business actually worked!`
+        ["Reflection", paras(
+          `I really loved how this one came together because it started with a pretty simple problem: everything was scattered.`,
+          `If I were doing it again, I would want to talk to more people than just Evan. Especially her customers. I think we made a lot of decisions from the business side, but hearing how customers actually want to browse, order, track, and interact with SweetVida could have changed parts of the experience.`,
+          `I also think we could have tested the system earlier with real users instead of waiting until later in the process. It would have been interesting to see where people got confused or what they expected to happen without us explaining it.`,
+          `Another thing I learned was how much of product design is really about understanding what should be connected. The problem was not just “SweetVida needs a website.” It was that orders, payments, inventory, capacity, and customer information were all disconnected. Once we started thinking about how those pieces affected each other, the system started making a lot more sense.`,
+          `Overall, I liked that the final product was not just a prettier way to take orders. It was designed around how the business actually worked!`
         ), false,
           `<div class="cv-media cv-tall">${fig('assets/sweetvida/reflection-assembly.jpg', 'assembling rows of SweetVida strawberry dessert cups')}</div>`]
       ]
     },
     ttu: {
       title: `<span class="no-lc">Tech Turn Up</span>`,
-      built: "figma · claude code",
+      date: "mar 2026",
+      built: "Figma · Claude Code",
       steps: [
-        ["overview", paras(
-          `tech turn up is an after-school program for ages 8–16 exploring technology, robotics, ai, and entrepreneurship through hands-on learning. but when a session ends, the community and momentum can fade. during uxterps' 24-hour makeathon, team 16, madison and i explored how learning, belonging, and building together could extend beyond the room.`
+        ["Overview", paras(
+          `Tech Turn Up is an after-school program for ages 8–16 exploring technology, robotics, AI, and entrepreneurship through hands-on learning. But when a session ends, the community and momentum can fade. During UXTerps' 24-hour makeathon, Team 16, Madison and I explored how learning, belonging, and building together could extend beyond the room.`
         ) + `<p><a class="cv-inline-link" href="https://www.techturnup.com/company-overview" target="_blank" rel="noopener" data-cursor="link"><span class="no-lc">Tech Turn Up</span>'s website ↗</a></p>`,
           false,
           mediaFit(fig('assets/ttu-overview.jpg', 'Tech Turn Up classroom session with students gathered around a mentor'))],
-        ["solution", paras(
-          `madison and i designed both student and staff views for a safe, gamified online extension of tech turn up. the student experience was built around creative quests, small-group circles, lessons, and ways to stay connected beyond in-person sessions. the staff experience focused on centralized lesson sharing and moderation tools, with flagged activity, cooldowns, audit history, and quick intervention options.`,
-          `we prioritized a complete, connected experience over breadth: a session <span class="no-lc">PIN</span> login, clear learning steps, community features, and safety controls that were easy for staff to access. within the 24-hour makeathon, we translated real conversations into a high-fidelity prototype that reflected tech turn up's community-first culture. our team placed 3rd out of 25 teams at the uxterps makeathon.`
+        ["Solution", paras(
+          `Madison and I designed both student and staff views for a safe, gamified online extension of Tech Turn Up. The student experience was built around creative quests, small-group circles, lessons, and ways to stay connected beyond in-person sessions. The staff experience focused on centralized lesson sharing and moderation tools, with flagged activity, cooldowns, audit history, and quick intervention options.`,
+          `We prioritized a complete, connected experience over breadth: a session <span class="no-lc">PIN</span> login, clear learning steps, community features, and safety controls that were easy for staff to access. Within the 24-hour makeathon, we translated real conversations into a high-fidelity prototype that reflected Tech Turn Up's community-first culture. Our team placed 3rd out of 25 teams at the UXTerps makeathon.`
         ), true,
           mediaFit(
             fig('assets/ttu-solution-dashboard.png', 'Tech Turn Up staff dashboard with active circles and a student progress heatmap'),
             fig('assets/ttu-solution-upload.png', 'Tech Turn Up lesson upload screen with file drop, tags, and interactive type')
           )],
-        ["discover", paras(
-          `we started by listening.`,
-          `we conducted in-person interviews with 8 students and spoke with tech turn up staff to understand what kept students engaged, what made them feel part of a community, and what happened when sessions ended. rather than jumping straight into features, we asked about their experiences, frustrations, and hopes for the program.`,
-          `the pattern became clear: tech turn up created a hands-on, close-knit learning environment, but that sense of connection was difficult to carry beyond the room. students wanted to keep building, exploring, and sharing ideas, while staff needed a more centralized way to support the community.`
+        ["Discover", paras(
+          `We started by listening.`,
+          `We conducted in-person interviews with 8 students and spoke with Tech Turn Up staff to understand what kept students engaged, what made them feel part of a community, and what happened when sessions ended. Rather than jumping straight into features, we asked about their experiences, frustrations, and hopes for the program.`,
+          `The pattern became clear: Tech Turn Up created a hands-on, close-knit learning environment, but that sense of connection was difficult to carry beyond the room. Students wanted to keep building, exploring, and sharing ideas, while staff needed a more centralized way to support the community.`
         ), false,
           `<div class="cv-stats" role="group" aria-label="research snapshot">
             <div class="cv-stat"><span class="cv-stat-n no-lc">08</span><span class="cv-stat-l">student voices heard</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">10</span><span class="cv-stat-l">staff questions asked</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">100%</span><span class="cv-stat-l">in-person research</span></div>
           </div>`],
-        ["empathize", paras(
-          `the problem was not a lack of content. it was losing momentum. we looked beyond what students wanted to do and focused on how they wanted to feel: encouraged, connected, and capable of turning their ideas into something real. one student asked, “will our ideas become real things or are they just ideas?” another wanted words of encouragement that made them feel supported.`,
-          `staff brought a different but equally important perspective. they wanted a more centralized experience and raised questions about privacy, oversight, and student safety. these conversations helped us see that extending the community online was not just about keeping students busy. it was about preserving the encouragement and belonging of tech turn up while giving staff the visibility to support them.`
+        ["Empathize", paras(
+          `The problem was not a lack of content. It was losing momentum. We looked beyond what students wanted to do and focused on how they wanted to feel: encouraged, connected, and capable of turning their ideas into something real. One student asked, “Will our ideas become real things or are they just ideas?” Another wanted words of encouragement that made them feel supported.`,
+          `Staff brought a different but equally important perspective. They wanted a more centralized experience and raised questions about privacy, oversight, and student safety. These conversations helped us see that extending the community online was not just about keeping students busy. It was about preserving the encouragement and belonging of Tech Turn Up while giving staff the visibility to support them.`
         ), false,
           `<div class="cv-voices">
             <div class="cv-voices-head">
-              <div class="cv-explore-label">what stayed with us.</div>
-              <p>we listened for what students and staff needed to feel, do, and trust.</p>
+              <div class="cv-explore-label">What stayed with us.</div>
+              <p>We listened for what students and staff needed to feel, do, and trust.</p>
             </div>
             <figure class="cv-voice lead">
-              <blockquote>“will our ideas become real things or are they just ideas?”</blockquote>
-              <figcaption>ttu student · in-person interview</figcaption>
+              <blockquote>“Will our ideas become real things or are they just ideas?”</blockquote>
+              <figcaption>TTU student · in-person interview</figcaption>
             </figure>
             <figure class="cv-voice s2">
-              <blockquote>“want words of encouragement like hey king, you're doing amazing.”</blockquote>
-              <figcaption>ttu student · in-person interview</figcaption>
+              <blockquote>“Want words of encouragement like hey king, you're doing amazing.”</blockquote>
+              <figcaption>TTU student · in-person interview</figcaption>
             </figure>
             <figure class="cv-voice s3">
-              <blockquote>“losing gives them determination. have something to do, an objective. entertain.”</blockquote>
-              <figcaption>ttu student · in-person interview</figcaption>
+              <blockquote>“Losing gives them determination. Have something to do, an objective. Entertain.”</blockquote>
+              <figcaption>TTU student · in-person interview</figcaption>
             </figure>
             <figure class="cv-voice staff st1">
-              <blockquote>“centralized everything. i need to go everywhere right now. i want it embedded.”</blockquote>
-              <figcaption>ttu staff member · in-person interview</figcaption>
+              <blockquote>“Centralized everything. I need to go everywhere right now. I want it embedded.”</blockquote>
+              <figcaption>TTU staff member · in-person interview</figcaption>
             </figure>
             <figure class="cv-voice staff st2">
-              <blockquote>“how do i know it's not an ai? who's watching them?”</blockquote>
-              <figcaption>ttu staff member · in-person interview</figcaption>
+              <blockquote>“How do I know it's not an AI? Who's watching them?”</blockquote>
+              <figcaption>TTU staff member · in-person interview</figcaption>
             </figure>
           </div>`],
-        ["ideate", paras(
-          `we explored how the online experience could feel like a natural continuation of tech turn up rather than a separate learning platform. our direction centered on two ideas: giving students a reason to keep creating together, and giving staff a clear way to guide and protect that experience.`,
-          `with only 24 hours to design, we prioritized one core student journey and the staff tools needed to support it. we focused on a feasible prototype over a long list of features, using the interviews to guide our decisions and keeping safety, community, and the program's existing culture at the center.`
+        ["Ideate", paras(
+          `We explored how the online experience could feel like a natural continuation of Tech Turn Up rather than a separate learning platform. Our direction centered on two ideas: giving students a reason to keep creating together, and giving staff a clear way to guide and protect that experience.`,
+          `With only 24 hours to design, we prioritized one core student journey and the staff tools needed to support it. We focused on a feasible prototype over a long list of features, using the interviews to guide our decisions and keeping safety, community, and the program's existing culture at the center.`
         ), false,
           mediaFit(
             fig('assets/ttu-ideate-staff.jpg', 'notebook sketch of the staff dashboard, lesson upload, and student grid'),
             fig('assets/ttu-ideate-student.jpg', 'notebook sketch of student home, chat, lessons, profile, and kalostype entry')
           )],
-        ["prototype", paras(
-          `we focused on designing both sides of the experience: the student space where learning and community could continue, and the staff space where that community could be supported safely.`,
-          `we translated our research into a connected set of screens, from the student dashboard, lessons, and creative quests to group interactions and the staff dashboard, lesson uploads, and moderation controls. every screen had to serve a purpose within the larger ecosystem, rather than exist as an isolated feature.`,
-          `after the makeathon ended, we had additional time to revisit and polish parts of the design. we refined the visual details and interactions, using the opportunity to push the prototype further beyond what we could accomplish during the initial sprint. screens at the bottom.`,
-          `the result was a high-fidelity prototype that communicated both the student experience and the operational needs behind it, built around a simple idea: students should be able to keep building, while staff should feel equipped to support them.`
+        ["Prototype", paras(
+          `We focused on designing both sides of the experience: the student space where learning and community could continue, and the staff space where that community could be supported safely.`,
+          `We translated our research into a connected set of screens, from the student dashboard, lessons, and creative quests to group interactions and the staff dashboard, lesson uploads, and moderation controls. Every screen had to serve a purpose within the larger ecosystem, rather than exist as an isolated feature.`,
+          `After the makeathon ended, we had additional time to revisit and polish parts of the design. We refined the visual details and interactions, using the opportunity to push the prototype further beyond what we could accomplish during the initial sprint. Screens at the bottom.`,
+          `The result was a high-fidelity prototype that communicated both the student experience and the operational needs behind it, built around a simple idea: students should be able to keep building, while staff should feel equipped to support them.`
         ), false,
           `<div class="cv-wide-video">${videoFig('assets/ttu-prototype.mp4', 'Tech Turn Up prototype walkthrough, looping')}</div>
           <div class="cv-below">
@@ -2179,68 +2185,69 @@
             ${fig('assets/ttu-prototype-quests.png', 'iterated lesson screen with quest cards to choose from')}
             ${fig('assets/ttu-prototype-quest.png', 'iterated color story quest with steps, color picking, and reflect and teach')}
           </div>`],
-        ["reflection", paras(
-          `depth over breadth is a decision, not a compromise.`,
-          `we wanted to design far more screens, especially for the staff experience. there were more workflows to explore, edge cases to consider, and interactions we wanted to make tangible. with a fixed deadline, we had to decide what deserved our attention first. focusing on one core student journey while establishing the foundations of the staff experience taught me that a prototype does not need to show everything to communicate a product's direction.`,
-          `a convincing prototype is not the same as a validated experience.`,
-          `our decisions were grounded in real conversations with students and staff, but i wish we had been able to put the prototype back in front of students and watch them interact with it. would the quests feel motivating? would the group experience feel natural? would students understand where to go next without guidance? those are questions that better-looking screens alone could not answer. given another iteration, i would prioritize quick usability sessions and use the findings to refine the experience.`,
-          `the less visible side of a product deserves just as much thought.`,
-          `it was easy to get excited about the student-facing experience, but designing the staff view made me think more carefully about what it takes to sustain a community. moderation, oversight, and intervention are not simply administrative features added at the end. they influence whether the experience can be trusted in the first place. i would have loved to develop these staff workflows further, particularly how staff move from identifying a concern to understanding and responding to it.`,
-          `constraints can sharpen the product, but they do not replace iteration.`,
-          `the 24-hour sprint forced us to prioritize, make decisions with incomplete information, and work toward a shared vision under pressure. the extra time we had afterward gave us room to polish parts of the design, but it also made me more aware of the difference between refining a screen and improving an experience. the next step would not just be adding more features. it would be testing our assumptions, strengthening the staff workflows, and learning from the people who would actually use the platform.`,
-          `we left the makeathon with third place out of 25 teams, but the more lasting takeaway for me was this: designing for a community means thinking beyond the moment someone opens a screen. it means considering what keeps them coming back, what helps them feel supported, and what makes the experience sustainable for everyone involved.`
+        ["Reflection", paras(
+          `Depth over breadth is a decision, not a compromise.`,
+          `We wanted to design far more screens, especially for the staff experience. There were more workflows to explore, edge cases to consider, and interactions we wanted to make tangible. With a fixed deadline, we had to decide what deserved our attention first. Focusing on one core student journey while establishing the foundations of the staff experience taught me that a prototype does not need to show everything to communicate a product's direction.`,
+          `A convincing prototype is not the same as a validated experience.`,
+          `Our decisions were grounded in real conversations with students and staff, but I wish we had been able to put the prototype back in front of students and watch them interact with it. Would the quests feel motivating? Would the group experience feel natural? Would students understand where to go next without guidance? Those are questions that better-looking screens alone could not answer. Given another iteration, I would prioritize quick usability sessions and use the findings to refine the experience.`,
+          `The less visible side of a product deserves just as much thought.`,
+          `It was easy to get excited about the student-facing experience, but designing the staff view made me think more carefully about what it takes to sustain a community. Moderation, oversight, and intervention are not simply administrative features added at the end. They influence whether the experience can be trusted in the first place. I would have loved to develop these staff workflows further, particularly how staff move from identifying a concern to understanding and responding to it.`,
+          `Constraints can sharpen the product, but they do not replace iteration.`,
+          `The 24-hour sprint forced us to prioritize, make decisions with incomplete information, and work toward a shared vision under pressure. The extra time we had afterward gave us room to polish parts of the design, but it also made me more aware of the difference between refining a screen and improving an experience. The next step would not just be adding more features. It would be testing our assumptions, strengthening the staff workflows, and learning from the people who would actually use the platform.`,
+          `We left the makeathon with third place out of 25 teams, but the more lasting takeaway for me was this: designing for a community means thinking beyond the moment someone opens a screen. It means considering what keeps them coming back, what helps them feel supported, and what makes the experience sustainable for everyone involved.`
         ), false,
           `<div class="cv-media cv-fill cv-fill-photo">${fig('assets/ttu-reflection-team.jpg', 'team 16 with mentors in front of a University of Maryland Info College backdrop')}${fig('assets/ttu-reflection-pitch.jpg', 'madison and saisha presenting the Tech Turn Up makeathon pitch')}</div>`]
       ]
     },
     elucia: {
       title: `<span class="no-lc">Elucia</span>`,
-      closing: `<div class="cv-signature elu-closing"><blockquote>every idea begins with a question. what matters is what we do with it next.</blockquote></div>`,
+      date: "dec 2026",
+      closing: `<div class="cv-signature elu-closing"><blockquote>Every idea begins with a question. What matters is what we do with it next.</blockquote></div>`,
       steps: [
-        ["overview", paras(
-          `<b>turning everyday curiosity into lasting understanding.</b>`,
-          `we encounter interesting information every day. we save articles, watch videos, listen to podcasts, and fall down rabbit holes. but how much of what we consume can we actually explain, remember, or connect to something we already know?`,
-          `elucia is an <span class="no-lc">AI</span>-powered daily curiosity ritual that helps people move beyond passive information consumption. through personalized discoveries, voice-first articulation, thoughtful <span class="no-lc">AI</span> coaching, and a growing conceptual map, elucia helps users make ideas their own.`,
-          `rather than measuring how much someone has learned, elucia makes visible how their understanding grows.`
+        ["Overview", paras(
+          `<b>Turning everyday curiosity into lasting understanding.</b>`,
+          `We encounter interesting information every day. We save articles, watch videos, listen to podcasts, and fall down rabbit holes. But how much of what we consume can we actually explain, remember, or connect to something we already know?`,
+          `Elucia is an <span class="no-lc">AI</span>-powered daily curiosity ritual that helps people move beyond passive information consumption. Through personalized discoveries, voice-first articulation, thoughtful <span class="no-lc">AI</span> coaching, and a growing conceptual map, Elucia helps users make ideas their own.`,
+          `Rather than measuring how much someone has learned, Elucia makes visible how their understanding grows.`
         ), false,
           `<div class="cv-media elu-mascot">${fig('assets/elucia.png', 'elucia’s green cloud mascot')}</div>`],
-        ["solution", paras(
-          `<b>the solution at a glance.</b>`
+        ["Solution", paras(
+          `<b>The solution at a glance.</b>`
         ), true,
           `<div class="elu-pillars">
             ${ELU_PILLARS.map(([n, name, title, text]) => `<div class="elu-pillar"><span class="elu-pillar-n"><span class="no-lc">${n}</span> / ${name}</span><h4>${title}</h4><p>${text}</p></div>`).join('')}
           </div>`],
-        ["the origin", paras(
-          `<b>it started with a habit of mine.</b>`,
-          `i have always enjoyed going down rabbit holes. one day, i might be learning about the double-slit experiment, the next about cognitive biases, and another about how ocean currents influence our planet.`,
-          `i loved discovering new things, but i began noticing something about my own learning habits. i could spend hours exploring an idea, feel as though i understood it, and then struggle to explain it clearly when someone asked me about it.`,
-          `i started questioning the difference between recognizing information and actually understanding it.`
+        ["The origin", paras(
+          `<b>It started with a habit of mine.</b>`,
+          `I have always enjoyed going down rabbit holes. One day, I might be learning about the double-slit experiment, the next about cognitive biases, and another about how ocean currents influence our planet.`,
+          `I loved discovering new things, but I began noticing something about my own learning habits. I could spend hours exploring an idea, feel as though I understood it, and then struggle to explain it clearly when someone asked me about it.`,
+          `I started questioning the difference between recognizing information and actually understanding it.`
         ), false,
           `<aside class="elu-side elu-questions">
-            <p class="elu-q">was curiosity alone enough? what happens to everything we learn once we close the tab? and could the ideas we encounter across completely different subjects become part of something more meaningful?</p>
-            <p class="elu-q-foot">these questions became the starting point for elucia.</p>
+            <p class="elu-q">Was curiosity alone enough? What happens to everything we learn once we close the tab? And could the ideas we encounter across completely different subjects become part of something more meaningful?</p>
+            <p class="elu-q-foot">These questions became the starting point for Elucia.</p>
           </aside>`],
-        ["the problem", paras(
-          `<b>we have never had more access to information. but access does not guarantee understanding.</b>`,
-          `existing digital experiences make discovering information incredibly easy. however, consuming an interesting idea does not necessarily mean we can articulate it, retain it, or connect it to our existing knowledge.`,
-          `i wanted to investigate what happens after the moment of discovery.`,
-          `rather than designing another platform that delivers more information, i explored how design could help people engage more actively with the information they already encounter.`
+        ["The problem", paras(
+          `<b>We have never had more access to information. But access does not guarantee understanding.</b>`,
+          `Existing digital experiences make discovering information incredibly easy. However, consuming an interesting idea does not necessarily mean we can articulate it, retain it, or connect it to our existing knowledge.`,
+          `I wanted to investigate what happens after the moment of discovery.`,
+          `Rather than designing another platform that delivers more information, I explored how design could help people engage more actively with the information they already encounter.`
         ), false,
-          `<div class="elu-side elu-challenge"><span class="cv-explore-label">the design challenge.</span><p>how might we help curious people turn everyday information into lasting understanding?</p></div>`],
-        ["research &amp; discovery", '', false,
+          `<div class="elu-side elu-challenge"><span class="cv-explore-label">The design challenge.</span><p>How might we help curious people turn everyday information into lasting understanding?</p></div>`],
+        ["Research &amp; discovery", '', false,
           `<div class="cv-stats elu-stats" role="group" aria-label="survey findings">
             ${ELU_STATS.map(([n, l]) => `<div class="cv-stat"><span class="cv-stat-n no-lc">${n}</span><span class="cv-stat-l">${l}</span></div>`).join('')}
           </div>
-          <p class="elu-note">exploratory survey, n = 21. the sample was small and predominantly aged 18 to 24.</p>
+          <p class="elu-note">Exploratory survey, n = 21. The sample was small and predominantly aged 18 to 24.</p>
           <div class="elu-artifacts">
-            ${figCap('assets/elucia/research/discovery-board.jpg', 'elucia discovery board with assumptions, competitor research and interview questions', '<b>discovery board.</b> user, behavior and product assumptions, competitor research across three categories, and the interview questions.')}
-            ${figCap('assets/elucia/research/survey.jpg', 'survey response charts about curiosity and learning habits', '<b>survey responses.</b> why people learn voluntarily, what makes learning feel like homework, and what they do when something sparks their curiosity.')}
+            ${figCap('assets/elucia/research/discovery-board.jpg', 'elucia discovery board with assumptions, competitor research and interview questions', '<b>Discovery board.</b> User, behavior and product assumptions, competitor research across three categories, and the interview questions.')}
+            ${figCap('assets/elucia/research/survey.jpg', 'survey response charts about curiosity and learning habits', '<b>Survey responses.</b> Why people learn voluntarily, what makes learning feel like homework, and what they do when something sparks their curiosity.')}
           </div>
-          <p class="elu-takeaway">these findings help establish that elucia's opportunity isn't necessarily to make people more curious. it's to help them do something meaningful with the curiosity they already have.</p>
+          <p class="elu-takeaway">These findings help establish that Elucia's opportunity isn't necessarily to make people more curious. It's to help them do something meaningful with the curiosity they already have.</p>
           <div class="elu-interviews">
             <div class="elu-interviews-text">
-              <p class="elu-h"><b>understanding curiosity through conversations</b></p>
-              <p>beyond the survey, i wanted to understand the personal experiences behind people's learning habits. through user interviews, i explored how individuals discover new ideas, what prevents them from retaining information, how comfortable they feel articulating their understanding, and whether they naturally connect new knowledge to what they already know.</p>
+              <p class="elu-h"><b>Understanding curiosity through conversations</b></p>
+              <p>Beyond the survey, I wanted to understand the personal experiences behind people's learning habits. Through user interviews, I explored how individuals discover new ideas, what prevents them from retaining information, how comfortable they feel articulating their understanding, and whether they naturally connect new knowledge to what they already know.</p>
             </div>
             <div class="elu-photos">
               <div class="elu-photos-stack">
@@ -2249,296 +2256,298 @@
               </div>
               <div class="elu-photos-phone">${fig('assets/elucia/interview-facetime-phone.jpg', 'a user interview over facetime on a phone')}</div>
             </div>
-            <p class="elu-photos-cap">conversations exploring everyday curiosity, learning habits, and the gap between consuming information and understanding it.</p>
+            <p class="elu-photos-cap">Conversations exploring everyday curiosity, learning habits, and the gap between consuming information and understanding it.</p>
           </div>
           <div class="elu-artifact-wide">
-            ${figCap('assets/elucia/research/synthesis.jpg', 'research synthesis board with seven patterns, four core insights and user needs', '<b>synthesis.</b> seven patterns from the research, the four core insights they led to, and the user needs behind them.')}
+            ${figCap('assets/elucia/research/synthesis.jpg', 'research synthesis board with seven patterns, four core insights and user needs', '<b>Synthesis.</b> Seven patterns from the research, the four core insights they led to, and the user needs behind them.')}
           </div>`],
-        ["user stories", paras(
-          `<b>translating research into user needs</b>`,
-          `curiosity looks different depending on someone's background, interests, and motivations. i developed user stories to translate these different needs into actionable design opportunities and ensure that elucia could support curiosity beyond a single academic or professional context.`
+        ["User stories", paras(
+          `<b>Translating research into user needs</b>`,
+          `Curiosity looks different depending on someone's background, interests, and motivations. I developed user stories to translate these different needs into actionable design opportunities and ensure that Elucia could support curiosity beyond a single academic or professional context.`
         ), false,
           `<div class="elu-stories">
             ${ELU_STORIES.map(([n, title, icon, story, implication]) => `<div class="elu-story">
               <div class="elu-story-head"><span class="elu-story-n no-lc">${n}</span>${ELU_ICONS[icon]}</div>
               <h4>${title}</h4>
               <p>${story}</p>
-              <p class="elu-impl"><b>design implication:</b> ${implication}</p>
+              <p class="elu-impl"><b>Design implication:</b> ${implication}</p>
             </div>`).join('')}
           </div>`],
-        ["ideate", paras(
-          `<b>from research to possibilities</b>`,
-          `after synthesizing my research, i began exploring how elucia could turn everyday curiosity into a meaningful learning ritual. rather than immediately designing screens, i wanted to establish what the experience should encourage, how users would move through it, and what would make it different from existing learning platforms.`
+        ["Ideate", paras(
+          `<b>From research to possibilities</b>`,
+          `After synthesizing my research, I began exploring how Elucia could turn everyday curiosity into a meaningful learning ritual. Rather than immediately designing screens, I wanted to establish what the experience should encourage, how users would move through it, and what would make it different from existing learning platforms.`
         ), false,
           `<div class="elu-block">
-            <p class="elu-h"><b>key design decisions</b></p>
+            <p class="elu-h"><b>Key design decisions</b></p>
             <div class="elu-keydec">${ELU_KEYDEC.map(([t, d], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
           </div>
           <div class="elu-block elu-artifact-wide">
-            ${figCap('assets/elucia/research/journey.jpg', 'maya whitfield user journey map across stages from discovery to ai coaching', '<b>maya whitfield’s user journey.</b> her actions, thoughts, feelings, touchpoints, pain points and opportunities at each stage, from discovery to <span class="no-lc">AI</span> coaching.')}
+            ${figCap('assets/elucia/research/journey.jpg', 'maya whitfield user journey map across stages from discovery to ai coaching', '<b>Maya Whitfield’s user journey.</b> Her actions, thoughts, feelings, touchpoints, pain points and opportunities at each stage, from discovery to <span class="no-lc">AI</span> coaching.')}
           </div>
           <div class="elu-block">
-            <p class="elu-h"><b>establishing the experience</b></p>
+            <p class="elu-h"><b>Establishing the experience</b></p>
             <div class="elu-loop" role="list">
               ${ELU_LOOP.map(([name, line, icon], i) => `<div class="elu-loop-step" role="listitem">${ELU_ICONS[icon]}<span class="elu-loop-name">${name}</span><span class="elu-loop-line">${line}</span></div>${i < 3 ? '<span class="elu-loop-arrow" aria-hidden="true">→</span>' : ''}`).join('')}
               <div class="elu-loop-back" aria-hidden="true"><span>↺</span></div>
             </div>
-            <p class="elu-loop-note">these stages form a continuous loop rather than a set of separate features. each idea a user explains and connects grows their brain, and what grows there shapes the next discovery.</p>
+            <p class="elu-loop-note">These stages form a continuous loop rather than a set of separate features. Each idea a user explains and connects grows their brain, and what grows there shapes the next discovery.</p>
           </div>
           <div class="elu-block">
-            <p class="elu-h"><b>early wireframes</b></p>
-            <p class="elu-lede">before focusing on visual design, i created initial wireframes to explore the information architecture, content hierarchy, navigation, and interactions. these helped me visualize how users might move from discovering an idea to articulating and connecting it.</p>
+            <p class="elu-h"><b>Early wireframes</b></p>
+            <p class="elu-lede">Before focusing on visual design, I created initial wireframes to explore the information architecture, content hierarchy, navigation, and interactions. These helped me visualize how users might move from discovering an idea to articulating and connecting it.</p>
             <div class="elu-screens elu-wires">${ELU_WIRES.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
           </div>`],
-        ["prototype &amp; iterate", paras(
-          `<b>bringing elucia to life</b>`,
-          `once i had established the core experience, i began translating my wireframes into a high-fidelity interactive prototype. i wanted elucia to feel warm, intelligent, and inviting, while making the process of articulating knowledge feel less intimidating.`
+        ["Prototype &amp; iterate", paras(
+          `<b>Bringing Elucia to life</b>`,
+          `Once I had established the core experience, I began translating my wireframes into a high-fidelity interactive prototype. I wanted Elucia to feel warm, intelligent, and inviting, while making the process of articulating knowledge feel less intimidating.`
         ), false,
           `<div class="elu-block">
-            <p class="elu-h"><b>designing a visual language for curiosity</b></p>
+            <p class="elu-h"><b>Designing a visual language for curiosity</b></p>
             <div class="elu-vl">
               <div class="elu-vl-text">
-                <p class="elu-lede">the idea of growth became the foundation of elucia's visual language. a new idea begins as a seed, articulation helps it take root, and connections allow it to branch into existing knowledge. i wanted this metaphor to extend beyond branding and become part of how users experience the product.</p>
+                <p class="elu-lede">The idea of growth became the foundation of Elucia's visual language. A new idea begins as a seed, articulation helps it take root, and connections allow it to branch into existing knowledge. I wanted this metaphor to extend beyond branding and become part of how users experience the product.</p>
                 <ul class="elu-vl-list">
-                  <li><b>the mascot.</b> elucia's little cloud shows up while it is thinking and listening, so the <span class="no-lc">AI</span> feels like a companion rather than a tool.</li>
-                  <li><b>color.</b> deep greens for growth, with soft green and warm yellow surfaces that keep each screen calm and encouraging.</li>
-                  <li><b>typography.</b> bold, compact headlines with small uppercase labels, so every screen is about one idea.</li>
-                  <li><b>organic illustration and the map.</b> roots, branches and the my brain map carry the metaphor into the interface itself.</li>
+                  <li><b>The mascot.</b> Elucia's little cloud shows up while it is thinking and listening, so the <span class="no-lc">AI</span> feels like a companion rather than a tool.</li>
+                  <li><b>Color.</b> Deep greens for growth, with soft green and warm yellow surfaces that keep each screen calm and encouraging.</li>
+                  <li><b>Typography.</b> Bold, compact headlines with small uppercase labels, so every screen is about one idea.</li>
+                  <li><b>Organic illustration and the map.</b> Roots, branches and the My Brain map carry the metaphor into the interface itself.</li>
                 </ul>
-                <p class="elu-vl-why">the playful pieces stay small, while the layouts, type and spacing stay calm. that balance lets elucia feel approachable without talking down to the adults using it.</p>
+                <p class="elu-vl-why">The playful pieces stay small, while the layouts, type and spacing stay calm. That balance lets Elucia feel approachable without talking down to the adults using it.</p>
                 <div class="elu-swatches">${ELU_SWATCHES.map(([n, h]) => `<div><span style="background:${h}"></span>${n}<code class="no-lc">${h}</code></div>`).join('')}</div>
               </div>
               <div class="elu-vl-art">
-                ${figCap('assets/elucia.png', 'elucia’s green cloud mascot', 'the mascot')}
-                ${figCap('assets/elucia/final-seed.jpg', 'onboarding screen: a seed growing roots beneath the mascot', 'every mind starts with a seed')}
+                ${figCap('assets/elucia.png', 'elucia’s green cloud mascot', 'The mascot')}
+                ${figCap('assets/elucia/final-seed.jpg', 'onboarding screen: a seed growing roots beneath the mascot', 'Every mind starts with a seed')}
               </div>
             </div>
           </div>
           <div class="elu-block elu-v1-row">
             <div>
-              <p class="elu-h"><b>initial high-fidelity prototype</b></p>
+              <p class="elu-h"><b>Initial high-fidelity prototype</b></p>
               <div class="elu-screens elu-v1">${ELU_V1.map(([f, alt, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, cap)).join('')}</div>
             </div>
             <div class="elu-v1-test">
-              <p class="elu-h"><b>usability testing</b></p>
-              <p class="elu-lede">after developing my first interactive prototype, i shared it with users to understand whether the experience communicated its purpose clearly, whether interactions felt intuitive, and whether the product's central metaphor was evident without additional explanation.</p>
+              <p class="elu-h"><b>Usability testing</b></p>
+              <p class="elu-lede">After developing my first interactive prototype, I shared it with users to understand whether the experience communicated its purpose clearly, whether interactions felt intuitive, and whether the product's central metaphor was evident without additional explanation.</p>
             </div>
           </div>
           <div class="elu-block elu-findings-block">
-            <div class="elu-findings">${ELU_FINDINGS.map(([t, f, r], i) => `<div class="elu-finding"><span class="elu-finding-n">finding <span class="no-lc">${String(i + 1).padStart(2,'0')}</span></span><h4>${t}</h4><p>${f}</p><p class="elu-impl"><b>design response:</b> ${r}</p></div>`).join('')}</div>
+            <div class="elu-findings">${ELU_FINDINGS.map(([t, f, r], i) => `<div class="elu-finding"><span class="elu-finding-n">finding <span class="no-lc">${String(i + 1).padStart(2,'0')}</span></span><h4>${t}</h4><p>${f}</p><p class="elu-impl"><b>Design response:</b> ${r}</p></div>`).join('')}</div>
           </div>
           <div class="elu-block">
-            <p class="elu-h"><b>showing the evolution</b></p>
+            <p class="elu-h"><b>Showing the evolution</b></p>
             <div class="elu-compare">${ELU_COMPARE.map(([n, t, bf, bc, af, ac, why]) => `<div class="elu-cmp">
               <div class="elu-cmp-head"><span class="elu-finding-n">finding <span class="no-lc">${n}</span></span><h4>${t}</h4></div>
               <div class="elu-cmp-pair">
-                <div>${figCap(`assets/elucia/${bf}.jpg`, `before: ${bc}`, `<b>before.</b> ${bc}`)}</div>
-                <div>${figCap(`assets/elucia/${af}.jpg`, `after: ${ac}`, `<b>after.</b> ${ac}`)}</div>
+                <div>${figCap(`assets/elucia/${bf}.jpg`, `before: ${bc}`, `<b>Before.</b> ${bc}`)}</div>
+                <div>${figCap(`assets/elucia/${af}.jpg`, `after: ${ac}`, `<b>After.</b> ${ac}`)}</div>
               </div>
-              <p class="elu-cmp-why"><b>why:</b> ${why}</p>
+              <p class="elu-cmp-why"><b>Why:</b> ${why}</p>
             </div>`).join('')}</div>
           </div>
           <div class="elu-block">
-            <p class="elu-h"><b>the refined experience</b></p>
-            <p class="elu-lede">these screens are research-informed iterations from the second prototype. they haven't been through another round of testing yet.</p>
+            <p class="elu-h"><b>The refined experience</b></p>
+            <p class="elu-lede">These screens are research-informed iterations from the second prototype. They haven't been through another round of testing yet.</p>
             <div class="elu-refined">
               <div class="elu-walk">
                 ${rtbLoop('assets/elucia/prototype/elucia-prototype.mp4', 'elucia prototype walkthrough, looping', 'elu-walk-video')}
-                <p class="elu-walk-cap"><b>prototype walkthrough.</b> a walkthrough of the refined elucia prototype.</p>
+                <p class="elu-walk-cap"><b>Prototype walkthrough.</b> A walkthrough of the refined Elucia prototype.</p>
               </div>
               <div class="elu-screens elu-finals">${ELU_FINALS.map(([f, alt, title, cap]) => figCap(`assets/elucia/${f}.jpg`, alt, `<b>${title}</b>${cap}`)).join('')}</div>
             </div>
           </div>`],
-        ["reflection", '', false,
+        ["Reflection", '', false,
           `<div class="elu-reflect">${ELU_REFLECT.map(([t, b], i) => `<div class="elu-kd"><span class="elu-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span><h4>${t}</h4><p>${b}</p></div>`).join('')}</div>`]
       ]
     },
     roomtobegin: {
       title: `<span class="no-lc">Room to Begin</span>`,
-      built: "figma · figjam · canva · claude code",
+      date: "dec 2026",
+      built: "Figma · FigJam · Canva · Claude Code",
       links: [['interactive prototype', 'https://www.figma.com/proto/vDFLGKYTV9FzYyy3hAfzE3/Room-to-Begin?node-id=60-7&p=f&t=V5aOaPTFJUOOH0bP-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=60%3A7']],
       steps: [
-        ["overview", paras(
-          `belonging is a feeling we rarely notice until it is missing. for experience design studio 1, i explored it at marino, northeastern's gym. we were given a prompt to design for belonging, and as a gym girl who was once intimidated to enter i knew this was the project for me.`,
-          `students have access to marino, but that does not mean beginners feel comfortable using it. access does not equal feeling psychologically belonged somewhere. unfamiliar equipment, crowds and the sense that everyone else knows what they are doing can make a first visit intimidating. and that made me think about the difference between confidence and belonging.`,
-          `confidence is feeling like you know what you're doing. but belonging is feeling like it's okay even when you don't. so my guiding question became:`,
-          `<b>how might we design fitness experiences that help beginners feel they belong before they feel confident or experienced?</b>`
+        ["Overview", paras(
+          `Belonging is a feeling we rarely notice until it is missing. For Experience Design Studio 1, I explored it at Marino, Northeastern's gym. We were given a prompt to design for belonging, and as a gym girl who was once intimidated to enter I knew this was the project for me.`,
+          `Students have access to Marino, but that does not mean beginners feel comfortable using it. Access does not equal feeling psychologically belonged somewhere. Unfamiliar equipment, crowds and the sense that everyone else knows what they are doing can make a first visit intimidating. And that made me think about the difference between confidence and belonging.`,
+          `Confidence is feeling like you know what you're doing. But belonging is feeling like it's okay even when you don't. So my guiding question became:`,
+          `<b>How might we design fitness experiences that help beginners feel they belong before they feel confident or experienced?</b>`
         ), false,
           mediaFit(fig('assets/room-to-begin/research/marino-cardio-floor.jpg', 'the cardio floor at marino recreation center'))],
-        ["solution", paras(
-          `<b>a familiar face before an unfamiliar space.</b>`,
-          `room to begin connects gym beginners with northeastern students who are comfortable going to marino and have been going there for quite a while. these students will be called gym buddies, who remember what it felt like to be new.`,
-          `the experience starts with a campus poster and a landing page where students can learn about the service before deciding to join. through the app, they choose the support they need, read buddies' personal stories, find a time that works for both, and plan their first visit together.`,
-          `the goal isn't to turn beginners into experts overnight. it's to help them feel comfortable enough to start, ask questions, and eventually hopefully navigate the gym independently.`,
-          `the poster, website, and app are designed prototypes. the in-person buddy experience is a proposed service!`
+        ["Solution", paras(
+          `<b>A familiar face before an unfamiliar space.</b>`,
+          `Room to Begin connects gym beginners with Northeastern students who are comfortable going to Marino and have been going there for quite a while. These students will be called gym buddies, who remember what it felt like to be new.`,
+          `The experience starts with a campus poster and a landing page where students can learn about the service before deciding to join. Through the app, they choose the support they need, read buddies' personal stories, find a time that works for both, and plan their first visit together.`,
+          `The goal isn't to turn beginners into experts overnight. It's to help them feel comfortable enough to start, ask questions, and eventually hopefully navigate the gym independently.`,
+          `The poster, website, and app are designed prototypes. The in-person buddy experience is a proposed service!`
         ), true,
           `<div class="cv-media rtb-hero">${RTB_VIDEO.landing
             ? rtbLoop(RTB_VIDEO.landing, 'room to begin landing page on a laptop, looping', 'rtb-laptop')
             : fig('assets/room-to-begin/website/landing-laptop.jpg', 'room to begin landing page: you belong at marino, even while you are figuring it out')}</div>`],
-        ["discover", paras(
-          `<b>access didn't always mean comfort.</b>`,
-          `i interviewed 10 students, accompanied my friend jingyi on her first visit to marino, and explored research on gym anxiety and belonging.`,
-          `watching jingyi made the problem tangible. she gravitated toward quieter cardio areas, hesitated around unfamiliar equipment, and worried about getting hurt.`,
-          `<b>the insight:</b> having access to a gym doesn't mean knowing how to navigate it comfortably.`
+        ["Discover", paras(
+          `<b>Access didn't always mean comfort.</b>`,
+          `I interviewed 10 students, accompanied my friend Jingyi on her first visit to Marino, and explored research on gym anxiety and belonging.`,
+          `Watching Jingyi made the problem tangible. She gravitated toward quieter cardio areas, hesitated around unfamiliar equipment, and worried about getting hurt.`,
+          `<b>The insight:</b> having access to a gym doesn't mean knowing how to navigate it comfortably.`
         ), false,
           `<div class="cv-media rtb-side-stats"><div class="cv-stats" role="group" aria-label="research snapshot">
             <div class="cv-stat"><span class="cv-stat-n no-lc">10</span><span class="cv-stat-l">user interviews</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">01</span><span class="cv-stat-l">first-visit observation</span></div>
             <div class="cv-stat"><span class="cv-stat-n no-lc">04</span><span class="cv-stat-l">themes from synthesis</span></div>
           </div></div>`],
-        ["empathize", paras(
-          `affinity mapping surfaced four themes: fear of judgment, unfamiliar equipment, crowded spaces and very personal ideas of support. some wanted company, others wanted to be left alone.`,
-          `<b>beginners don't lack motivation. they lack an environment where they feel comfortable learning.</b> i followed laila, a 21-year-old student persona, through the journey: her hardest moments started before she even reached the gym.`
+        ["Empathize", paras(
+          `Affinity mapping surfaced four themes: fear of judgment, unfamiliar equipment, crowded spaces and very personal ideas of support. Some wanted company, others wanted to be left alone.`,
+          `<b>Beginners don't lack motivation. They lack an environment where they feel comfortable learning.</b> I followed Laila, a 21-year-old student persona, through the journey: her hardest moments started before she even reached the gym.`
         ), false,
           `<div class="cv-voices rtb-voices">
             <div class="cv-voices-head">
-              <div class="cv-explore-label">what stayed with me.</div>
-              <p>the barriers weren't always physical.</p>
+              <div class="cv-explore-label">What stayed with me.</div>
+              <p>The barriers weren't always physical.</p>
             </div>
-            <figure class="cv-voice lead"><blockquote>“if there are already many people inside, i won't go.”</blockquote><figcaption>jingyi · first-visit observation</figcaption></figure>
-            <figure class="cv-voice s2"><blockquote>“avoid it. don't use that machine.”</blockquote><figcaption>participant 05 · interview</figcaption></figure>
-            <figure class="cv-voice s3"><blockquote>“i wouldn't go alone at all.”</blockquote><figcaption>participant 02 · interview</figcaption></figure>
-            <figure class="cv-voice staff st1"><blockquote>“i want to do it alone.”</blockquote><figcaption>participant 06 · interview</figcaption></figure>
+            <figure class="cv-voice lead"><blockquote>“If there are already many people inside, I won't go.”</blockquote><figcaption>Jingyi · first-visit observation</figcaption></figure>
+            <figure class="cv-voice s2"><blockquote>“Avoid it. Don't use that machine.”</blockquote><figcaption>participant 05 · interview</figcaption></figure>
+            <figure class="cv-voice s3"><blockquote>“I wouldn't go alone at all.”</blockquote><figcaption>participant 02 · interview</figcaption></figure>
+            <figure class="cv-voice staff st1"><blockquote>“I want to do it alone.”</blockquote><figcaption>participant 06 · interview</figcaption></figure>
           </div>
           <div class="rtb-research">
             <div class="rtb-research-top">
-              ${figCap('assets/room-to-begin/affinity-mapping/affinity-map.jpg', 'affinity map of interview and observation notes clustered into themes', 'affinity map')}
-              ${figCap('assets/room-to-begin/personas/laila.jpg', 'persona card for laila, 21, a prospective beginner', 'persona · laila')}
+              ${figCap('assets/room-to-begin/affinity-mapping/affinity-map.jpg', 'affinity map of interview and observation notes clustered into themes', 'Affinity map')}
+              ${figCap('assets/room-to-begin/personas/laila.jpg', 'persona card for laila, 21, a prospective beginner', 'Persona · Laila')}
             </div>
-            ${figCap('assets/room-to-begin/journey-maps/current-state.jpg', 'current-state journey map from deciding to go through leaving the gym', 'current-state journey map')}
+            ${figCap('assets/room-to-begin/journey-maps/current-state.jpg', 'current-state journey map from deciding to go through leaving the gym', 'Current-state journey map')}
           </div>`],
-        ["ideate", paras(
-          `<b>a familiar face before an unfamiliar space.</b>`,
-          `this became the principle guiding my design decisions.`,
-          `my early wireframes took students straight into onboarding. i introduced a landing page so they could understand the service before choosing to participate.`,
-          `i also replaced “book a session” with “find a time together” to reflect the relationship i was designing: <b>a supportive peer connection, not a trainer-client appointment.</b>`
+        ["Ideate", paras(
+          `<b>A familiar face before an unfamiliar space.</b>`,
+          `This became the principle guiding my design decisions.`,
+          `My early wireframes took students straight into onboarding. I introduced a landing page so they could understand the service before choosing to participate.`,
+          `I also replaced “Book a session” with “Find a time together” to reflect the relationship I was designing: <b>a supportive peer connection, not a trainer-client appointment.</b>`
         ), false,
           `<div class="rtb-evolve">
             <div class="rtb-pair rtb-pair-poster">
-              ${figCap('assets/room-to-begin/ideation/poster-sketches.jpg', 'pencil wireframes of the room to begin campus poster', 'poster · sketches')}
+              ${figCap('assets/room-to-begin/ideation/poster-sketches.jpg', 'pencil wireframes of the room to begin campus poster', 'Poster · sketches')}
               <span class="rtb-arrow" aria-hidden="true">→</span>
-              ${figCap('assets/room-to-begin/poster/poster.jpg', 'the final room to begin campus poster', 'final poster')}
+              ${figCap('assets/room-to-begin/poster/poster.jpg', 'the final room to begin campus poster', 'Final poster')}
             </div>
             <div class="rtb-pair rtb-pair-app">
-              ${figCap('assets/room-to-begin/ideation/onboarding-wireframes.jpg', 'pencil wireframes of the landing screen and onboarding', 'onboarding · wireframes')}
+              ${figCap('assets/room-to-begin/ideation/onboarding-wireframes.jpg', 'pencil wireframes of the landing screen and onboarding', 'Onboarding · wireframes')}
               <span class="rtb-arrow" aria-hidden="true">→</span>
-              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'final onboarding')}
+              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'Final onboarding')}
             </div>
           </div>
           <div class="rtb-future">
             <div class="rtb-future-text">
-              <p><b>visualizing the experience before designing it.</b></p>
-              <p>before finalizing the app, i mapped out the future experience from discovering room to begin to meeting a gym buddy, navigating marino, and deciding whether to return.</p>
-              <p>i wanted to see how the entire experience would unfold, identify potential pain points, and think through what support students might need at each stage.</p>
-              <p>visualizing the journey helped me uncover gaps and dependencies that weren't immediately obvious when looking at individual screens. it reminded me that designing an experience means thinking about everything that happens between interactions, not just the interactions themselves.</p>
+              <p><b>Visualizing the experience before designing it.</b></p>
+              <p>Before finalizing the app, I mapped out the future experience from discovering Room to Begin to meeting a gym buddy, navigating Marino, and deciding whether to return.</p>
+              <p>I wanted to see how the entire experience would unfold, identify potential pain points, and think through what support students might need at each stage.</p>
+              <p>Visualizing the journey helped me uncover gaps and dependencies that weren't immediately obvious when looking at individual screens. It reminded me that designing an experience means thinking about everything that happens between interactions, not just the interactions themselves.</p>
             </div>
-            ${figCap('assets/room-to-begin/journey-maps/future-state.jpg', 'future-state journey map from discovering room to begin through meeting a gym buddy, navigating marino and deciding to return', 'future-state journey map · anticipating friction across the end-to-end experience')}
+            ${figCap('assets/room-to-begin/journey-maps/future-state.jpg', 'future-state journey map from discovering room to begin through meeting a gym buddy, navigating marino and deciding to return', 'Future-state journey map · anticipating friction across the end-to-end experience')}
           </div>`],
-        ["prototype", paras(
-          `i designed the poster, a landing page and a mobile app, focusing on clarity and reassurance. every screen answers something i heard in research.`
+        ["Prototype", paras(
+          `I designed the poster, a landing page and a mobile app, focusing on clarity and reassurance. Every screen answers something I heard in research.`
         ), false,
           `<div class="rtb-app-panel">
-            ${RTB_VIDEO.app ? `<div class="rtb-app-video">${rtbLoop(RTB_VIDEO.app, 'room to begin app prototype walkthrough, looping', 'rtb-app')}<p class="rtb-app-cap">app prototype · walkthrough</p></div>` : ''}
+            ${RTB_VIDEO.app ? `<div class="rtb-app-video">${rtbLoop(RTB_VIDEO.app, 'room to begin app prototype walkthrough, looping', 'rtb-app')}<p class="rtb-app-cap">App prototype · walkthrough</p></div>` : ''}
             <div class="rtb-screens">
-              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'support first')}
-              ${figCap('assets/room-to-begin/app/onboarding-goals.jpg', 'onboarding: what are your goals for starting here?', 'then goals')}
-              ${figCap('assets/room-to-begin/app/buddy-profile-alyssa.jpg', 'alyssa’s buddy profile with her where i began story', 'buddy profile')}
-              ${figCap('assets/room-to-begin/app/schedule-matching-times.jpg', 'find a time together: matching times with alyssa', 'find a time together')}
-              ${figCap('assets/room-to-begin/app/schedule-request-sent.jpg', 'meet-up request sent, pending alyssa’s answer', 'request sent')}
-              ${figCap('assets/room-to-begin/app/schedule-accepted.jpg', 'it’s a plan: alyssa accepted the request', 'it’s a plan')}
+              ${figCap('assets/room-to-begin/app/onboarding-support.jpg', 'onboarding: how would you like to be supported?', 'Support first')}
+              ${figCap('assets/room-to-begin/app/onboarding-goals.jpg', 'onboarding: what are your goals for starting here?', 'Then goals')}
+              ${figCap('assets/room-to-begin/app/buddy-profile-alyssa.jpg', 'alyssa’s buddy profile with her where i began story', 'Buddy profile')}
+              ${figCap('assets/room-to-begin/app/schedule-matching-times.jpg', 'find a time together: matching times with alyssa', 'Find a time together')}
+              ${figCap('assets/room-to-begin/app/schedule-request-sent.jpg', 'meet-up request sent, pending alyssa’s answer', 'Request sent')}
+              ${figCap('assets/room-to-begin/app/schedule-accepted.jpg', 'it’s a plan: alyssa accepted the request', 'It’s a plan')}
             </div>
           </div>
           <div class="rtb-decisions">
-            <div class="cv-explore-label">design decisions.</div>
+            <div class="cv-explore-label">Design decisions.</div>
             <div class="rtb-dec-head" aria-hidden="true"><span></span><span>research</span><span>decision</span><span>why</span></div>
             ${RTB_DECISIONS.map(([t, r, d, w], i) => `<div class="rtb-dec"><h4><span class="rtb-dec-n no-lc">${String(i + 1).padStart(2,'0')}</span>${t}</h4><p><b>research</b>${r}</p><p><b>decision</b>${d}</p><p><b>why</b>${w}</p></div>`).join('')}
           </div>
           <div class="rtb-palette">
-            <div class="cv-explore-label">color &amp; visual language.</div>
+            <div class="cv-explore-label">Color &amp; visual language.</div>
             <div class="rtb-pal-row">
               <div class="rtb-swatches">${RTB_SWATCHES.map(([n, h]) => `<div><span style="background:${h}"></span>${n}<code class="no-lc">${h}</code></div>`).join('')}</div>
-            <p>warm cream instead of stark white, lavender and lime for friendly energy without aggressive fitness branding, navy for readable text, plus rounded shapes and illustrated avatars. these reflect my intent for a welcoming feel; they haven't been tested with users yet.</p>
+            <p>Warm cream instead of stark white, lavender and lime for friendly energy without aggressive fitness branding, navy for readable text, plus rounded shapes and illustrated avatars. These reflect my intent for a welcoming feel; they haven't been tested with users yet.</p>
             </div>
           </div>`],
-        ["reflection", paras(
-          `<b>01 / belonging looks different for everyone.</b>`,
-          `one of my biggest takeaways from this project was realizing how differently people experience belonging. during my interviews, some students said they felt more comfortable having someone beside them, while others preferred exercising alone, without being watched or interrupted.`,
-          `it made me realize that belonging isn't always about connection or being surrounded by people. sometimes, it's about having the freedom to be alone and still feel comfortable in a space.`,
-          `belonging is not the same as confidence, either. someone shouldn't have to know how every machine works or have years of experience before feeling like they deserve to be there.`,
-          `this changed how i thought about designing for belonging: rather than deciding what support should look like for everyone, i wanted to give people the choice to define what feeling comfortable meant to them.`,
-          `<b class="rtb-sub">02 / a service exists beyond the interface.</b>`,
-          `one thing this project taught me is that designing a good interface doesn't necessarily mean you've designed a good experience.`,
-          `room to begin doesn't end when someone finds a gym buddy or sends a meet-up request. the real experience begins when they walk into marino, meet someone new, and navigate a space that once felt intimidating.`,
-          `it pushed me to think beyond screens and consider the people, interactions, and support systems that make a service work. the app can create the connection, but it's the experience that follows that determines whether someone actually feels supported.`,
-          `<b class="rtb-sub">03 / the gym hasn't changed. your relationship with it has.</b>`,
-          `i realized that designing for belonging doesn't always mean changing the physical space itself. sometimes, it's about changing how someone experiences that space.`,
-          `the same crowded weights area that once felt intimidating might begin to feel more familiar when someone has a friendly face beside them, knows where to go, or feels comfortable asking questions.`,
-          `room to begin isn't about making beginners confident overnight. it's about making that first step feel a little less intimidating, so that eventually, they might feel comfortable taking the next one on their own.`,
-          `because you shouldn't have to know what you're doing to feel like you belong.`
+        ["Reflection", paras(
+          `<b>01 / Belonging looks different for everyone.</b>`,
+          `One of my biggest takeaways from this project was realizing how differently people experience belonging. During my interviews, some students said they felt more comfortable having someone beside them, while others preferred exercising alone, without being watched or interrupted.`,
+          `It made me realize that belonging isn't always about connection or being surrounded by people. Sometimes, it's about having the freedom to be alone and still feel comfortable in a space.`,
+          `Belonging is not the same as confidence, either. Someone shouldn't have to know how every machine works or have years of experience before feeling like they deserve to be there.`,
+          `This changed how I thought about designing for belonging: rather than deciding what support should look like for everyone, I wanted to give people the choice to define what feeling comfortable meant to them.`,
+          `<b class="rtb-sub">02 / A service exists beyond the interface.</b>`,
+          `One thing this project taught me is that designing a good interface doesn't necessarily mean you've designed a good experience.`,
+          `Room to Begin doesn't end when someone finds a gym buddy or sends a meet-up request. The real experience begins when they walk into Marino, meet someone new, and navigate a space that once felt intimidating.`,
+          `It pushed me to think beyond screens and consider the people, interactions, and support systems that make a service work. The app can create the connection, but it's the experience that follows that determines whether someone actually feels supported.`,
+          `<b class="rtb-sub">03 / The gym hasn't changed. Your relationship with it has.</b>`,
+          `I realized that designing for belonging doesn't always mean changing the physical space itself. Sometimes, it's about changing how someone experiences that space.`,
+          `The same crowded weights area that once felt intimidating might begin to feel more familiar when someone has a friendly face beside them, knows where to go, or feels comfortable asking questions.`,
+          `Room to Begin isn't about making beginners confident overnight. It's about making that first step feel a little less intimidating, so that eventually, they might feel comfortable taking the next one on their own.`,
+          `Because you shouldn't have to know what you're doing to feel like you belong.`
         ), false,
           `<div class="cv-media rtb-photos">${fig('assets/room-to-begin/poster/poster-on-campus-1.jpg', 'a student pointing at the printed room to begin poster on a wall')}${fig('assets/room-to-begin/poster/poster-on-campus-2.jpg', 'the printed room to begin poster mounted on a wall')}</div>`]
       ]
     },
     fieldnotes: {
       title: `<span class="no-lc">Design Systems Field Notes</span>`,
-      built: "figma · figjam · pencil &amp; paper",
+      date: "dec 2026",
+      built: "Figma · FigJam · pencil &amp; paper",
       numOffset: -1,
       closing: `<div class="cv-signature">
-        <blockquote>i will design with the curiosity to ask why, the empathy to ask for whom, and the responsibility to ask what happens next.</blockquote>
-        <p>saisha handoo<span>, 2026</span></p>
+        <blockquote>I will design with the curiosity to ask why, the empathy to ask for whom, and the responsibility to ask what happens next.</blockquote>
+        <p>Saisha Handoo<span>, 2026</span></p>
       </div>`,
       steps: [
-        ["overview", paras(
-          `what does a crowded café have in common with three animated dots on a screen?`,
-          `throughout my semester studying design systems, i became increasingly curious about the relationships between people, objects, environments and behaviors. i explored how one seemingly insignificant design decision could influence something much further down the line.`,
-          `these are a few of my favorite explorations and the questions they left me with.`
+        ["Overview", paras(
+          `What does a crowded café have in common with three animated dots on a screen?`,
+          `Throughout my semester studying design systems, I became increasingly curious about the relationships between people, objects, environments and behaviors. I explored how one seemingly insignificant design decision could influence something much further down the line.`,
+          `These are a few of my favorite explorations and the questions they left me with.`
         ), false],
-        [": a café is a living system",
+        [": A café is a living system",
           `<div class="tatte">
             <div class="tatte-intro">
-              <p class="cv-q">what does it take to make your morning coffee happen?</p>
+              <p class="cv-q">What does it take to make your morning coffee happen?</p>
               ${paras(
-                `i started by observing something i do almost instinctively. walking into a café, looking at the pastries, ordering a drink and finding somewhere to sit. but what exactly makes this experience possible?`,
-                `using miller's living systems theory, i explored how people, materials, energy and information move through tatte bakery &amp; café.`
+                `I started by observing something I do almost instinctively. Walking into a café, looking at the pastries, ordering a drink and finding somewhere to sit. But what exactly makes this experience possible?`,
+                `Using Miller's living systems theory, I explored how people, materials, energy and information move through Tatte Bakery &amp; Café.`
               )}
             </div>
             <div class="tatte-gallery">
-              ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', '<span class="tatte-n">01</span>initial observations, by hand.')}
-              ${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', '<span class="tatte-n">02</span>the layout: seating in red, worker zones in green, people where they stood.')}
-              ${figCap('assets/fieldnotes/tatte-systems-map.jpg?v=2', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', '<span class="tatte-n">03</span>the tatte systems map.')}
+              ${figCap('assets/fieldnotes/tatte-sketch.jpg', 'handwritten observation sketch of tatte boylston showing customer and worker movement', '<span class="tatte-n">01</span>Initial observations, by hand.')}
+              ${figCap('assets/fieldnotes/tatte-layout.jpg', 'tatte floor plan with main entry, exit, customer seating in red, worker zones in green and where people stood', '<span class="tatte-n">02</span>The layout: seating in red, worker zones in green, people where they stood.')}
+              ${figCap('assets/fieldnotes/tatte-systems-map.jpg?v=2', 'digital systems map of tatte showing seating, cafe staff, lingering workers and where people stood', '<span class="tatte-n">03</span>The Tatte systems map.')}
             </div>
             <p class="tatte-hint">click any image to zoom.</p>
             <div class="tatte-findings">
               <div>
-                <p class="tatte-h">what i noticed</p>
+                <p class="tatte-h">What I noticed</p>
                 <ul class="cv-list">
-                  <li>the proximity of the bakery display and cashier makes ordering convenient.</li>
-                  <li>the central barista station creates a natural gathering point and potential congestion.</li>
-                  <li>online pickup requires customers to navigate deeper into the café.</li>
+                  <li>The proximity of the bakery display and cashier makes ordering convenient.</li>
+                  <li>The central barista station creates a natural gathering point and potential congestion.</li>
+                  <li>Online pickup requires customers to navigate deeper into the café.</li>
                 </ul>
               </div>
               <div>
-                <p class="tatte-h">what i would explore next</p>
-                <p>would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
+                <p class="tatte-h">What I would explore next</p>
+                <p>Would moving online pickup closer to the entrance improve circulation, or would it simply relocate the congestion?</p>
               </div>
             </div>
-            <blockquote class="tatte-quote">“a well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
+            <blockquote class="tatte-quote">“A well designed individual touchpoint can still contribute to a poorly functioning system.”</blockquote>
           </div>`,
           false],
-        [": three dots and a thousand assumptions",
+        [": Three dots and a thousand assumptions",
           `<div class="fn">
             <div class="fn-row fn-intro">
               <div>
-                <p class="cv-q">how much meaning can three little dots carry?</p>
+                <p class="cv-q">How much meaning can three little dots carry?</p>
                 <div class="cv-beats">
-                  <p>someone is typing.</p>
-                  <p>you wait.</p>
-                  <p>the dots disappear.</p>
-                  <p class="last">suddenly, you are wondering what they were going to say.</p>
+                  <p>Someone is typing.</p>
+                  <p>You wait.</p>
+                  <p>The dots disappear.</p>
+                  <p class="last">Suddenly, you are wondering what they were going to say.</p>
                 </div>
-                <p class="fn-gap">i found myself fascinated by how a tiny interface element could create anticipation, uncertainty and even social pressure.</p>
+                <p class="fn-gap">I found myself fascinated by how a tiny interface element could create anticipation, uncertainty and even social pressure.</p>
               </div>
-              <div class="fn-photo">${figCap('assets/fieldnotes/three-dots-sketch.jpg', 'notebook sketch of typing bubbles: three dots in punctuation are an unfinished thought, a pause', 'first notes: three dots as an unfinished thought, a pause.')}</div>
+              <div class="fn-photo">${figCap('assets/fieldnotes/three-dots-sketch.jpg', 'notebook sketch of typing bubbles: three dots in punctuation are an unfinished thought, a pause', 'First notes: three dots as an unfinished thought, a pause.')}</div>
             </div>
             <div class="cv-phones fn-phones" aria-label="three messaging states">
               <div class="cv-phone-wrap">
@@ -2556,64 +2565,64 @@
             </div>
             <div class="fn-row fn-split">
               <div>
-                <p class="fn-h">what the system communicates</p>
-                <p>the interface communicates typing activity. our minds fill in the intention behind it.</p>
-                <p class="fn-h fn-h-next">what if we designed for intention?</p>
+                <p class="fn-h">What the system communicates</p>
+                <p>The interface communicates typing activity. Our minds fill in the intention behind it.</p>
+                <p class="fn-h fn-h-next">What if we designed for intention?</p>
                 <div class="cv-states">
-                  <div class="cv-state"><span class="cv-chip"><i></i>thinking…</span><span>considering a response.</span></div>
-                  <div class="cv-state"><span class="cv-chip"><i></i>writing…</span><span>actively composing.</span></div>
-                  <div class="cv-state"><span class="cv-chip">will respond later</span><span>acknowledging a message without immediately replying.</span></div>
+                  <div class="cv-state"><span class="cv-chip"><i></i>thinking…</span><span>Considering a response.</span></div>
+                  <div class="cv-state"><span class="cv-chip"><i></i>writing…</span><span>Actively composing.</span></div>
+                  <div class="cv-state"><span class="cv-chip">will respond later</span><span>Acknowledging a message without immediately replying.</span></div>
                 </div>
               </div>
               <div class="fn-tradeoff">
-                <p class="fn-h">the trade-off</p>
-                <p>would communicating more information reduce uncertainty? or would it create another social expectation that people feel obligated to manage?</p>
+                <p class="fn-h">The trade-off</p>
+                <p>Would communicating more information reduce uncertainty? Or would it create another social expectation that people feel obligated to manage?</p>
               </div>
             </div>
-            <blockquote class="fn-quote">“when we design interfaces, we also shape the unwritten rules of human interaction.”</blockquote>
+            <blockquote class="fn-quote">“When we design interfaces, we also shape the unwritten rules of human interaction.”</blockquote>
           </div>`,
           false],
-        [": eventually, everything connects.",
+        [": Eventually, everything connects.",
           `<div class="fn">
             <div class="fn-text">
-              <p class="cv-q">what these explorations taught me about becoming a designer.</p>
-              <p>throughout the semester, i found myself asking increasingly different questions.</p>
+              <p class="cv-q">What these explorations taught me about becoming a designer.</p>
+              <p>Throughout the semester, I found myself asking increasingly different questions.</p>
             </div>
             <table class="cv-shift fn-table">
-              <thead><tr><th>where i started</th><th>where i ended up</th></tr></thead>
+              <thead><tr><th>Where I started</th><th>Where I ended up</th></tr></thead>
               <tbody>
-                <tr><td>how does this work?</td><td>what makes this work possible?</td></tr>
-                <tr><td>how can i improve it?</td><td>what else will change if i do?</td></tr>
-                <tr><td>who is using it?</td><td>who else is affected by it?</td></tr>
-                <tr><td>does it solve the problem?</td><td>and then what happens?</td></tr>
+                <tr><td>How does this work?</td><td>What makes this work possible?</td></tr>
+                <tr><td>How can I improve it?</td><td>What else will change if I do?</td></tr>
+                <tr><td>Who is using it?</td><td>Who else is affected by it?</td></tr>
+                <tr><td>Does it solve the problem?</td><td>And then what happens?</td></tr>
               </tbody>
             </table>
             <div class="fn-group">
-              <p class="fn-bridge">these questions eventually became the foundation of my personal design manifesto.</p>
-              <p class="fn-h">from thoughts to principles</p>
+              <p class="fn-bridge">These questions eventually became the foundation of my personal design manifesto.</p>
+              <p class="fn-h">From thoughts to principles</p>
               <div class="fn-pair">
-                <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>personal reflections</h4><p>what i value as a designer.</p></div>
-                <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>mapping my thoughts</h4><p>finding relationships between my values, interests and process.</p></div>
+                <div>${fig('assets/fieldnotes/manifesto-reflections.jpg', 'personal reflections page connecting what i like in design and what i learned to core values')}<h4>Personal reflections</h4><p>What I value as a designer.</p></div>
+                <div>${fig('assets/fieldnotes/manifesto-map.jpg', 'map of my values, interests and process')}<h4>Mapping my thoughts</h4><p>Finding relationships between my values, interests and process.</p></div>
               </div>
             </div>
             <div class="fn-group">
-              <p class="fn-h">my personal design manifesto.</p>
-              <div class="fn-manifesto">${figCap('assets/fieldnotes/manifesto-explorations.jpg', 'my personal design manifesto: phrases, icons and the central quote about curiosity, empathy and responsibility', 'everything i want to carry into my work, gathered around one promise: to ask why, for whom and what happens next.')}</div>
+              <p class="fn-h">My personal design manifesto.</p>
+              <div class="fn-manifesto">${figCap('assets/fieldnotes/manifesto-explorations.jpg', 'my personal design manifesto: phrases, icons and the central quote about curiosity, empathy and responsibility', 'Everything I want to carry into my work, gathered around one promise: to ask why, for whom and what happens next.')}</div>
               <div class="fn-variations">
-                <p class="fn-variations-head">two variations.</p>
+                <p class="fn-variations-head">Two variations.</p>
                 <div class="fn-variations-row">
-                  ${figCap('assets/design-field-notes.jpg', 'design manifesto poster in black, white and purple with the central quote', 'variation a')}
-                  ${figCap('assets/fieldnotes/manifesto-b.jpg?v=2', 'pink design manifesto poster with human at the centre, driven by empathy, chosen by users', 'variation b')}
+                  ${figCap('assets/design-field-notes.jpg', 'design manifesto poster in black, white and purple with the central quote', 'Variation A')}
+                  ${figCap('assets/fieldnotes/manifesto-b.jpg?v=2', 'pink design manifesto poster with human at the centre, driven by empathy, chosen by users', 'Variation B')}
                 </div>
               </div>
             </div>
-            <p class="fn-statement">i came into this class wanting to understand how things work. i left wanting to understand everything they are connected to.</p>
+            <p class="fn-statement">I came into this class wanting to understand how things work. I left wanting to understand everything they are connected to.</p>
           </div>`,
           false],
-        [": behind the thinking.",
+        [": Behind the thinking.",
           `<div class="fn">
             <div class="fn-group">
-              <p class="fn-desc">a collection of handwritten observations, unfinished ideas, diagrams and questions that shaped my understanding of systems.</p>
+              <p class="fn-desc">A collection of handwritten observations, unfinished ideas, diagrams and questions that shaped my understanding of systems.</p>
               <div class="fn-pages">
                 ${SKETCHBOOK.pages.map(([src, alt]) => `<a href="${src}" target="_blank" rel="noopener" data-cursor="case" aria-label="open larger: ${alt}"><img src="${src}" alt="${alt}" loading="lazy"></a>`).join('')}
               </div>
@@ -2657,7 +2666,7 @@
       viewer.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
-    let html = `<button type="button" class="back-link cv-back" id="cvBack" data-cursor="link">← back to work</button><h3 class="cv-title">${data.title}</h3>`;
+    let html = `<button type="button" class="back-link cv-back" id="cvBack" data-cursor="link">← back to work</button><h3 class="cv-title">${data.title}${data.date ? `<span class="cv-date">${data.date}</span>` : ''}</h3>`;
     data.steps.forEach((s, i) => {
       const [label, body, isSolution, extra] = s;
       html += `<div class="cv-step${isSolution ? ' solution' : ''}">
