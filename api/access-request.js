@@ -11,10 +11,9 @@ module.exports = async function accessRequest(request, response) {
   if (
     typeof fullName !== 'string' ||
     typeof workEmail !== 'string' ||
-    typeof company !== 'string' ||
+    (company !== undefined && typeof company !== 'string') ||
     !fullName.trim() ||
-    !workEmail.trim() ||
-    !company.trim()
+    !workEmail.trim()
   ) {
     return json(response, 400, { error: 'Please complete all required fields.' })
   }
@@ -24,7 +23,9 @@ module.exports = async function accessRequest(request, response) {
 
   const safeName = fullName.trim().slice(0, 120)
   const safeEmail = workEmail.trim().toLowerCase().slice(0, 254)
-  const safeCompany = company.trim().replace(/[\r\n]+/g, ' ').slice(0, 160)
+  const safeCompany = typeof company === 'string'
+    ? company.trim().replace(/[\r\n]+/g, ' ').slice(0, 160)
+    : ''
 
   try {
     const pending = await dbRequest(
@@ -47,13 +48,14 @@ module.exports = async function accessRequest(request, response) {
     }
 
     const site = process.env.SITE_URL || 'https://saishahandoo.vercel.app'
+    const companyLine = safeCompany ? `<p>Company: ${escapeHtml(safeCompany)}</p>` : ''
     await sendEmail({
       to: 'saisha.handoo@gmail.com',
-      subject: `Elucia access request from ${safeCompany}`,
-      html: `<p><strong>${escapeHtml(safeName)}</strong> requested access to the Elucia case study.</p><p>${escapeHtml(safeEmail)} · ${escapeHtml(safeCompany)}</p><p><a href="${site}/admin">Review this request</a></p>`,
+      subject: `Elucia access request from ${safeCompany || safeName}`,
+      html: `<p><strong>${escapeHtml(safeName)}</strong> requested access to the Elucia case study.</p><p>${escapeHtml(safeEmail)}</p>${companyLine}<p><a href="${site}/admin">Review this request</a></p>`,
     })
     return json(response, 201, {
-      message: 'Your request is in. Saisha will email you after reviewing it.',
+      message: 'Thank you for your interest in Elucia! I will be in touch shortly regarding your access request.',
     })
   } catch (error) {
     console.error('Elucia access request failed:', error)

@@ -2487,12 +2487,12 @@
       <section class="elucia-access-card">
         <button type="button" class="elucia-access-close" aria-label="Close">×</button>
         <p class="elucia-access-kicker">Recruiter access · Elucia</p>
-        <h2 id="elucia-access-title">Request the case study</h2>
-        <p class="elucia-access-intro">Share a few details and Saisha will review your request.</p>
+        <h2 id="elucia-access-title">Request access to Elucia.</h2>
+        <p class="elucia-access-intro" id="elucia-access-description">Elucia is an ongoing independent project. To protect its continued development, the full case study is available privately to recruiters and hiring teams.</p>
         <form id="elucia-access-form">
           <label>Full name<input name="fullName" autocomplete="name" required maxlength="120"></label>
           <label>Work email<input name="workEmail" type="email" autocomplete="email" required maxlength="254"></label>
-          <label>Company<input name="company" autocomplete="organization" required maxlength="160"></label>
+          <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
           <div class="elucia-access-honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p class="elucia-access-message" id="elucia-access-message" role="status" aria-live="polite"></p>
           <button class="elucia-access-submit" type="submit">Request access</button>
@@ -2500,10 +2500,33 @@
       </section>
     </div>`;
     const backdrop = viewer.querySelector('.elucia-access-backdrop');
-    const close = () => closeCase();
+    backdrop.setAttribute('aria-describedby', 'elucia-access-description');
+    const opener = document.activeElement;
+    const close = () => {
+      closeCase();
+      if(opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
     backdrop.querySelector('.elucia-access-close').addEventListener('click', close);
     backdrop.addEventListener('click', (event) => { if(event.target === backdrop) close(); });
-    backdrop.addEventListener('keydown', (event) => { if(event.key === 'Escape') close(); });
+    backdrop.addEventListener('keydown', (event) => {
+      if(event.key === 'Escape') {
+        close();
+        return;
+      }
+      if(event.key !== 'Tab') return;
+      const focusable = [...backdrop.querySelectorAll('button:not(:disabled), input:not(:disabled)')]
+        .filter((element) => element.tabIndex >= 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if(event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if(!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    backdrop.querySelector('.elucia-access-close').focus();
     const form = viewer.querySelector('#elucia-access-form');
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -2520,7 +2543,13 @@
         });
         const result = await response.json();
         if(!response.ok) throw new Error(result.error || 'Unable to submit the request.');
-        form.innerHTML = `<p class="elucia-access-kicker">Request received</p><h2>Thank you.</h2><p>${result.message}</p>`;
+        form.innerHTML = '<p class="elucia-access-kicker">Request received</p><h2>Thank you.</h2>';
+        const confirmation = document.createElement('p');
+        confirmation.setAttribute('role', 'status');
+        confirmation.setAttribute('aria-live', 'polite');
+        confirmation.textContent = result.message;
+        form.append(confirmation);
+        backdrop.querySelector('.elucia-access-close').focus();
       } catch(error) {
         message.textContent = error.message || 'We could not submit the request. Please try again.';
         submit.disabled = false;
