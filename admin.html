@@ -63,6 +63,14 @@
       const loginView = document.getElementById('login')
       const requestsView = document.getElementById('requests')
       const accessKey = 'elucia_admin_access_token'
+      const reviewParams = new URLSearchParams(location.search)
+      const uuidPattern = /^[0-9a-f-]{36}$/i
+      let reviewRequestId = reviewParams.get('request') || ''
+      let reviewAction = reviewParams.get('action') || ''
+      if(!uuidPattern.test(reviewRequestId) || !['approve', 'decline'].includes(reviewAction)){
+        reviewRequestId = ''
+        reviewAction = ''
+      }
       let accessToken = sessionStorage.getItem(accessKey) || ''
       const escapeText = (value) => String(value).replace(/[&<>"']/g, (character) => ({
         '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -72,27 +80,41 @@
       if(callback.get('access_token')){
         accessToken = callback.get('access_token')
         sessionStorage.setItem(accessKey, accessToken)
-        history.replaceState(null, '', '/admin')
+        history.replaceState(null, '', `${location.pathname}${location.search}`)
       }
 
       async function loadRequests(){
         requestsView.hidden = false
         loginView.hidden = true
         const response = await fetch('/api/admin-requests', { headers:{Authorization:`Bearer ${accessToken}`} })
-        const result = await response.json()
-        if(!response.ok){
+        const result = await response.json().catch(() => null)
+        if(!response.ok || !Array.isArray(result?.requests)){
           sessionStorage.removeItem(accessKey)
           accessToken = ''
           requestsView.hidden = true
           loginView.hidden = false
-          throw new Error(result.error || 'Please sign in again.')
+          throw new Error(result?.error || 'Could not load requests. Please try again.')
         }
         const list = document.getElementById('request-list')
         list.innerHTML = result.requests.length ? result.requests.map((request) => `
-          <article class="request">
-            <div><h2>${escapeText(request.full_name)}</h2><p>${escapeText(request.work_email)}</p><p>${escapeText(request.company)}</p><small>${new Date(request.created_at).toLocaleString()}</small></div>
+          <article class="request${request.id === reviewRequestId ? ' review-target' : ''}" data-request-id="${escapeText(request.id)}">
+            <div><h2>${escapeText(request.full_name)}</h2><p>${escapeText(request.work_email)}</p><p>${escapeText(request.company || 'Company not provided')}</p><small>${new Date(request.created_at).toLocaleString()}</small></div>
             <div class="actions"><span class="status">${escapeText(request.status)}</span>${request.status === 'pending' ? `<button data-action="approve" data-id="${escapeText(request.id)}">Approve</button><button class="decline" data-action="decline" data-id="${escapeText(request.id)}">Decline</button>` : ''}</div>
           </article>`).join('') : '<p class="empty">No access requests yet.</p>'
+        if(reviewRequestId){
+          const target = [...list.querySelectorAll('.request')].find((item) => item.dataset.requestId === reviewRequestId)
+          const actionButton = target?.querySelector(`button[data-action="${reviewAction}"]`)
+          if(target && actionButton){
+            target.tabIndex = -1
+            target.focus({preventScroll:true})
+            target.scrollIntoView({behavior:'smooth',block:'center'})
+            document.getElementById('list-message').textContent = `Selected request. Confirm by choosing ${reviewAction} in the review list.`
+          }else if(target){
+            document.getElementById('list-message').textContent = 'This request has already been reviewed. Its current status is shown above.'
+          }else{
+            document.getElementById('list-message').textContent = 'The linked access request could not be found.'
+          }
+        }
       }
 
       document.getElementById('login-form').addEventListener('submit', async (event) => {
@@ -105,10 +127,13 @@
           const response = await fetch('/api/admin-login', {
             method:'POST',
             headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({email:document.getElementById('admin-email').value})
+            body:JSON.stringify({
+              email:document.getElementById('admin-email').value,
+              ...(reviewRequestId ? {requestId:reviewRequestId,action:reviewAction} : {})
+            })
           })
-          const result = await response.json()
-          if(!response.ok) throw new Error(result.error || 'Could not send the sign-in link.')
+          const result = await response.json().catch(() => null)
+          if(!response.ok || !result) throw new Error(result?.error || 'Could not send the sign-in link.')
           output.textContent = result.message
         }catch(error){ output.textContent = error.message }
         finally{ button.disabled = false }
@@ -126,9 +151,14 @@
             headers:{'Content-Type':'application/json',Authorization:`Bearer ${accessToken}`},
             body:JSON.stringify({id:button.dataset.id,action:button.dataset.action})
           })
-          const result = await response.json()
-          if(!response.ok) throw new Error(result.error || 'Could not review the request.')
+          const result = await response.json().catch(() => null)
+          if(!response.ok || !result) throw new Error(result?.error || 'Could not review the request.')
           output.textContent = result.message
+          if(button.dataset.id === reviewRequestId){
+            reviewRequestId = ''
+            reviewAction = ''
+            history.replaceState(null, '', '/admin')
+          }
           await loadRequests()
         }catch(error){ output.textContent = error.message; button.disabled = false }
       })

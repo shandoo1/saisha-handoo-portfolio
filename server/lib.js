@@ -7,6 +7,21 @@ function json(response, status, body) {
   response.end(JSON.stringify(body))
 }
 
+function requestJsonBody(request) {
+  const body = request.body
+  if (body === undefined || body === null) return {}
+  if (typeof body === 'object' && !Buffer.isBuffer(body) && !Array.isArray(body)) return body
+
+  const text = Buffer.isBuffer(body) ? body.toString('utf8') : typeof body === 'string' ? body : null
+  if (text === null) return null
+  try {
+    const parsed = JSON.parse(text)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null
+  } catch {
+    return null
+  }
+}
+
 function getConfig() {
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
@@ -94,6 +109,7 @@ module.exports = {
   json,
   newToken,
   requireAdmin,
+  requestJsonBody,
   sendEmail,
   validAccess,
 }

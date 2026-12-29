@@ -2534,6 +2534,7 @@
       const message = form.querySelector('#elucia-access-message');
       submit.disabled = true;
       submit.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
       message.textContent = '';
       try {
         const response = await fetch('/api/access-request', {
@@ -2541,8 +2542,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
-        const result = await response.json();
-        if(!response.ok) throw new Error(result.error || 'Unable to submit the request.');
+        const result = await response.json().catch(() => null);
+        if(!response.ok) throw new Error(result?.error || 'We could not submit the request. Please try again.');
+        if(typeof result?.message !== 'string') {
+          throw new Error('We could not confirm your request. Please try again.');
+        }
         form.innerHTML = '<p class="elucia-access-kicker">Request received</p><h2>Thank you.</h2>';
         const confirmation = document.createElement('p');
         confirmation.setAttribute('role', 'status');
@@ -2551,9 +2555,13 @@
         form.append(confirmation);
         backdrop.querySelector('.elucia-access-close').focus();
       } catch(error) {
-        message.textContent = error.message || 'We could not submit the request. Please try again.';
+        message.textContent = error instanceof TypeError
+          ? 'A connection problem prevented your request from being sent. Please try again.'
+          : error.message || 'We could not submit the request. Please try again.';
         submit.disabled = false;
         submit.textContent = 'Try again';
+      } finally {
+        form.removeAttribute('aria-busy');
       }
     });
     viewer.scrollIntoView({behavior:'smooth', block:'start'});

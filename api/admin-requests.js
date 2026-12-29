@@ -1,4 +1,4 @@
-const { dbRequest, escapeHtml, json, newToken, requireAdmin, sendEmail, hashToken } = require('../server/lib')
+const { dbRequest, escapeHtml, json, newToken, requireAdmin, requestJsonBody, sendEmail, hashToken } = require('../server/lib')
 
 module.exports = async function adminRequests(request, response) {
   const admin = await requireAdmin(request)
@@ -18,7 +18,9 @@ module.exports = async function adminRequests(request, response) {
       return json(response, 405, { error: 'Method not allowed.' })
     }
 
-    const { id, action } = request.body || {}
+    const body = requestJsonBody(request)
+    if (!body) return json(response, 400, { error: 'Please submit a valid review action.' })
+    const { id, action } = body
     if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id) || !['approve', 'decline'].includes(action)) {
       return json(response, 400, { error: 'Invalid review action.' })
     }
